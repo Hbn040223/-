@@ -8,7 +8,7 @@ import time
 import psutil
 import torch
 
-from baseline import NormalFeatureModel, WEIGHT_SHA256, load_pretrained
+from baseline import MODEL_TYPES, NormalFeatureModel, WEIGHT_SHA256, load_pretrained
 from omni_ad import load_rgb
 
 
@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--image-size", type=int, default=256)
+    parser.add_argument("--feature-mode", choices=MODEL_TYPES, default=NormalFeatureModel.feature_mode)
     parser.add_argument("--limit", type=int, default=0, help="0 uses all normal images")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     args = parser.parse_args()
@@ -34,7 +35,7 @@ def main():
         raise FileExistsError(f"Training output directory must be empty: {args.out}")
     args.out.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()
-    model = NormalFeatureModel(args.image_size)
+    model = MODEL_TYPES[args.feature_mode](args.image_size)
     load_pretrained(model, args.weights)
     model.to(args.device)
     if args.device == "cuda":
@@ -45,11 +46,12 @@ def main():
             torch.cuda.synchronize()
         gpu_peak = torch.cuda.max_memory_allocated() / 2**20 if args.device == "cuda" else None
         gpu_reserved = torch.cuda.max_memory_reserved() / 2**20 if args.device == "cuda" else None
-        torch.save({"format_version": 1, "image_size": args.image_size, "state_dict": model.cpu().state_dict()}, args.out / "output.bin")
+        torch.save({"format_version": 1, "image_size": args.image_size, "feature_mode": model.feature_mode,
+                    "state_dict": model.cpu().state_dict()}, args.out / "output.bin")
         elapsed = time.perf_counter() - start
         log.write(f"Epoch(train) [1][1/1] Iter: 1/1 eta:0:00:00 time:{elapsed:.6f} memory:{gpu_peak or 0:.3f} loss:{residual:.6f} normal_images:{len(images)}\n")
         log.write("finish normal feature statistics fitting\n")
-    metadata = {"method": "frozen ResNet18 layer2, per-location diagonal normal statistics",
+    metadata = {"method": model.method, "feature_mode": model.feature_mode,
                 "normal_images": [str(path) for path in images], "weights_sha256": WEIGHT_SHA256,
                 "image_size": args.image_size, "device": args.device,
                 "training_seconds_including_io_load_and_save": elapsed,

@@ -41,6 +41,16 @@ python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/spl
 
 `--reference-run` 复用已有的两类模型，检查它们的训练样本文件名、输入大小、设备和权重来源。若没有旧模型，可省略此项，使用每类按文件名排序的前 8 张正常图重新拟合。两轮会输出 662 份原尺寸异常图，建议预留至少 20 GB。官方像素级评测耗时较长，进度见各类别的 `evaluation/evaluation.log`。
 
+## 对比单层与多层特征
+
+复用全量正常图拟合的单层结果，再运行以下命令。融合模型在 `layer1` 和 `layer2` 分别拟合正常特征统计，再将对齐后的两张异常图等权平均。两版使用同一批训练图和开发图。
+
+```powershell
+python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --config configs/compare_multilayer_cpu.json --out runs/compare_331/multilayer
+```
+
+`predict.py` 从检查点选择特征模式。直接运行 `train.py` 时，可用 `--feature-mode layer1_layer2` 拟合融合模型。
+
 ## 三人协作
 
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。

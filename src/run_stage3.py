@@ -27,6 +27,7 @@ def main():
         raise ValueError("This baseline fixes torch seed=0")
     development_limit = config["development_images_per_label"]
     train_limit = config["train_images_per_category"]
+    feature_mode = config.get("feature_mode", "layer2")
     if development_limit < 0 or train_limit < 0:
         raise ValueError("Image limits must be nonnegative (0 selects all images)")
     split = json.loads(args.split.read_text(encoding="utf-8"))
@@ -80,6 +81,7 @@ def main():
                 normal_names = normal_names[:train_limit]
             if (metadata["image_size"] != config["image_size"]
                     or metadata["device"] != config["device"]
+                    or metadata.get("feature_mode", "layer2") != feature_mode
                     or metadata["weights_sha256"] != hashes[str(args.weights)]
                     or [Path(name).name for name in metadata["normal_images"]] != normal_names):
                 raise ValueError(f"Reference checkpoint training settings differ for {category}")
@@ -93,7 +95,8 @@ def main():
         else:
             run("train.py", "--train-dir", train_dir, "--weights", args.weights,
                 "--out", folder / "model", "--limit", train_limit,
-                "--image-size", config["image_size"], "--device", config["device"])
+                "--image-size", config["image_size"], "--device", config["device"],
+                "--feature-mode", feature_mode)
         run("predict.py", "--model", folder / "model" / "output.bin", "--images", folder / "inputs",
             "--out", folder / "pred", "--device", config["device"], "--threshold", config["visualization_threshold"])
         run("evaluate_offline.py", "--data-root", args.data_root, "--manifest", folder / "selection.json",

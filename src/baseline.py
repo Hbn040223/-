@@ -14,7 +14,24 @@ from torchvision.models import resnet18
 WEIGHT_SHA256 = "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
 
 
+def feature_distance(features, mean, variance):
+    return ((features - mean).square() / variance).mean(1, keepdim=True).sqrt()
+
+
+def fit_normal_statistics(features, mean, variance, scale):
+    if features.shape[0] < 2:
+        raise ValueError("Fit requires at least two normal training images")
+    mean.copy_(features.mean(0, keepdim=True))
+    variance.copy_(features.var(0, unbiased=False, keepdim=True).clamp_min(0.01))
+    distances = feature_distance(features, mean, variance)
+    scale.copy_(torch.quantile(distances.flatten(), 0.99).clamp_min(1e-6))
+    return distances.mean()
+
+
 class NormalFeatureModel(nn.Module):
+    feature_mode = "layer2"
+    method = "frozen ResNet18 layer2, per-location diagonal normal statistics"
+
     def __init__(self, image_size: int = 256):
         super().__init__()
         if image_size < 32 or image_size % 8:
@@ -43,28 +60,24 @@ class NormalFeatureModel(nn.Module):
         tensor = torch.from_numpy(np.array(padded)).permute(2, 0, 1).float().div_(255)
         return tensor, resized
 
-    def extract_features(self, tensor):
+    @staticmethod
+    def normalize_input(tensor):
         tensor = tensor.unsqueeze(0)
         mean = tensor.new_tensor([0.485, 0.456, 0.406])[None, :, None, None]
         std = tensor.new_tensor([0.229, 0.224, 0.225])[None, :, None, None]
-        return self.encoder((tensor - mean) / std)
+        return (tensor - mean) / std
+
+    def extract_features(self, tensor):
+        return self.encoder(self.normalize_input(tensor))
 
     def encode(self, image: Image.Image):
         tensor, resized = self.prepare_image(image)
         return self.extract_features(tensor.to(self.device)), resized
 
-    def distance(self, features):
-        return ((features - self.feature_mean).square() / self.feature_variance).mean(1, keepdim=True).sqrt()
-
     @torch.inference_mode()
     def fit(self, images):
         features = torch.cat([self.encode(image)[0] for image in images])
-        if features.shape[0] < 2:
-            raise ValueError("Fit requires at least two normal training images")
-        self.feature_mean.copy_(features.mean(0, keepdim=True))
-        self.feature_variance.copy_(features.var(0, unbiased=False, keepdim=True).clamp_min(0.01))
-        self.normal_scale.copy_(torch.quantile(self.distance(features).flatten(), 0.99).clamp_min(1e-6))
-        return float(self.distance(features).mean())
+        return float(fit_normal_statistics(features, self.feature_mean, self.feature_variance, self.normal_scale))
 
     @torch.inference_mode()
     def predict(self, image: Image.Image) -> tuple[float, np.ndarray]:
@@ -72,15 +85,64 @@ class NormalFeatureModel(nn.Module):
         features, resized = self.encode(image)
         return self.score_image(features, resized, image.size)
 
+    def score_grid(self, features, mean, variance, scale):
+        distance = feature_distance(features, mean, variance)
+        scores = distance / (distance + scale)
+        return F.interpolate(scores, size=(self.image_size, self.image_size), mode="bilinear", align_corners=False)
+
+    def score_square(self, features):
+        return self.score_grid(features, self.feature_mean, self.feature_variance, self.normal_scale)
+
     def score_image(self, features, resized, original_size):
         width, height = resized
-        distance = self.distance(features)
-        scores = distance / (distance + self.normal_scale)
-        square = F.interpolate(scores, size=(self.image_size, self.image_size), mode="bilinear", align_corners=False)
-        restored = F.interpolate(square[:, :, :height, :width], size=(original_size[1], original_size[0]), mode="bilinear", align_corners=False)
-        valid = square[:, :, :height, :width].flatten()
+        cropped = self.score_square(features)[:, :, :height, :width]
+        restored = F.interpolate(cropped, size=(original_size[1], original_size[0]), mode="bilinear", align_corners=False)
+        valid = cropped.flatten()
         image_score = torch.topk(valid, max(1, valid.numel() // 100)).values.mean()
         return float(image_score), restored[0, 0].cpu().numpy().astype(np.float32)
+
+
+class MultilayerNormalFeatureModel(NormalFeatureModel):
+    feature_mode = "layer1_layer2"
+    method = "frozen ResNet18 layer1 and layer2, equal average of normalized anomaly maps"
+
+    def __init__(self, image_size: int = 256):
+        super().__init__(image_size)
+        shape = (1, 64, image_size // 4, image_size // 4)
+        self.register_buffer("shallow_mean", torch.zeros(shape))
+        self.register_buffer("shallow_variance", torch.ones(shape))
+        self.register_buffer("shallow_scale", torch.ones(()))
+
+    def extract_features(self, tensor):
+        shallow = self.normalize_input(tensor)
+        for index in range(len(self.encoder) - 1):
+            shallow = self.encoder[index](shallow)
+        return shallow, self.encoder[-1](shallow)
+
+    @torch.inference_mode()
+    def fit(self, images):
+        examples = [self.encode(image)[0] for image in images]
+        if len(examples) < 2:
+            raise ValueError("Fit requires at least two normal training images")
+        shallow, deep = zip(*examples)
+        shallow_residual = fit_normal_statistics(
+            torch.cat(shallow), self.shallow_mean, self.shallow_variance, self.shallow_scale
+        )
+        deep_residual = fit_normal_statistics(
+            torch.cat(deep), self.feature_mean, self.feature_variance, self.normal_scale
+        )
+        return float((shallow_residual + deep_residual) / 2)
+
+    def score_square(self, features):
+        shallow, deep = features
+        shallow_scores = self.score_grid(shallow, self.shallow_mean, self.shallow_variance, self.shallow_scale)
+        return (shallow_scores + super().score_square(deep)) / 2
+
+
+MODEL_TYPES = {
+    NormalFeatureModel.feature_mode: NormalFeatureModel,
+    MultilayerNormalFeatureModel.feature_mode: MultilayerNormalFeatureModel,
+}
 
 
 def load_pretrained(model: NormalFeatureModel, path: Path):
@@ -96,6 +158,9 @@ def load_model(path: Path, device: str = "cpu") -> NormalFeatureModel:
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     if checkpoint["format_version"] != 1:
         raise ValueError("Unsupported baseline checkpoint version")
-    model = NormalFeatureModel(checkpoint["image_size"])
+    feature_mode = checkpoint.get("feature_mode", NormalFeatureModel.feature_mode)
+    if feature_mode not in MODEL_TYPES:
+        raise ValueError(f"Unsupported checkpoint feature mode: {feature_mode}")
+    model = MODEL_TYPES[feature_mode](checkpoint["image_size"])
     model.load_state_dict(checkpoint["state_dict"], strict=True)
     return model.to(device).eval()
