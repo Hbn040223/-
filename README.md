@@ -51,6 +51,24 @@ python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/spl
 
 `predict.py` 从检查点选择特征模式。直接运行 `train.py` 时，可用 `--feature-mode layer1_layer2` 拟合融合模型。
 
+## 第四阶段 · 复现 30 类单层基线
+
+本阶段沿用上一节对照中的 `runs/compare_331/all_normal`。首次运行的队友可先按“训练样本数”对照中的全量正常图配置 `configs/compare_all_normal_cpu.json` 跑完饺子和陶瓷片，再运行余下 28 类。下面以仓库根目录为工作目录，各命令中的数据、权重和清单路径可改为本机位置。训练和评测的输出目录需为新路径。
+
+```powershell
+python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --config configs/stage4_remaining_cpu.json --out runs/stage4/remaining_single_cpu
+python src/summarize_stage4.py --split runs/prepare/split.json --data-root Omni-AD-30-release --runs runs/compare_331/all_normal runs/stage4/remaining_single_cpu --out runs/stage4/report
+python src/inspect_stage4_cases.py --result runs/stage4/report/30类基线结果.json --data-root Omni-AD-30-release
+```
+
+两组评测应逐一匹配 1,760 张开发图。汇总工具核对每个产品的正常训练文件及官方评测结果，输出五项指标的逐类成绩、宏平均、CPU 训练和推理耗时。难例图并列显示原图、官方标注与固定色标的异常图。
+
+在已有完整比赛数据和 CUDA 的机器上，可单独记录 30 类训练与推理的峰值显存及耗时。计时范围沿用基线训练和推理入口。取得结果后给上述汇总命令加上 `--gpu runs/stage4/gpu/resources.json` 即可生成 CPU 和 GPU 的对照表。
+
+```bash
+python src/measure_stage4_gpu.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --out runs/stage4/gpu
+```
+
 ## 三人协作
 
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。
