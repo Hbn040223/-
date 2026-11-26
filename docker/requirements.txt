@@ -1,0 +1,8 @@
+numpy==1.26.4
+pillow==11.0.0
+opencv-python-headless==4.10.0.84
+psutil==6.1.0
+scipy==1.14.1
+scikit-image==0.24.0
+scikit-learn==1.5.2
+pandas==2.2.3

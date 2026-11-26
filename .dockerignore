@@ -1,0 +1,13 @@
+**
+!src/
+!src/*.py
+!docker/
+!docker/Dockerfile
+!docker/requirements.txt
+!docker/start.sh
+!pretrained/
+!pretrained/resnet18-f37072fd.pth
+!赛事资料/
+!赛事资料/官方离线评测脚本/
+!赛事资料/官方离线评测脚本/eval_offline.py
+!赛事资料/官方离线评测脚本/metrics.py
