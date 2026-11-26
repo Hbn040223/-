@@ -30,6 +30,17 @@ CPU 配置使用饺子和陶瓷片两个类别，每类用 8 张正常图拟合�
 
 训练使用正常训练集。测试图及掩码用于评估，模型推理只读取图片像素。接口回归检查可运行 `python -m unittest discover -s tests -v`。
 
+## 比较正常训练样本数量
+
+在小样本基线完成后，用同一份固定划分评测饺子和陶瓷片的全部 331 张开发图。两轮固定 CPU、ResNet-18、256 输入和官方评测设置。
+
+```powershell
+python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --config configs/compare_8_normal_cpu.json --reference-run runs/baseline_cpu_01 --out runs/compare_331/eight_normal
+python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --config configs/compare_all_normal_cpu.json --out runs/compare_331/all_normal
+```
+
+`--reference-run` 复用已有的两类模型，检查它们的训练样本文件名、输入大小、设备和权重来源。若没有旧模型，可省略此项，使用每类按文件名排序的前 8 张正常图重新拟合。两轮会输出 662 份原尺寸异常图，建议预留至少 20 GB。官方像素级评测耗时较长，进度见各类别的 `evaluation/evaluation.log`。
+
 ## 三人协作
 
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。

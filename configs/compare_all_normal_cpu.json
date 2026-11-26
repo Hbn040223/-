@@ -1,0 +1,9 @@
+{
+  "categories": ["dumplings2", "ceramic_wafer"],
+  "train_images_per_category": 0,
+  "development_images_per_label": 0,
+  "image_size": 256,
+  "device": "cpu",
+  "seed": 0,
+  "visualization_threshold": 0.5
+}
