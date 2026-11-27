@@ -71,16 +71,41 @@ def main():
     for arg in ("baseline", "fusion", "data-root", "out"):
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--deep-score", type=Path, help="Verify the deployable candidate against both source runs")
+    parser.add_argument("--larger", type=Path, help="Include the paired single-layer, long-edge 384 experiment")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     categories = list(HARD_CASES)
     results = {}
-    canvas = Image.new("RGB", (1000, 460), "white")
+    headings = ["Input", "Ground truth", "Single layer 256 (0-1)", "Fusion 256 (0-1)"]
+    if args.larger:
+        headings.append("Single layer 384 (0-1)")
+    canvas = Image.new("RGB", (250 * len(headings), 460), "white")
     draw = ImageDraw.Draw(canvas)
-    for i, text in enumerate(("Input", "Ground truth", "Single layer (0-1)", "Fusion (0-1)")):
+    for i, text in enumerate(headings):
         draw.text((12 + 250*i, 8), text, fill="black")
     for i, category in enumerate(categories):
         result, tiles = compare(args.baseline / category, args.fusion / category, args.data_root)
+        if args.larger:
+            case = args.larger / category
+            base = args.baseline / category
+            fit = read(case / "model/training.json")
+            ref = read(base / "model/training.json")
+            if (read(case / "selection.json") != read(base / "selection.json")
+                    or fit["feature_mode"] != "layer2" or fit["image_size"] != 384
+                    or any(fit[k] != ref[k] for k in ("normal_images", "weights_sha256", "device"))):
+                raise ValueError(f"Unpaired 384 experiment for {category}")
+            official = read(case / "evaluation/result.json")
+            timing = read(case / "pred/inference.json")
+            if official["meta"]["n_matched"] != result["dev"] or not timing["state_unchanged"]:
+                raise ValueError(f"Incomplete 384 evaluation for {category}")
+            result["single_384"] = {k: official["result"][k] for k in METRICS}
+            result["single_384"].update(mean_ms=timing["mean_ms"], p95_ms=timing["p95_ms"],
+                                        train_s=fit["training_seconds_including_io_load_and_save"])
+            sample = next(s for s in read(case / "selection.json") if s["image"] == result["hard_case"])
+            prediction = read(case / "pred/pred.json")[f"test/{sample['id']}.png"]
+            amap = np.load(case / "pred" / prediction["anomaly_map"], allow_pickle=False)
+            heat = cv2.applyColorMap((amap.clip(0, 1)*255).astype(np.uint8), cv2.COLORMAP_TURBO)
+            tiles.append(Image.fromarray(cv2.cvtColor(heat, cv2.COLOR_BGR2RGB)))
         if args.deep_score:
             case = args.deep_score / category
             actual = read(case / "pred/pred.json")

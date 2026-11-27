@@ -77,11 +77,12 @@ python src/measure_stage4_gpu.py --data-root Omni-AD-30-release --split runs/pre
 | --- | --- | --- | --- |
 | `configs/stage5_hard_products_fusion.json` | `runs/stage5/hard_fusion` | 浅深层等权平均 | 从融合图取最高 1% 均值 |
 | `configs/stage5_hard_products_deep_score.json` | `runs/stage5/deep_score_model` | 浅深层等权平均 | 从深层图取最高 1% 均值 |
+| `configs/stage5_hard_products_384.json` | `runs/stage5/single_384` | 长边 384 的单层基线 | 深层图最高 1% 均值 |
 
 运行以下命令核对单次前向计算的模型是否逐图复现预期分数和像素图，并生成两类汇总和难例图。
 
 ```powershell
-python src/compare_stage5_fusion.py --baseline runs/stage4/remaining_single_cpu --fusion runs/stage5/hard_fusion --deep-score runs/stage5/deep_score_model --data-root Omni-AD-30-release --out runs/stage5/report
+python src/compare_stage5_fusion.py --baseline runs/stage4/remaining_single_cpu --fusion runs/stage5/hard_fusion --deep-score runs/stage5/deep_score_model --larger runs/stage5/single_384 --data-root Omni-AD-30-release --out runs/stage5/report
 ```
 
 ## 三人协作
