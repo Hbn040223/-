@@ -93,11 +93,16 @@ class NormalFeatureModel(nn.Module):
     def score_square(self, features):
         return self.score_grid(features, self.feature_mean, self.feature_variance, self.normal_scale)
 
+    def scoring_grids(self, features):
+        grid = self.score_square(features)
+        return grid, grid
+
     def score_image(self, features, resized, original_size):
         width, height = resized
-        cropped = self.score_square(features)[:, :, :height, :width]
+        location_grid, image_grid = self.scoring_grids(features)
+        cropped = location_grid[:, :, :height, :width]
         restored = F.interpolate(cropped, size=(original_size[1], original_size[0]), mode="bilinear", align_corners=False)
-        valid = cropped.flatten()
+        valid = image_grid[:, :, :height, :width].flatten()
         image_score = torch.topk(valid, max(1, valid.numel() // 100)).values.mean()
         return float(image_score), restored[0, 0].cpu().numpy().astype(np.float32)
 
@@ -133,15 +138,28 @@ class MultilayerNormalFeatureModel(NormalFeatureModel):
         )
         return float((shallow_residual + deep_residual) / 2)
 
-    def score_square(self, features):
+    def fusion_and_deep_grids(self, features):
         shallow, deep = features
         shallow_scores = self.score_grid(shallow, self.shallow_mean, self.shallow_variance, self.shallow_scale)
-        return (shallow_scores + super().score_square(deep)) / 2
+        deep_scores = super().score_square(deep)
+        return (shallow_scores + deep_scores) / 2, deep_scores
+
+    def score_square(self, features):
+        return self.fusion_and_deep_grids(features)[0]
+
+
+class FusionWithDeepImageScore(MultilayerNormalFeatureModel):
+    feature_mode = "layer1_layer2_deep_score"
+    method = "equal layer1/layer2 localization maps with a layer2 image score"
+
+    def scoring_grids(self, features):
+        return self.fusion_and_deep_grids(features)
 
 
 MODEL_TYPES = {
     NormalFeatureModel.feature_mode: NormalFeatureModel,
     MultilayerNormalFeatureModel.feature_mode: MultilayerNormalFeatureModel,
+    FusionWithDeepImageScore.feature_mode: FusionWithDeepImageScore,
 }
 
 

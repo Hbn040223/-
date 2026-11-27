@@ -69,6 +69,21 @@ python src/inspect_stage4_cases.py --result runs/stage4/report/30类基线结果
 python src/measure_stage4_gpu.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --out runs/stage4/gpu
 ```
 
+## 第五阶段 · 输液瓶底与电容定位对照
+
+使用第四阶段同一套数据和清单，沿用 `src/run_stage3.py` 的训练、推理和官方评测命令，分别指定以下配置和新输出目录。
+
+| 配置 | 输出目录 | 像素图 | 整图分数 |
+| --- | --- | --- | --- |
+| `configs/stage5_hard_products_fusion.json` | `runs/stage5/hard_fusion` | 浅深层等权平均 | 从融合图取最高 1% 均值 |
+| `configs/stage5_hard_products_deep_score.json` | `runs/stage5/deep_score_model` | 浅深层等权平均 | 从深层图取最高 1% 均值 |
+
+运行以下命令核对单次前向计算的模型是否逐图复现预期分数和像素图，并生成两类汇总和难例图。
+
+```powershell
+python src/compare_stage5_fusion.py --baseline runs/stage4/remaining_single_cpu --fusion runs/stage5/hard_fusion --deep-score runs/stage5/deep_score_model --data-root Omni-AD-30-release --out runs/stage5/report
+```
+
 ## 三人协作
 
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。

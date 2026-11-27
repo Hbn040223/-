@@ -1,0 +1,10 @@
+{
+  "categories": ["infusion_bottle_bottom5", "capacitor1"],
+  "train_images_per_category": 0,
+  "development_images_per_label": 0,
+  "image_size": 256,
+  "feature_mode": "layer1_layer2_deep_score",
+  "device": "cpu",
+  "seed": 0,
+  "visualization_threshold": 0.5
+}
