@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--threshold", type=float, default=0.5, help="Visualization threshold only")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--warmup", type=int, default=0, help="Untimed dummy forward passes, recorded separately")
+    parser.add_argument("--reuse-host-array", action="store_true", help="Avoid a duplicate float32 anomaly map on the CPU")
     args = parser.parse_args()
     if not 0 <= args.threshold <= 1:
         parser.error("threshold must be within [0,1]")
@@ -43,6 +44,7 @@ def main():
         parser.error("warmup must be nonnegative")
     torch.set_num_threads(2)
     model = load_model(args.model, args.device)
+    model.copy_output = not args.reuse_host_array
     before = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
     paths = sorted(args.images.glob("*.png"))
     if not paths:
@@ -101,7 +103,7 @@ def main():
                 "observed_process_rss_mb": psutil.Process().memory_info().rss / 2**20,
                 "timing": "includes decode/preprocess/model/restore/contours, excludes model load, recorded warmup and result file writes",
                 "warmup_iterations": args.warmup, "warmup_seconds": warmup_seconds,
-                "visualization_threshold": args.threshold}
+                "visualization_threshold": args.threshold, "reuse_host_array": args.reuse_host_array}
     (args.out / "inference.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(f"Predicted {len(paths)} images, mean {metadata['mean_ms']:.1f}ms, frozen={frozen}")
 

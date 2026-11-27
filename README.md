@@ -120,6 +120,14 @@ python src/profile_timeout_cases.py --run runs/stage4/gpu --out runs/latency256/
 python src/summarize_timeout_profile.py --timings runs/latency256/profile/timings.json --io runs/latency256/io.json --decoder-pair runs/latency256/decoders/timings.json --out runs/latency256/report.md
 ```
 
+## 陶瓷片原尺寸异常图输出
+
+长边 256 的陶瓷片输入产生 3170 × 2725 的浮点异常图。使用 `predict.py --reuse-host-array` 可在 CPU 上直接复用传回的 float32 数组。默认入口继续复制输出数组。运行下列程序可分别测得原尺寸恢复、回传、NumPy 复制和轮廓耗时，并在 113 张开发图上核对结果。
+
+```bash
+python src/profile_ceramic_tail.py --case runs/stage4/gpu/ceramic_wafer --selection runs/latency256/profile/timings.json --out runs/latency256/ceramic_tail.json
+```
+
 ## 三人协作
 
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。

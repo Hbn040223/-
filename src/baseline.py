@@ -37,6 +37,7 @@ class NormalFeatureModel(nn.Module):
         if image_size < 32 or image_size % 8:
             raise ValueError("image_size must be a positive multiple of 8, at least 32")
         self.image_size = image_size
+        self.copy_output = True
         network = resnet18(weights=None)
         self.encoder = nn.Sequential(*list(network.children())[:6])
         shape = (1, 128, image_size // 8, image_size // 8)
@@ -104,7 +105,7 @@ class NormalFeatureModel(nn.Module):
         restored = F.interpolate(cropped, size=(original_size[1], original_size[0]), mode="bilinear", align_corners=False)
         valid = image_grid[:, :, :height, :width].flatten()
         image_score = torch.topk(valid, max(1, valid.numel() // 100)).values.mean()
-        return float(image_score), restored[0, 0].cpu().numpy().astype(np.float32)
+        return float(image_score), restored[0, 0].cpu().numpy().astype(np.float32, copy=self.copy_output)
 
 
 class MultilayerNormalFeatureModel(NormalFeatureModel):
