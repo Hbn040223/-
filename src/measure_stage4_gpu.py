@@ -10,6 +10,7 @@ from pathlib import Path
 import shutil
 import sys
 
+import numpy as np
 import torch
 import predict
 import train
@@ -30,6 +31,7 @@ def main():
     parser.add_argument("--split", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--image-size", type=int, default=256)
     args = parser.parse_args()
     if not torch.cuda.is_available():
         parser.error("A CUDA device is required for GPU measurements")
@@ -44,6 +46,7 @@ def main():
             raise ValueError(f"Duplicate development image: {source}")
         groups[row["category"]][name] = source
     results = []
+    timings = []
     card = torch.cuda.get_device_properties(0)
     args.out.mkdir(parents=True, exist_ok=False)
     for category, images in sorted(groups.items()):
@@ -59,7 +62,7 @@ def main():
                 shutil.copyfile(source, inputs / name)
         torch.cuda.empty_cache()
         run_cli(train, ["--train-dir", args.data_root / category / "train/good", "--weights", args.weights,
-                        "--device", "cuda", "--out", case / "model"])
+                        "--device", "cuda", "--image-size", args.image_size, "--out", case / "model"])
         torch.cuda.empty_cache()
         run_cli(predict, ["--model", case / "model/output.bin", "--images", inputs, "--device", "cuda",
                           "--out", case / "pred"])
@@ -68,6 +71,7 @@ def main():
         if ({r["image"] for r in prediction["images"]} != images.keys()
                 or len(prediction["images"]) != len(images) or not prediction["state_unchanged"]):
             raise ValueError(f"Incomplete or state-changing inference for {category}")
+        timings.extend(row["milliseconds"] for row in prediction["images"])
         results.append({
             "category": category, "n_train": len(training["normal_images"]), "n_development": len(images),
             "train_peak_allocated_mib": training["cuda_peak_allocated_mb"],
@@ -81,7 +85,9 @@ def main():
     output = {"card": card.name, "card_mib": card.total_memory / 2**20, "torch": str(torch.__version__),
               "cuda": torch.version.cuda, "physical_gpu": os.environ.get("CUDA_VISIBLE_DEVICES"),
               "split_sha256": hashlib.sha256(split_bytes).hexdigest(),
-              "weights_sha256": hashlib.sha256(args.weights.read_bytes()).hexdigest(), "categories": results}
+              "weights_sha256": hashlib.sha256(args.weights.read_bytes()).hexdigest(), "categories": results,
+              "image_size": args.image_size, "mean_ms": float(np.mean(timings)),
+              "p95_ms": float(np.percentile(timings, 95)), "over_100_ms": sum(t > 100 for t in timings)}
     (args.out / "resources.json").write_text(json.dumps(output, indent=2), encoding="utf-8")
 
 

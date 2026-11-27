@@ -13,7 +13,7 @@
 | 输液瓶底 | 34 | 0.0084 → 0.0594 | 0.0373 → 0.1324 | 0.8399 → 0.8292 |
 | 电容 | 87 | 0.0111 → 0.0114 | 0.0260 → 0.0265 | 0.9652 → 0.9752 |
 
-单层 384 是下一轮 30 类复测的优先候选。另测的浅深层等权融合能改善输液瓶底的像素 AP 和 F1，但电容的三项定位指标均下降。在共享 RTX 6000 Ada 上，预读输入并预热后正、倒序各测一遍，单层 384 在这两类的两轮测试中均无单图超过 100 ms。正式平台 24 GB 容器和完整 30 类的 384 结果仍待验收。
+补齐其余 28 类后，384 的全类宏平均为像素 AP 0.1976、像素 F1 0.2700、像素 AUPRO 0.8068、整图 AP 0.9198、整图 F1 0.8881。18 类像素 AP 提升，但咖啡杯盖、纽扣和空调滤网的回落幅度较大。保留单层 256 作为统一基线。浅深层融合在先导实验中改善了输液瓶底的像素 AP 和 F1，电容的三项定位指标均下降。正式平台 24 GB 容器仍待验收。
 
 ## 准备环境和文件
 
@@ -97,6 +97,17 @@ python src/measure_stage4_gpu.py --data-root Omni-AD-30-release --split runs/pre
 ```powershell
 python src/compare_stage5_fusion.py --baseline runs/stage4/remaining_single_cpu --fusion runs/stage5/hard_fusion --deep-score runs/stage5/deep_score_model --larger runs/stage5/single_384 --data-root Omni-AD-30-release --out runs/stage5/report
 ```
+
+## 30 类输入尺寸对照的复跑方法
+
+先完成上面的 30 类长边 256 基线及两类长边 384 先导实验。用相同的数据、划分和官方评测脚本运行余下 28 类，再按类别核对两种尺寸的结果。
+
+```powershell
+python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --config configs/stage5_remaining_384.json --out runs/stage5/remaining_384
+python src/compare_full_resolution.py --data-root Omni-AD-30-release --split runs/prepare/split.json --runs-256 runs/compare_331/all_normal runs/stage4/remaining_single_cpu --runs-384 runs/stage5/single_384 runs/stage5/remaining_384 --out runs/stage5/report_30
+```
+
+显卡复测沿用 `src/measure_stage4_gpu.py`，加上 `--image-size 384` 并指定新的输出目录。给汇总命令增加 `--gpu-256` 和 `--gpu-384` 并传入对应的 `resources.json`，可以把实际耗时和显存加入报告。
 
 ## 三人协作
 

@@ -18,7 +18,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def summarize(split_file, data_root, runs):
+def summarize(split_file, data_root, runs, image_size=256):
     split_bytes = split_file.read_bytes()
     split_sha = sha256(split_bytes).hexdigest()
     split = json.loads(split_bytes)
@@ -39,7 +39,7 @@ def summarize(split_file, data_root, runs):
             raise ValueError(f"Incompatible weights, evaluator or split in {run}")
         common = signature
         if (config["device"], config["image_size"], config["seed"], config.get("feature_mode", "layer2"),
-                config["train_images_per_category"], config["development_images_per_label"]) != ("cpu", 256, 0, "layer2", 0, 0):
+                config["train_images_per_category"], config["development_images_per_label"]) != ("cpu", image_size, 0, "layer2", 0, 0):
             raise ValueError(f"Incompatible baseline config in {run}")
         for category in config["categories"]:
             case = run / category
@@ -54,7 +54,7 @@ def summarize(split_file, data_root, runs):
             train_paths = [Path(*Path(p.replace(chr(92), "/")).parts[-4:]) for p in train["normal_images"]]
             if (train_paths != [p.relative_to(data_root) for p in sorted(normal_dir.glob("*.png"))]
                     or train["weights_sha256"] != signature["resnet18-f37072fd.pth"]
-                    or (train["device"], train["image_size"], train.get("feature_mode", "layer2")) != ("cpu", 256, "layer2")):
+                    or (train["device"], train["image_size"], train.get("feature_mode", "layer2")) != ("cpu", image_size, "layer2")):
                 raise ValueError(f"Training data or settings differ: {case}")
             result = read(case / "evaluation/result.json")
             infer = read(case / "pred/inference.json")
