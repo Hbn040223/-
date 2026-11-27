@@ -109,6 +109,17 @@ python src/compare_full_resolution.py --data-root Omni-AD-30-release --split run
 
 显卡复测沿用 `src/measure_stage4_gpu.py`，加上 `--image-size 384` 并指定新的输出目录。给汇总命令增加 `--gpu-256` 和 `--gpu-384` 并传入对应的 `resources.json`，可以把实际耗时和显存加入报告。
 
+## 复测长边 256 的端到端延迟
+
+从第四阶段的 GPU 运行目录读取逐图日志、匿名图片、分产品模型和预测结果。测速工具自动选出历史超时数量最多的三类，以及零超时中开发图最多的一类。每类取四张，轮换执行顺序；首次逐图核对历史预测和轮廓。
+
+```bash
+python src/profile_timeout_cases.py --run runs/stage4/gpu --out runs/latency256/profile
+python src/profile_selected_io.py --run runs/stage4/gpu --timings runs/latency256/profile/timings.json --out runs/latency256/io.json
+python src/profile_timeout_cases.py --run runs/stage4/gpu --out runs/latency256/decoders --decoder-pair --repeats 6
+python src/summarize_timeout_profile.py --timings runs/latency256/profile/timings.json --io runs/latency256/io.json --decoder-pair runs/latency256/decoders/timings.json --out runs/latency256/report.md
+```
+
 ## 三人协作
 
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。

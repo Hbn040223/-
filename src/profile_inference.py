@@ -22,7 +22,7 @@ def sync(device):
 
 
 @torch.inference_mode()
-def measure(model, path, detailed, threshold):
+def measure(model, path, detailed, threshold, *, read_image=load_rgb):
     segments = {}
     device = model.device
     sync(device)
@@ -36,7 +36,7 @@ def measure(model, path, detailed, threshold):
         segments[name] = (now - previous) * 1000
         previous = now
 
-    image = load_rgb(path)
+    image = read_image(path)
     if detailed:
         mark("read_decode")
         tensor, resized = model.prepare_image(image)
