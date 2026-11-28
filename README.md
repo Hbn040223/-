@@ -29,6 +29,19 @@ python -m pip install -r docker/requirements.txt
 
 数据、权重、官方资料和完整的运行产物由各成员在各自的工作目录准备。
 
+## 合并镜像的构建与平台配置
+
+在仓库根目录准备构建输入，参数可指向仓库外的既有文件。打包程序核对权重与官方评测脚本的 SHA-256，把 Dockerfile、运行依赖清单和训练、推理源码一并写入 TAR。输出文件名须是新路径。
+
+```bash
+python docker/prepare_context.py --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --out qizhi-context.tar
+docker build -t qizhi-task1:stage5 -f docker/Dockerfile - < qizhi-context.tar
+```
+
+第二行在具备 Docker 的 Linux 环境中运行。平台训练模板沿用训练库说明书的五个变量，容器内训练命令填写 `python3 /opt/qzb/src/platform_entry.py train --input /input --output /output`。推理后台可使用集成规范示例 `cd /home/apps/ats-reasoning-tool/ && sh start.sh /input/ /output/`。推理时 `/input` 需要可写，以便生成 `/input/pred/`。
+
+构建完成后，在目标 GPU 环境验证训练、模型重载、日志、评分文件和轮廓回显，再使用 `docker save` 导出合并镜像并生成 ZIP，核对压缩后 5G 限制。训练和推理都使用这一份镜像。
+
 ## 跑一次小样本基线
 
 以下命令从仓库根目录运行。第一、二条核查官方数据并生成固定验证清单。已有同一版清单时，可直接在第三条通过 `--split` 指定它。

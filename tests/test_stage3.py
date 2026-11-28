@@ -61,6 +61,10 @@ class PlatformContractTests(unittest.TestCase):
         self.param["algorithmType"] = 2
         with self.assertRaisesRegex(ValueError, "algorithmType"):
             self.invoke()
+        log = (Path(self.temp.name) / "output/reasoning.log").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(log), 2)
+        self.assertEqual(log[0], "reasoning start")
+        self.assertIn("reasoning error, code=0x80100000", log[1])
 
     def test_model_paths_resolve_inside_mount(self):
         expected = (self.root / "model/output.bin").resolve()

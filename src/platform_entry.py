@@ -32,6 +32,24 @@ def main():
     parser.add_argument("--device", choices=["cpu", "cuda"], help="Override the requested platform device for local checks")
     parser.add_argument("--image-size", type=int, default=256)
     args = parser.parse_args()
+    if args.mode == "train":
+        run(args)
+        return
+    args.output.mkdir(parents=True, exist_ok=True)
+    log = args.output / "reasoning.log"
+    log.write_text("reasoning start\n", encoding="utf-8")
+    try:
+        run(args)
+    except Exception as exc:
+        # predict.py records per-image failures itself once its processing loop starts.
+        lines = log.read_text(encoding="utf-8").splitlines()
+        if not lines or not lines[-1].startswith("reasoning error,"):
+            with log.open("a", encoding="utf-8") as stream:
+                stream.write(f"reasoning error, code=0x80100000, message={' '.join(str(exc).splitlines())}\n")
+        raise
+
+
+def run(args):
     scripts = Path(__file__).parent
     if args.mode == "train":
         device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
