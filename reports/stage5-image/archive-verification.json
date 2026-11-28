@@ -1,0 +1,16 @@
+{
+  "zip_name": "qizhi-task1-stage5.zip",
+  "zip_bytes": 4555797745,
+  "under_5_decimal_GB": true,
+  "zip_sha256": "43d266a8bb9f2dfd7590838a69849e29321f24e5d0c2ffe35920bdd851995606",
+  "docker_tag": "docker.io/library/qizhi-task1:stage5",
+  "docker_layers": 10,
+  "all_layer_diff_ids_verified": true,
+  "config_verified": true,
+  "zip_crc_verified": true,
+  "base": {
+    "ref": "nvcr.io/nvidia/cuda:11.8.0-runtime-ubuntu22.04",
+    "digest": "sha256:7c8e5ee1e8531f0d19f8d7e78c5b7efa9c455697fa96e62f083f361d6842e452",
+    "compressed": 1469318733
+  }
+}

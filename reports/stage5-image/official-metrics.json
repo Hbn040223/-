@@ -1,0 +1,20 @@
+{
+  "config": {
+    "resize_long_edge": 512,
+    "resize_applied": true
+  },
+  "meta": {
+    "n_total_pred": 3,
+    "n_total_dataset": 3,
+    "n_matched": 3
+  },
+  "result": {
+    "image_auroc": 1.0,
+    "image_ap": 1.0,
+    "image_f1": 0.9999999500000026,
+    "pixel_auroc": 0.9815641880946593,
+    "pixel_ap": 0.23935924125318925,
+    "pixel_f1": 0.3500368012166564,
+    "pixel_aupro": 0.9512478382635291
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "category": "webbing",
+  "image_root": "fresh umoci unpack",
+  "runtime": "PRoot + host GPU driver",
+  "daemon_tested": false,
+  "train_images": 19,
+  "test_images": 3,
+  "device": {
+    "torch": "2.5.1+cu118",
+    "cuda": "11.8",
+    "device": "NVIDIA RTX 6000 Ada Generation",
+    "value": 1.0
+  },
+  "training_peak_allocated_MiB": 33.12353515625,
+  "inference_images": [
+    {
+      "image": "13e0ebd26efd34a6719e.png",
+      "milliseconds": 4747.082342393696,
+      "cuda_peak_allocated_mb": 13.12353515625,
+      "cuda_peak_reserved_mb": 32.0
+    },
+    {
+      "image": "6dc4bc398d5cca891d99.png",
+      "milliseconds": 207.6204540207982,
+      "cuda_peak_allocated_mb": 13.12353515625,
+      "cuda_peak_reserved_mb": 32.0
+    },
+    {
+      "image": "c297f6efebbc35b2daeb.png",
+      "milliseconds": 137.51241192221642,
+      "cuda_peak_allocated_mb": 13.12353515625,
+      "cuda_peak_reserved_mb": 32.0
+    }
+  ],
+  "warmup_iterations": 0,
+  "state_unchanged": true,
+  "training_and_prediction_logs_valid": true,
+  "samples": [
+    {
+      "image": "test/13e0ebd26efd34a6719e.png",
+      "score": 0.675575852394104,
+      "reference_score": 0.675575852394104,
+      "max_map_delta": 0.0,
+      "polygons_equal": true
+    },
+    {
+      "image": "test/6dc4bc398d5cca891d99.png",
+      "score": 0.5776583552360535,
+      "reference_score": 0.5776583552360535,
+      "max_map_delta": 0.0,
+      "polygons_equal": true
+    },
+    {
+      "image": "test/c297f6efebbc35b2daeb.png",
+      "score": 0.7170733213424683,
+      "reference_score": 0.7170733213424683,
+      "max_map_delta": 0.0,
+      "polygons_equal": true
+    }
+  ],
+  "run": "gpu-check-mcwu9jyn"
+}

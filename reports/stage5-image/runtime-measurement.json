@@ -1,0 +1,80 @@
+{
+  "category": "webbing",
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "train": {
+    "sampled_peak_process_MiB": 560,
+    "nonzero_samples": 4
+  },
+  "0": {
+    "sampled_peak_process_MiB": 530,
+    "nonzero_samples": 13,
+    "inference": {
+      "device": "cuda",
+      "state_unchanged": true,
+      "images": [
+        {
+          "image": "13e0ebd26efd34a6719e.png",
+          "milliseconds": 974.9947721138597,
+          "cuda_peak_allocated_mb": 13.12353515625,
+          "cuda_peak_reserved_mb": 32.0
+        },
+        {
+          "image": "6dc4bc398d5cca891d99.png",
+          "milliseconds": 4919.729635119438,
+          "cuda_peak_allocated_mb": 13.12353515625,
+          "cuda_peak_reserved_mb": 32.0
+        },
+        {
+          "image": "c297f6efebbc35b2daeb.png",
+          "milliseconds": 80.77794220298529,
+          "cuda_peak_allocated_mb": 13.12353515625,
+          "cuda_peak_reserved_mb": 32.0
+        }
+      ],
+      "mean_ms": 1991.834116478761,
+      "p95_ms": 4525.25614881888,
+      "observed_process_rss_mb": 821.88671875,
+      "timing": "includes decode/preprocess/model/restore/contours, excludes model load, recorded warmup and result file writes",
+      "warmup_iterations": 0,
+      "warmup_seconds": 1.430511474609375E-06,
+      "visualization_threshold": 0.5,
+      "reuse_host_array": false
+    }
+  },
+  "3": {
+    "sampled_peak_process_MiB": 530,
+    "nonzero_samples": 13,
+    "inference": {
+      "device": "cuda",
+      "state_unchanged": true,
+      "images": [
+        {
+          "image": "13e0ebd26efd34a6719e.png",
+          "milliseconds": 208.97176861763,
+          "cuda_peak_allocated_mb": 13.12353515625,
+          "cuda_peak_reserved_mb": 32.0
+        },
+        {
+          "image": "6dc4bc398d5cca891d99.png",
+          "milliseconds": 4611.568037420511,
+          "cuda_peak_allocated_mb": 13.12353515625,
+          "cuda_peak_reserved_mb": 32.0
+        },
+        {
+          "image": "c297f6efebbc35b2daeb.png",
+          "milliseconds": 139.66863974928856,
+          "cuda_peak_allocated_mb": 13.12353515625,
+          "cuda_peak_reserved_mb": 32.0
+        }
+      ],
+      "mean_ms": 1653.4028152624767,
+      "p95_ms": 4171.308410540223,
+      "observed_process_rss_mb": 821.1328125,
+      "timing": "includes decode/preprocess/model/restore/contours, excludes model load, recorded warmup and result file writes",
+      "warmup_iterations": 3,
+      "warmup_seconds": 0.6585430921986699,
+      "visualization_threshold": 0.5,
+      "reuse_host_array": false
+    }
+  }
+}
