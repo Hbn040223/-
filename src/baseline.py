@@ -157,10 +157,135 @@ class FusionWithDeepImageScore(MultilayerNormalFeatureModel):
         return self.fusion_and_deep_grids(features)
 
 
+class PatchCoreNormalFeatureModel(NormalFeatureModel):
+    """Score layer2 patches against a compact bank of normal descriptors."""
+
+    feature_mode = "patchcore_layer2"
+    method = "frozen ResNet18 layer2, nearest patch in a normal feature coreset"
+    bank_size = 2048
+
+    def __init__(self, image_size=256):
+        super().__init__(image_size)
+        self.register_buffer("bank", torch.zeros(self.bank_size, self.feature_mean.shape[1]))
+
+    def training_crops(self, image):
+        return (image,)
+
+    @staticmethod
+    def coreset(points, count, generator):
+        """Approximate the greedy k-center search in a fixed random projection."""
+        projection = torch.randn(points.shape[1], 16, generator=generator).to(points)
+        projected = points @ projection
+        distance = points.new_full((len(points),), float("inf"))
+        choices = torch.empty(count, dtype=torch.long, device=points.device)
+        center = (projected - projected.mean(0)).square().sum(1).argmin()
+        for index in range(count):
+            choices[index] = center
+            selected = projected.index_select(0, center.reshape(1))
+            distance = torch.minimum(distance, (projected - selected).square().sum(1))
+            distance.scatter_(0, center.reshape(1), -1.0)
+            center = distance.argmax()
+        return choices
+
+    @torch.inference_mode()
+    def fit(self, images):
+        generator = torch.Generator().manual_seed(0)
+        patches, image_ids = [], []
+        for image_id, image in enumerate(images):
+            for crop in self.training_crops(image):
+                features, (width, height) = self.encode(crop)
+                valid = features[0, :, :(height + 7) // 8, :(width + 7) // 8]
+                valid = valid.flatten(1).T
+                indices = torch.randperm(len(valid), generator=generator)[:64].to(valid.device)
+                patches.append(valid[indices])
+                image_ids.extend([image_id] * len(indices))
+        if not image_ids or image_ids[-1] < 1:
+            raise ValueError("Fit requires at least two normal training images")
+        points = torch.cat(patches)
+        origins = torch.tensor(image_ids, device=points.device)
+        candidates = torch.randperm(len(points), generator=generator)[:8192].to(points.device)
+        if len(candidates) > self.bank_size:
+            candidates = candidates[self.coreset(points[candidates], self.bank_size, generator)]
+        # Repeating a small bank leaves nearest-neighbor distances unchanged.
+        stored = candidates.repeat((self.bank_size + len(candidates) - 1) // len(candidates))[:self.bank_size]
+        self.bank.copy_(points[stored])
+        sample = torch.randperm(len(points), generator=generator)[:4096].to(points.device)
+        distances = []
+        for indices in sample.split(256):
+            pair = torch.cdist(points[indices], self.bank)
+            pair.masked_fill_(origins[indices, None] == origins[stored], float("inf"))
+            distances.append(pair.amin(1))
+        residual = torch.cat(distances) / self.bank.shape[1] ** 0.5
+        self.normal_scale.copy_(torch.quantile(residual, 0.99).clamp_min(1e-6))
+        return float(residual.mean())
+
+    def score_square(self, features):
+        patches = features.flatten(2).transpose(1, 2)
+        distance = torch.cdist(patches, self.bank).amin(-1) / self.bank.shape[1] ** 0.5
+        scores = (distance / (distance + self.normal_scale)).reshape(1, 1, *features.shape[2:])
+        return F.interpolate(scores, size=(self.image_size, self.image_size), mode="bilinear", align_corners=False)
+
+
+class TiledPatchCoreNormalFeatureModel(PatchCoreNormalFeatureModel):
+    feature_mode = "patchcore_layer2_tiles"
+    method = "frozen ResNet18 layer2 PatchCore-style scoring with overlapping crops"
+
+    @staticmethod
+    def crop_boxes(size):
+        width, height = size
+        crop_width = min(width, max((width + 2) // 2, round(width * 0.6)))
+        crop_height = min(height, max((height + 2) // 2, round(height * 0.6)))
+        for top in sorted({0, height - crop_height}):
+            for left in sorted({0, width - crop_width}):
+                yield left, top, left + crop_width, top + crop_height
+
+    def training_crops(self, image):
+        return (image.crop(box) for box in self.crop_boxes(image.size))
+
+    def blend_axis(self, start, end, total):
+        length = end - start
+        weights = self.bank.new_ones(length)
+        overlap = 2 * length - total
+        if overlap > 0 and length < total:
+            ramp = (torch.arange(overlap, device=self.device) + 0.5) / overlap
+            if start:
+                weights[:overlap] = ramp
+            else:
+                weights[-overlap:] = ramp.flip(0)
+        return weights
+
+    @torch.inference_mode()
+    def predict(self, image):
+        boxes = tuple(self.crop_boxes(image.size))
+        crop_width, crop_height = boxes[0][2:]
+        scale = self.image_size / max(crop_width, crop_height)
+        tile_w, tile_h = max(1, round(crop_width * scale)), max(1, round(crop_height * scale))
+        width, height = image.size
+        canvas_w = min(2 * tile_w, max(tile_w, round(width * scale)))
+        canvas_h = min(2 * tile_h, max(tile_h, round(height * scale)))
+        heat = self.bank.new_zeros((1, 1, canvas_h, canvas_w))
+        weights = torch.zeros_like(heat)
+        for box in boxes:
+            x = 0 if box[0] == 0 else canvas_w - tile_w
+            y = 0 if box[1] == 0 else canvas_h - tile_h
+            features, (resized_w, resized_h) = self.encode(image.crop(box))
+            grid = self.score_square(features)[:, :, :resized_h, :resized_w]
+            blend = self.blend_axis(y, y + tile_h, canvas_h)[:, None] * self.blend_axis(x, x + tile_w, canvas_w)[None, :]
+            y_slice, x_slice = slice(y, y + tile_h), slice(x, x + tile_w)
+            heat[:, :, y_slice, x_slice] += grid * blend
+            weights[:, :, y_slice, x_slice] += blend
+        heat = heat / weights
+        image_score = torch.topk(heat.flatten(), max(1, heat.numel() // 100)).values.mean()
+        restored = F.interpolate(heat, size=(height, width), mode="bilinear", align_corners=False)
+        return float(image_score), restored[0, 0].cpu().numpy().astype(np.float32, copy=self.copy_output)
+
+
 MODEL_TYPES = {
     NormalFeatureModel.feature_mode: NormalFeatureModel,
     MultilayerNormalFeatureModel.feature_mode: MultilayerNormalFeatureModel,
     FusionWithDeepImageScore.feature_mode: FusionWithDeepImageScore,
+    PatchCoreNormalFeatureModel.feature_mode: PatchCoreNormalFeatureModel,
+    TiledPatchCoreNormalFeatureModel.feature_mode: TiledPatchCoreNormalFeatureModel,
 }
 
 

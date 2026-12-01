@@ -143,6 +143,18 @@ python src/summarize_timeout_profile.py --timings runs/latency256/profile/timing
 python src/profile_ceramic_tail.py --case runs/stage4/gpu/ceramic_wafer --selection runs/latency256/profile/timings.json --out runs/latency256/ceramic_tail.json
 ```
 
+## 正常特征库与重叠裁图
+
+两个实验使用输液瓶底和陶瓷片的正常训练图及固定开发集。使用冻结的 ResNet-18 layer2 和长边 256，按产品拟合局部正常特征库。整图版本输出最近邻距离热图。裁图版本从四角取相互重叠的裁片，每片长边 256，按重叠区线性加权拼接热图。两种版本各保存 2,048 个正常特征向量。校准距离时排除同一张训练图提供的向量。参见 [PatchCore 论文](https://arxiv.org/abs/2106.08265)。
+
+```bash
+python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --config configs/stage5_patchcore.json --out runs/stage5/patchcore
+python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --config configs/stage5_patchcore_tiles.json --out runs/stage5/patchcore_tiles
+python src/compare_patchcore.py --baseline runs/stage4/remaining_single_cpu/infusion_bottle_bottom5 runs/compare_331/all_normal/ceramic_wafer --patchcore runs/stage5/patchcore --tiles runs/stage5/patchcore_tiles --official-dir "赛事资料/官方离线评测脚本" --out runs/stage5/patchcore_comparison.json
+```
+
+配对测速入口为 `src/measure_patchcore_pair.py`。在其 `--models` 目录中，每个产品建一个子目录，保存同一选择清单 `selection.json` 和对应的 `baseline.bin`、`patchcore.bin`、`tiles.bin` 检查点。对每张原图轮换三种方法的顺序，分别记录 PNG 读取解码和从解码到轮廓的耗时。
+
 ## 三人协作
 
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。
