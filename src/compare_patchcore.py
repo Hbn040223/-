@@ -97,17 +97,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", nargs="+", type=Path, required=True, help="Historical per-category output directories")
     parser.add_argument("--patchcore", type=Path, required=True)
-    parser.add_argument("--tiles", type=Path, required=True)
+    parser.add_argument("--tiles", type=Path)
+    parser.add_argument("--fused", type=Path)
+    parser.add_argument("--fine", type=Path)
     parser.add_argument("--official-dir", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    candidates = {name: getattr(args, name) for name in ("tiles", "fused", "fine") if getattr(args, name) is not None}
+    if not candidates:
+        parser.error("Provide at least one candidate via --tiles, --fused or --fine")
     sys.path.insert(0, str(args.official_dir.resolve()))
     import eval_offline
 
     result = {}
     for baseline in args.baseline:
         category = baseline.name
-        folders = {"baseline": baseline, "patchcore": args.patchcore / category, "tiles": args.tiles / category}
+        folders = {"baseline": baseline, "patchcore": args.patchcore / category}
+        folders.update({name: source / category for name, source in candidates.items()})
         result[category] = compare_case(folders, eval_offline)
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2)

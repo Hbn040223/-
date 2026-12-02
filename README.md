@@ -155,6 +155,18 @@ python src/compare_patchcore.py --baseline runs/stage4/remaining_single_cpu/infu
 
 配对测速入口为 `src/measure_patchcore_pair.py`。在其 `--models` 目录中，每个产品建一个子目录，保存同一选择清单 `selection.json` 和对应的 `baseline.bin`、`patchcore.bin`、`tiles.bin` 检查点。对每张原图轮换三种方法的顺序，分别记录 PNG 读取解码和从解码到轮廓的耗时。
 
+## 多层特征与正常特征库
+
+用一次 ResNet-18 前向取得 layer1 和 layer2，在各位置拼接两层特征后拟合正常特征库。两个版本分别在 32 × 32 和 64 × 64 网格上比较，继续使用长边 256、相同训练图、相同开发图及 2,048 个正常向量。两层的逐通道平均平方距离等权参与最近邻距离。
+
+```bash
+python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --config configs/stage5_patchcore_fused.json --out runs/stage5/patchcore_fused
+python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/split.json --weights pretrained/resnet18-f37072fd.pth --official-dir "赛事资料/官方离线评测脚本" --config configs/stage5_patchcore_fine.json --out runs/stage5/patchcore_fine
+python src/compare_patchcore.py --baseline runs/stage4/remaining_single_cpu/infusion_bottle_bottom5 runs/compare_331/all_normal/ceramic_wafer --patchcore runs/stage5/patchcore --fused runs/stage5/patchcore_fused --fine runs/stage5/patchcore_fine --official-dir "赛事资料/官方离线评测脚本" --out runs/stage5/patchcore_fusion_comparison.json
+```
+
+同卡测速用 `--methods patchcore fused fine`，对应每类模型目录里的 `patchcore.bin`、`fused.bin` 和 `fine.bin`。
+
 ## 三人协作
 
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。

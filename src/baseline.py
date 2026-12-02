@@ -71,6 +71,12 @@ class NormalFeatureModel(nn.Module):
     def extract_features(self, tensor):
         return self.encoder(self.normalize_input(tensor))
 
+    def extract_shallow_and_deep(self, tensor):
+        shallow = self.normalize_input(tensor)
+        for index in range(len(self.encoder) - 1):
+            shallow = self.encoder[index](shallow)
+        return shallow, self.encoder[-1](shallow)
+
     def encode(self, image: Image.Image):
         tensor, resized = self.prepare_image(image)
         return self.extract_features(tensor.to(self.device)), resized
@@ -120,10 +126,7 @@ class MultilayerNormalFeatureModel(NormalFeatureModel):
         self.register_buffer("shallow_scale", torch.ones(()))
 
     def extract_features(self, tensor):
-        shallow = self.normalize_input(tensor)
-        for index in range(len(self.encoder) - 1):
-            shallow = self.encoder[index](shallow)
-        return shallow, self.encoder[-1](shallow)
+        return self.extract_shallow_and_deep(tensor)
 
     @torch.inference_mode()
     def fit(self, images):
@@ -163,10 +166,12 @@ class PatchCoreNormalFeatureModel(NormalFeatureModel):
     feature_mode = "patchcore_layer2"
     method = "frozen ResNet18 layer2, nearest patch in a normal feature coreset"
     bank_size = 2048
+    descriptor_channels = 128
+    descriptor_stride = 8
 
     def __init__(self, image_size=256):
         super().__init__(image_size)
-        self.register_buffer("bank", torch.zeros(self.bank_size, self.feature_mean.shape[1]))
+        self.register_buffer("bank", torch.zeros(self.bank_size, self.descriptor_channels))
 
     def training_crops(self, image):
         return (image,)
@@ -194,7 +199,8 @@ class PatchCoreNormalFeatureModel(NormalFeatureModel):
         for image_id, image in enumerate(images):
             for crop in self.training_crops(image):
                 features, (width, height) = self.encode(crop)
-                valid = features[0, :, :(height + 7) // 8, :(width + 7) // 8]
+                stride = self.descriptor_stride
+                valid = features[0, :, :(height + stride - 1) // stride, :(width + stride - 1) // stride]
                 valid = valid.flatten(1).T
                 indices = torch.randperm(len(valid), generator=generator)[:64].to(valid.device)
                 patches.append(valid[indices])
@@ -224,6 +230,35 @@ class PatchCoreNormalFeatureModel(NormalFeatureModel):
         distance = torch.cdist(patches, self.bank).amin(-1) / self.bank.shape[1] ** 0.5
         scores = (distance / (distance + self.normal_scale)).reshape(1, 1, *features.shape[2:])
         return F.interpolate(scores, size=(self.image_size, self.image_size), mode="bilinear", align_corners=False)
+
+
+class FusedPatchCoreNormalFeatureModel(PatchCoreNormalFeatureModel):
+    feature_mode = "patchcore_layer1_layer2"
+    method = "frozen ResNet18 layer1/layer2 concatenation with nearest normal patch scoring"
+    descriptor_channels = 192
+
+    def extract_features(self, tensor):
+        shallow, deep = self.extract_shallow_and_deep(tensor)
+        shallow, deep = self.align_features(shallow, deep)
+        # Give the per-channel mean squared distance of each feature level equal weight.
+        shallow_weight = (self.descriptor_channels / (2 * shallow.shape[1])) ** 0.5
+        deep_weight = (self.descriptor_channels / (2 * deep.shape[1])) ** 0.5
+        return torch.cat((shallow * shallow_weight, deep * deep_weight), dim=1)
+
+    @staticmethod
+    def align_features(shallow, deep):
+        return F.avg_pool2d(shallow, kernel_size=2, stride=2), deep
+
+
+class FineFusedPatchCoreNormalFeatureModel(FusedPatchCoreNormalFeatureModel):
+    feature_mode = "patchcore_layer1_layer2_fine"
+    method = "frozen ResNet18 layer1/layer2 concatenation at layer1 resolution with nearest normal patch scoring"
+    descriptor_stride = 4
+
+    @staticmethod
+    def align_features(shallow, deep):
+        aligned = F.interpolate(deep, size=shallow.shape[-2:], mode="bilinear", align_corners=False)
+        return shallow, aligned
 
 
 class TiledPatchCoreNormalFeatureModel(PatchCoreNormalFeatureModel):
@@ -285,6 +320,8 @@ MODEL_TYPES = {
     MultilayerNormalFeatureModel.feature_mode: MultilayerNormalFeatureModel,
     FusionWithDeepImageScore.feature_mode: FusionWithDeepImageScore,
     PatchCoreNormalFeatureModel.feature_mode: PatchCoreNormalFeatureModel,
+    FusedPatchCoreNormalFeatureModel.feature_mode: FusedPatchCoreNormalFeatureModel,
+    FineFusedPatchCoreNormalFeatureModel.feature_mode: FineFusedPatchCoreNormalFeatureModel,
     TiledPatchCoreNormalFeatureModel.feature_mode: TiledPatchCoreNormalFeatureModel,
 }
 

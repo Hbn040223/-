@@ -1,4 +1,4 @@
-"""Measure decoding and inference for three methods on the same original PNGs."""
+"""Measure decoding and inference for selected methods on the same original PNGs."""
 
 import argparse
 import json
@@ -14,7 +14,7 @@ from omni_ad import load_rgb
 from predict import display_polygons
 
 
-METHODS = ("baseline", "patchcore", "tiles")
+DEFAULT_METHODS = ("baseline", "patchcore", "tiles")
 
 
 def summarize(rows):
@@ -30,13 +30,14 @@ def measure_category(args, category_dir, sync):
     selected = json.loads((category_dir / "selection.json").read_text(encoding="utf-8"))
     # Only the opaque identifier and image path enter the timing loop.
     inputs = [(row["id"], args.data_root / row["image"]) for row in selected]
-    models = {tag: load_model(category_dir / f"{tag}.bin", args.device) for tag in METHODS}
-    results = {tag: [] for tag in METHODS}
+    models = {tag: load_model(category_dir / f"{tag}.bin", args.device) for tag in args.methods}
+    results = {tag: [] for tag in args.methods}
     for model in models.values():
         for _ in range(3):
             model.predict(Image.new("RGB", (model.image_size, model.image_size)))
     for index, (image_id, path) in enumerate(inputs):
-        order = METHODS[index % 3:] + METHODS[:index % 3]
+        offset = index % len(args.methods)
+        order = args.methods[offset:] + args.methods[:offset]
         for tag in order:
             sync()
             start = perf_counter()
@@ -57,7 +58,10 @@ def main():
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--methods", nargs="+", choices=(*DEFAULT_METHODS, "fused", "fine"), default=DEFAULT_METHODS)
     args = parser.parse_args()
+    if len(set(args.methods)) != len(args.methods):
+        parser.error("--methods must list distinct methods")
     torch.set_num_threads(2)
     sync = torch.cuda.synchronize if args.device == "cuda" else lambda: None
     report = dict(device=args.device, gpu=torch.cuda.get_device_name() if args.device == "cuda" else None,
