@@ -2,6 +2,8 @@
 
 基线用冻结的 ImageNet ResNet-18 提取特征，按产品用正常样本拟合特征均值与方差。推理输出整图异常分数和原尺寸像素异常图。官方离线评测计算像素 F1、像素 AP、整图 F1、整图 AP 和像素 AUPRO。
 
+DINOv2 ViT-S/14 单模型的训练与复跑方法、30 类定位结果和 GPU 逐张耗时见 [ViT 实验](experiments/vit_ad/README.md)。
+
 ## 准备环境和文件
 
 建议使用 Python 3.10 或 3.11。按本机硬件安装配套版本的 PyTorch 和 Torchvision，再安装项目依赖。服务器或容器可参考 `docker/Dockerfile` 中使用的版本。

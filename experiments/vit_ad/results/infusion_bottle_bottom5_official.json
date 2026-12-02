@@ -1,0 +1,27 @@
+{
+  "config": {
+    "resize_long_edge": 512,
+    "resize_applied": true
+  },
+  "meta": {
+    "n_total_pred": 34,
+    "n_total_dataset": 34,
+    "n_matched": 34
+  },
+  "result": {
+    "image_auroc": 0.7326388888888888,
+    "image_ap": 0.7984179605087534,
+    "image_f1": 0.7906976257436482,
+    "pixel_auroc": 0.8876160773142132,
+    "pixel_ap": 0.07861437995091897,
+    "pixel_f1": 0.2116638990304079,
+    "pixel_aupro": 0.7530526731539838
+  },
+  "local_ms_decode_through_original_map": {
+    "median": 66.77626448799856,
+    "p95": 70.11616427043919,
+    "max": 77.10800599306822
+  },
+  "category": "infusion_bottle_bottom5",
+  "inference_device": "cpu"
+}

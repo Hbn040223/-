@@ -1,0 +1,27 @@
+{
+  "config": {
+    "resize_long_edge": 512,
+    "resize_applied": true
+  },
+  "meta": {
+    "n_total_pred": 87,
+    "n_total_dataset": 87,
+    "n_matched": 87
+  },
+  "result": {
+    "image_auroc": 0.6940418679549115,
+    "image_ap": 0.8810789662107198,
+    "image_f1": 0.8947367925294349,
+    "pixel_auroc": 0.7786467564610275,
+    "pixel_ap": 0.015589442347408323,
+    "pixel_f1": 0.03017260536251825,
+    "pixel_aupro": 0.32201308947246443
+  },
+  "local_ms_decode_through_original_map": {
+    "median": 38.49056496983394,
+    "p95": 41.77961415844038,
+    "max": 47.8455699631013
+  },
+  "category": "capacitor1",
+  "inference_device": "cpu"
+}

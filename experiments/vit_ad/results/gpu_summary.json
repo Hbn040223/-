@@ -1,0 +1,30 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+  "torch": "2.10.0+cu126",
+  "threshold": 0.16943763792514807,
+  "threshold_source": "99th percentile from sampled train/good pixels",
+  "input": "batch=1, all development images in fixed manifest order, 3 synthetic warmups",
+  "timing": "includes PNG decode, RGB preprocessing, encoder, anomaly scores, original map restoration, GPU-to-CPU copy, validation, polygon generation; excludes model load, JSON serialization and file writes",
+  "peak_allocated_MiB": 128.8359375,
+  "peak_reserved_MiB": 170.0,
+  "latency_ms": {
+    "mean": 49.738647317148704,
+    "median": 27.574309991905466,
+    "p95": 244.7305903537199,
+    "max": 267.4286069814116,
+    "over_100": 176,
+    "count": 1760
+  },
+  "nonempty_contours": 1335,
+  "over_100_by_category": {
+    "ceramic_wafer": 113,
+    "cloth3": 7,
+    "remote_control": 54,
+    "screw_thread": 2
+  },
+  "median_stage_ms_among_over_100": {
+    "decode_ms": 193.56873747892678,
+    "model_and_map_ms": 42.826919991057366,
+    "post_ms": 8.368431532289833
+  }
+}
