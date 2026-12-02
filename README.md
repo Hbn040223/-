@@ -165,7 +165,7 @@ python src/run_stage3.py --data-root Omni-AD-30-release --split runs/prepare/spl
 python src/compare_patchcore.py --baseline runs/stage4/remaining_single_cpu/infusion_bottle_bottom5 runs/compare_331/all_normal/ceramic_wafer --patchcore runs/stage5/patchcore --fused runs/stage5/patchcore_fused --fine runs/stage5/patchcore_fine --official-dir "赛事资料/官方离线评测脚本" --out runs/stage5/patchcore_fusion_comparison.json
 ```
 
-同卡测速用 `--methods patchcore fused fine`，对应每类模型目录里的 `patchcore.bin`、`fused.bin` 和 `fine.bin`。
+同卡测速用 `--methods patchcore fused fine`，对应每类模型目录里的 `patchcore.bin`、`fused.bin` 和 `fine.bin`。使用 `--decoded-input` 可以从已解码 RGB 开始，单独比较模型及轮廓处理耗时。可用 `--sample-per-category` 在固定清单上等间距选取样本。
 
 ## 三人协作
 

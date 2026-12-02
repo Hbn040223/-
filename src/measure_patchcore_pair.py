@@ -30,6 +30,9 @@ def measure_category(args, category_dir, sync):
     selected = json.loads((category_dir / "selection.json").read_text(encoding="utf-8"))
     # Only the opaque identifier and image path enter the timing loop.
     inputs = [(row["id"], args.data_root / row["image"]) for row in selected]
+    if args.sample_per_category is not None and len(inputs) > args.sample_per_category:
+        indices = np.linspace(0, len(inputs) - 1, args.sample_per_category, dtype=int)
+        inputs = [inputs[index] for index in indices]
     models = {tag: load_model(category_dir / f"{tag}.bin", args.device) for tag in args.methods}
     results = {tag: [] for tag in args.methods}
     for model in models.values():
@@ -38,10 +41,11 @@ def measure_category(args, category_dir, sync):
     for index, (image_id, path) in enumerate(inputs):
         offset = index % len(args.methods)
         order = args.methods[offset:] + args.methods[:offset]
+        shared_rgb = load_rgb(path) if args.decoded_input else None
         for tag in order:
             sync()
             start = perf_counter()
-            image = load_rgb(path)
+            image = shared_rgb if shared_rgb is not None else load_rgb(path)
             decoded = perf_counter()
             score, amap = models[tag].predict(image)
             display_polygons(image, score, amap, 0.5, image_id)
@@ -59,13 +63,18 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--methods", nargs="+", choices=(*DEFAULT_METHODS, "fused", "fine"), default=DEFAULT_METHODS)
+    parser.add_argument("--decoded-input", action="store_true", help="Share decoded RGB per image for model-path timing")
+    parser.add_argument("--sample-per-category", type=int, help="Take an evenly spaced subset of the fixed selection")
     args = parser.parse_args()
     if len(set(args.methods)) != len(args.methods):
         parser.error("--methods must list distinct methods")
+    if args.sample_per_category is not None and args.sample_per_category < 1:
+        parser.error("--sample-per-category must be positive")
     torch.set_num_threads(2)
     sync = torch.cuda.synchronize if args.device == "cuda" else lambda: None
+    timing_start = "already decoded RGB" if args.decoded_input else "PNG decode"
     report = dict(device=args.device, gpu=torch.cuda.get_device_name() if args.device == "cuda" else None,
-                  warmup=3, timing="PNG decode through polygon generation; excludes result writes and warmup",
+                  warmup=3, timing=timing_start + " through polygon generation; excludes result writes and warmup",
                   categories={})
     for category_dir in sorted(args.models.iterdir()):
         print(f"Measuring {category_dir.name}", flush=True)
