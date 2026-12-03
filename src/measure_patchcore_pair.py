@@ -62,7 +62,9 @@ def main():
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
-    parser.add_argument("--methods", nargs="+", choices=(*DEFAULT_METHODS, "fused", "fine"), default=DEFAULT_METHODS)
+    parser.add_argument(
+        "--methods", nargs="+", choices=(*DEFAULT_METHODS, "fused", "fine", "hybrid"), default=DEFAULT_METHODS
+    )
     parser.add_argument("--decoded-input", action="store_true", help="Share decoded RGB per image for model-path timing")
     parser.add_argument("--sample-per-category", type=int, help="Take an evenly spaced subset of the fixed selection")
     args = parser.parse_args()

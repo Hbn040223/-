@@ -192,19 +192,26 @@ class PatchCoreNormalFeatureModel(NormalFeatureModel):
             center = distance.argmax()
         return choices
 
-    @torch.inference_mode()
-    def fit(self, images):
-        generator = torch.Generator().manual_seed(0)
-        patches, image_ids = [], []
+    def encoded_crops(self, images):
         for image_id, image in enumerate(images):
             for crop in self.training_crops(image):
-                features, (width, height) = self.encode(crop)
-                stride = self.descriptor_stride
-                valid = features[0, :, :(height + stride - 1) // stride, :(width + stride - 1) // stride]
-                valid = valid.flatten(1).T
-                indices = torch.randperm(len(valid), generator=generator)[:64].to(valid.device)
-                patches.append(valid[indices])
-                image_ids.extend([image_id] * len(indices))
+                features, resized = self.encode(crop)
+                yield image_id, features, resized
+
+    @torch.inference_mode()
+    def fit(self, images):
+        return self.fit_bank(self.encoded_crops(images))
+
+    def fit_bank(self, encoded_crops):
+        generator = torch.Generator().manual_seed(0)
+        patches, image_ids = [], []
+        stride = self.descriptor_stride
+        for image_id, features, (width, height) in encoded_crops:
+            valid = features[0, :, :(height + stride - 1) // stride, :(width + stride - 1) // stride]
+            valid = valid.flatten(1).T
+            indices = torch.randperm(len(valid), generator=generator)[:64].to(valid.device)
+            patches.append(valid[indices])
+            image_ids.extend([image_id] * len(indices))
         if not image_ids or image_ids[-1] < 1:
             raise ValueError("Fit requires at least two normal training images")
         points = torch.cat(patches)
@@ -230,6 +237,35 @@ class PatchCoreNormalFeatureModel(NormalFeatureModel):
         distance = torch.cdist(patches, self.bank).amin(-1) / self.bank.shape[1] ** 0.5
         scores = (distance / (distance + self.normal_scale)).reshape(1, 1, *features.shape[2:])
         return F.interpolate(scores, size=(self.image_size, self.image_size), mode="bilinear", align_corners=False)
+
+
+class PatchCoreWithStatisticalImageScore(PatchCoreNormalFeatureModel):
+    feature_mode = "patchcore_statistical_image_score"
+    method = "frozen ResNet18 layer2, PatchCore localization and per-location statistical image score"
+
+    def __init__(self, image_size=256):
+        super().__init__(image_size)
+        self.register_buffer("statistical_scale", torch.ones(()))
+
+    @torch.inference_mode()
+    def fit(self, images):
+        encoded_images = []
+
+        def collect_features():
+            for image_id, features, resized in self.encoded_crops(images):
+                encoded_images.append(features)
+                yield image_id, features, resized
+
+        bank_residual = self.fit_bank(collect_features())
+        fit_normal_statistics(
+            torch.cat(encoded_images), self.feature_mean, self.feature_variance, self.statistical_scale
+        )
+        return bank_residual
+
+    def scoring_grids(self, features):
+        location_grid = self.score_square(features)
+        image_grid = self.score_grid(features, self.feature_mean, self.feature_variance, self.statistical_scale)
+        return location_grid, image_grid
 
 
 class FusedPatchCoreNormalFeatureModel(PatchCoreNormalFeatureModel):
@@ -320,6 +356,7 @@ MODEL_TYPES = {
     MultilayerNormalFeatureModel.feature_mode: MultilayerNormalFeatureModel,
     FusionWithDeepImageScore.feature_mode: FusionWithDeepImageScore,
     PatchCoreNormalFeatureModel.feature_mode: PatchCoreNormalFeatureModel,
+    PatchCoreWithStatisticalImageScore.feature_mode: PatchCoreWithStatisticalImageScore,
     FusedPatchCoreNormalFeatureModel.feature_mode: FusedPatchCoreNormalFeatureModel,
     FineFusedPatchCoreNormalFeatureModel.feature_mode: FineFusedPatchCoreNormalFeatureModel,
     TiledPatchCoreNormalFeatureModel.feature_mode: TiledPatchCoreNormalFeatureModel,
