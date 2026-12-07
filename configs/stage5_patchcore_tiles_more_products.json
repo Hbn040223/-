@@ -1,0 +1,10 @@
+{
+  "categories": ["capacitor1", "iron_lattice", "spindle_top"],
+  "train_images_per_category": 0,
+  "development_images_per_label": 0,
+  "image_size": 256,
+  "feature_mode": "patchcore_layer2_tiles",
+  "device": "cpu",
+  "seed": 0,
+  "visualization_threshold": 0.5
+}
