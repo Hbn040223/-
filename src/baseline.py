@@ -18,6 +18,11 @@ def feature_distance(features, mean, variance):
     return ((features - mean).square() / variance).mean(1, keepdim=True).sqrt()
 
 
+def top_percent_score(grid):
+    valid = grid.flatten()
+    return torch.topk(valid, max(1, valid.numel() // 100)).values.mean()
+
+
 def fit_normal_statistics(features, mean, variance, scale):
     if features.shape[0] < 2:
         raise ValueError("Fit requires at least two normal training images")
@@ -109,8 +114,7 @@ class NormalFeatureModel(nn.Module):
         location_grid, image_grid = self.scoring_grids(features)
         cropped = location_grid[:, :, :height, :width]
         restored = F.interpolate(cropped, size=(original_size[1], original_size[0]), mode="bilinear", align_corners=False)
-        valid = image_grid[:, :, :height, :width].flatten()
-        image_score = torch.topk(valid, max(1, valid.numel() // 100)).values.mean()
+        image_score = top_percent_score(image_grid[:, :, :height, :width])
         return float(image_score), restored[0, 0].cpu().numpy().astype(np.float32, copy=self.copy_output)
 
 
@@ -313,6 +317,9 @@ class TiledPatchCoreNormalFeatureModel(PatchCoreNormalFeatureModel):
     def training_crops(self, image):
         return (image.crop(box) for box in self.crop_boxes(image.size))
 
+    def tiled_image_score(self, image, heat):
+        return top_percent_score(heat)
+
     def blend_axis(self, start, end, total):
         length = end - start
         weights = self.bank.new_ones(length)
@@ -346,9 +353,36 @@ class TiledPatchCoreNormalFeatureModel(PatchCoreNormalFeatureModel):
             heat[:, :, y_slice, x_slice] += grid * blend
             weights[:, :, y_slice, x_slice] += blend
         heat = heat / weights
-        image_score = torch.topk(heat.flatten(), max(1, heat.numel() // 100)).values.mean()
+        image_score = self.tiled_image_score(image, heat)
         restored = F.interpolate(heat, size=(height, width), mode="bilinear", align_corners=False)
         return float(image_score), restored[0, 0].cpu().numpy().astype(np.float32, copy=self.copy_output)
+
+
+class TiledPatchCoreWithStatisticalImageScore(TiledPatchCoreNormalFeatureModel):
+    feature_mode = "patchcore_tiles_statistical_image_score"
+    method = "overlapping layer2 PatchCore crops for localization and full-image layer2 statistics for scoring"
+
+    def __init__(self, image_size=256):
+        super().__init__(image_size)
+        self.register_buffer("statistical_scale", torch.ones(()))
+
+    @torch.inference_mode()
+    def fit(self, images):
+        full_features = []
+
+        def collect_images():
+            for image in images:
+                full_features.append(self.encode(image)[0])
+                yield image
+
+        residual = super().fit(collect_images())
+        fit_normal_statistics(torch.cat(full_features), self.feature_mean, self.feature_variance, self.statistical_scale)
+        return residual
+
+    def tiled_image_score(self, image, heat):
+        features, (width, height) = self.encode(image)
+        grid = self.score_grid(features, self.feature_mean, self.feature_variance, self.statistical_scale)
+        return top_percent_score(grid[:, :, :height, :width])
 
 
 MODEL_TYPES = {
@@ -360,6 +394,7 @@ MODEL_TYPES = {
     FusedPatchCoreNormalFeatureModel.feature_mode: FusedPatchCoreNormalFeatureModel,
     FineFusedPatchCoreNormalFeatureModel.feature_mode: FineFusedPatchCoreNormalFeatureModel,
     TiledPatchCoreNormalFeatureModel.feature_mode: TiledPatchCoreNormalFeatureModel,
+    TiledPatchCoreWithStatisticalImageScore.feature_mode: TiledPatchCoreWithStatisticalImageScore,
 }
 
 
