@@ -42,7 +42,7 @@ def corrected_heatmap(raw, reference):
     return (raw - bias + 1.0) / 3.0
 
 
-def evaluate(args, reference, rows, pred_dir, evaluator, curve, corrected):
+def evaluate(args, reference, rows, pred_dir, evaluator, curve, corrected, predict_map=None):
     index = read(pred_dir / "pred.json")
     if set(index) != {f"test/{row['id']}.png" for row in rows}:
         raise ValueError("Prediction manifest differs from evaluation split")
@@ -50,7 +50,7 @@ def evaluate(args, reference, rows, pred_dir, evaluator, curve, corrected):
     normal_indices = []
     for row in rows:
         pred = index[f"test/{row['id']}.png"]
-        raw = np.load(pred_dir / pred["anomaly_map"], mmap_mode="r")
+        raw = (np.load(pred_dir / pred["anomaly_map"], mmap_mode="r") if predict_map is None else predict_map(row))
         with Image.open(args.data_root / row["image"]) as image:
             width, height = image.size
         if raw.shape != (height, width):
