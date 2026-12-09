@@ -175,7 +175,10 @@ def load_pretrained(model: NormalFeatureModel, path: Path):
 
 def load_model(path: Path, device: str = "cpu") -> NormalFeatureModel:
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-    if checkpoint["format_version"] != 1:
+    if "format_version" not in checkpoint and checkpoint.get("version") in (1, 2):
+        from vit_ad import Detector
+        return Detector(path, device, checkpoint=checkpoint)
+    if checkpoint.get("format_version") != 1:
         raise ValueError("Unsupported baseline checkpoint version")
     feature_mode = checkpoint.get("feature_mode", NormalFeatureModel.feature_mode)
     if feature_mode not in MODEL_TYPES:

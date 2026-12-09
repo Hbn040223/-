@@ -15,9 +15,19 @@ from omni_ad import load_rgb
 
 
 def display_polygons(image, score, amap, threshold, name):
-    if amap.shape != (image.height, image.width) or not np.isfinite(amap).all() or not 0 <= score <= 1 or amap.min() < 0 or amap.max() > 1:
+    if amap.shape != (image.height, image.width) or not 0 <= score <= 1:
         raise ValueError(f"Invalid output for {name}")
-    contours, _ = cv2.findContours((amap >= threshold).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if amap.dtype == np.float32 and amap.size >= 8_000_000:
+        upper = float(np.nextafter(np.float32(1), np.float32(np.inf)))
+        finite_and_in_range, _ = cv2.checkRange(amap, quiet=True, minVal=0, maxVal=upper)
+        if not finite_and_in_range:
+            raise ValueError(f"Invalid output for {name}")
+        mask = cv2.compare(amap, float(np.float32(threshold)), cv2.CMP_GE)
+    else:
+        if not np.isfinite(amap).all() or amap.min() < 0 or amap.max() > 1:
+            raise ValueError(f"Invalid output for {name}")
+        mask = (amap >= threshold).astype(np.uint8)
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     polygons = []
     for contour in contours:
         points = cv2.approxPolyDP(contour, 1.0, True).reshape(-1, 2)
@@ -89,22 +99,22 @@ def main():
                 (display / f"{path.stem}.json").write_text(json.dumps(polygons), encoding="utf-8")
                 log.write(f"reasoning imageName={path.name},sequence={index},algRunTime={elapsed:.6f},sdkRunTime={elapsed:.6f}\n")
                 log.flush()
+            frozen = all(torch.equal(value.detach().cpu(), before[key]) for key, value in model.state_dict().items())
+            if not frozen:
+                raise RuntimeError("Model state changed during inference")
+            (args.out / "pred.json").write_text(json.dumps(predictions, indent=2), encoding="utf-8")
+            metadata = {"device": args.device, "state_unchanged": frozen, "images": times,
+                        "mean_ms": float(np.mean([row["milliseconds"] for row in times])),
+                        "p95_ms": float(np.percentile([row["milliseconds"] for row in times], 95)),
+                        "observed_process_rss_mb": psutil.Process().memory_info().rss / 2**20,
+                        "timing": "includes decode/preprocess/model/restore/contours, excludes model load, recorded warmup and result file writes",
+                        "warmup_iterations": args.warmup, "warmup_seconds": warmup_seconds,
+                        "visualization_threshold": args.threshold, "reuse_host_array": args.reuse_host_array}
+            (args.out / "inference.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
             log.write("reasoning close success\n")
         except Exception as exc:
             log.write(f"reasoning error, code=0x80100000, message={exc}\n")
             raise
-    frozen = all(torch.equal(value.detach().cpu(), before[key]) for key, value in model.state_dict().items())
-    if not frozen:
-        raise RuntimeError("Model state changed during inference")
-    (args.out / "pred.json").write_text(json.dumps(predictions, indent=2), encoding="utf-8")
-    metadata = {"device": args.device, "state_unchanged": frozen, "images": times,
-                "mean_ms": float(np.mean([row["milliseconds"] for row in times])),
-                "p95_ms": float(np.percentile([row["milliseconds"] for row in times], 95)),
-                "observed_process_rss_mb": psutil.Process().memory_info().rss / 2**20,
-                "timing": "includes decode/preprocess/model/restore/contours, excludes model load, recorded warmup and result file writes",
-                "warmup_iterations": args.warmup, "warmup_seconds": warmup_seconds,
-                "visualization_threshold": args.threshold, "reuse_host_array": args.reuse_host_array}
-    (args.out / "inference.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(f"Predicted {len(paths)} images, mean {metadata['mean_ms']:.1f}ms, frozen={frozen}")
 
 

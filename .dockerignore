@@ -7,6 +7,8 @@
 !docker/start.sh
 !pretrained/
 !pretrained/resnet18-f37072fd.pth
+!pretrained/dinov2_vits14_pretrain.pth
+!pretrained/weights.json
 !赛事资料/
 !赛事资料/官方离线评测脚本/
 !赛事资料/官方离线评测脚本/eval_offline.py

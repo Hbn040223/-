@@ -1,9 +1,11 @@
 """Fit normal feature statistics and save output.bin using only a normal image directory."""
 
 import argparse
+from datetime import timedelta
 import json
 from pathlib import Path
 import time
+from types import SimpleNamespace
 
 import psutil
 import torch
@@ -15,6 +17,7 @@ from omni_ad import load_rgb
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--train-dir", type=Path, required=True)
+    parser.add_argument("--backbone", choices=("resnet18", "dinov2_vits14"), default="resnet18")
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--image-size", type=int, default=256)
@@ -26,6 +29,38 @@ def main():
         parser.error("limit must be nonnegative")
     torch.manual_seed(0)
     torch.set_num_threads(2)
+    if args.backbone == "dinov2_vits14":
+        from vit_ad import LONG_EDGE, fit
+        if args.image_size != LONG_EDGE or args.limit:
+            parser.error("DINOv2 Exp-0 requires image size 256 and the complete normal sample set")
+        folders = sorted(args.train_dir.glob("*/train/good"))
+        flat = sorted(args.train_dir.glob("*.png"))
+        if folders and flat:
+            parser.error("Training data mixes flat PNGs and product directories")
+        if not folders and len(flat) < 2:
+            parser.error("Provide at least two flat normal PNGs, or product train/good directories")
+        if args.out.exists() and any(args.out.iterdir()):
+            raise FileExistsError(f"Training output directory must be empty: {args.out}")
+        args.out.mkdir(parents=True, exist_ok=True)
+        start = time.perf_counter()
+        with (args.out / "state.txt").open("w", encoding="utf-8", buffering=1) as state:
+            state.write("Start DINOv2 normal prototype fitting\n")
+
+            def report_iteration(step, total, iteration_time, remaining, loss):
+                peak = torch.cuda.max_memory_allocated() / 2**20 if args.device == "cuda" else 0
+                eta = timedelta(seconds=round(remaining))
+                state.write(f"Epoch(train) [{step}][1/1] Iter: {step}/{total} eta:{eta} "
+                            f"time:{iteration_time:.6f} memory:{peak:.3f} loss:{loss:.6f}\n")
+
+            report = fit(SimpleNamespace(
+                backbone="dinov2_small", data=args.train_dir, folders=folders or [args.train_dir],
+                weights=args.weights, model=args.out / "output.bin", device=args.device,
+            ), report_iteration=report_iteration)
+            report["training_seconds_including_io_load_and_save"] = time.perf_counter() - start
+            report["loss"] = "mean cosine distance to assigned prototypes before each centroid update"
+            (args.out / "training.json").write_text(json.dumps(report), encoding="utf-8")
+            state.write("finish normal prototype fitting\n")
+        return
     images = sorted(args.train_dir.glob("*.png"))
     if args.limit:
         images = images[:args.limit]

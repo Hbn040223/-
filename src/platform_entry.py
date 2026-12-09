@@ -28,7 +28,8 @@ def main():
     parser.add_argument("mode", choices=["train", "predict"])
     parser.add_argument("--input", type=Path, default=Path("/input"))
     parser.add_argument("--output", type=Path, default=Path("/output"))
-    parser.add_argument("--weights", type=Path, default=Path("/opt/qzb/pretrained/resnet18-f37072fd.pth"))
+    parser.add_argument("--weights", type=Path)
+    parser.add_argument("--backbone", choices=("resnet18", "dinov2_vits14"))
     parser.add_argument("--device", choices=["cpu", "cuda"], help="Override the requested platform device for local checks")
     parser.add_argument("--image-size", type=int, default=256)
     args = parser.parse_args()
@@ -53,9 +54,15 @@ def run(args):
     scripts = Path(__file__).parent
     if args.mode == "train":
         device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+        directory = scripts.parent / "pretrained"
+        manifest_path = directory / "weights.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+        backbone = args.backbone or manifest.get("backbone", "resnet18")
+        default_files = {"resnet18": "resnet18-f37072fd.pth", "dinov2_vits14": "dinov2_vits14_pretrain.pth"}
+        weights = args.weights or directory / default_files[backbone]
         command = [sys.executable, str(scripts / "train.py"),
                    "--train-dir", str(args.input / "original/input_data/images/train"),
-                   "--weights", str(args.weights), "--out", str(args.output),
+                   "--weights", str(weights), "--backbone", backbone, "--out", str(args.output),
                    "--image-size", str(args.image_size), "--device", device]
     else:
         param = json.loads((args.input / "param.json").read_text(encoding="utf-8"))
