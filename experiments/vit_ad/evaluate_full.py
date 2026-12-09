@@ -93,11 +93,14 @@ def main():
     p.add_argument("--manifest", type=Path, default=Path(__file__).with_name("development.json"))
     p.add_argument("--official-dir", type=Path, default=Path(__file__).resolve().parents[2] / "赛事资料" / "官方离线评测脚本")
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    p.add_argument("--fp16", action="store_true", help="Use CUDA FP16 autocast")
     args = p.parse_args()
+    if args.fp16 and args.device != "cuda":
+        p.error("--fp16 requires --device cuda")
     sys.path.insert(0, str(args.official_dir.resolve()))
     import eval_offline as official
     torch.set_num_threads(4)
-    detector = Detector(args.model, args.device)
+    detector = Detector(args.model, args.device, fp16=args.fp16)
     manifest = json.loads(args.manifest.read_text())
     if len(manifest) != len(set(manifest)):
         raise ValueError("Duplicate development paths")
@@ -116,6 +119,7 @@ def main():
     summary = dict(model=args.model.name, model_sha256=hashlib.sha256(args.model.read_bytes()).hexdigest(),
                    manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest(), images=len(timings),
                    categories=len(results), macro=macro, per_category=results, inference_device=args.device,
+                   precision="fp16_autocast" if args.fp16 else "fp32",
                    latency_ms=dict(median=float(np.median(timings)), p95=float(np.percentile(timings,95)),
                                    max=max(timings), over_100=sum(v>100 for v in timings)),
                    timing="batch 1; decode to original heatmap and scalar score; excludes contours and output writes")
