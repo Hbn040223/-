@@ -21,7 +21,7 @@ from validate_tiled_holdout import load_validated_model
 CATEGORY = "infusion_bottle_bottom5"
 
 
-def evaluate_split(args, rows, source, pred, model, scale, target, evaluator, curve):
+def evaluate_split(args, rows, source, pred, model, adjust_heat, method, target, evaluator, curve):
     if rows != read(source / "selection.json"):
         raise ValueError("Frozen input manifest differs from the requested split")
     old = read(pred / "pred.json")
@@ -35,35 +35,35 @@ def evaluate_split(args, rows, source, pred, model, scale, target, evaluator, cu
             raise ValueError(f"Frozen tiled map differs for {name}")
         if target.name == "holdout" and score != old[name]["anomaly_score"]:
             raise ValueError(f"Frozen image score differs for {name}")
-        heat = weight_heat(base, line_contrast(image, dark_only=True), scale)
+        heat = adjust_heat(image, base)
         path = row["id"] + ".npy"
         np.save(target / path, heat, allow_pickle=False)
         trial[name] = {"anomaly_score": score, "anomaly_map": path}
     write(target / "pred.json", trial)
     results = {}
-    for method, folder in (("tiled", pred), ("dark", target)):
+    for name, folder in (("tiled", pred), (method, target)):
         record = evaluate(args, None, rows, folder, evaluator, curve, False)
-        results[method] = {k.replace("crack", "defect"): v for k, v in record.items()}
+        results[name] = {k.replace("crack", "defect"): v for k, v in record.items()}
     reference = read(source / "evaluation/result.json")["result"]
     subprocess.run([sys.executable, str(Path(__file__).with_name("evaluate_offline.py")),
                     "--official-dir", str(args.official_dir), "--data-root", str(args.data_root),
                     "--manifest", str(source / "selection.json"), "--pred", str(target),
                     "--out", str(target / "official")], check=True)
     official = read(target / "official/result.json")["result"]
-    for name, expected in (("tiled", reference), ("dark", official)):
+    for name, expected in (("tiled", reference), (method, official)):
         if any(abs(results[name][k] - expected[k]) > 1e-10 for k in ("pixel_ap", "pixel_f1")):
             raise ValueError(f"Official pixel metric mismatch for {name}")
     print(target.name, {name: x["pixel_ap"] for name, x in results.items()}, flush=True)
-    results["official_dark"] = official
+    results["official_" + method] = official
     return results
 
 
-def holdout_sensitivity(args, rows, pred, trial, evaluator, curve):
+def holdout_sensitivity(args, rows, pred, trial, evaluator, curve, method="dark"):
     """Keep all normal images; omit one anomalous image at a time from both arms."""
-    masks, scores = [], {"tiled": [], "dark": []}
-    indexes = {name: read(folder / "pred.json") for name, folder in (("tiled", pred), ("dark", trial))}
+    masks, scores = [], {"tiled": [], method: []}
+    indexes = {name: read(folder / "pred.json") for name, folder in (("tiled", pred), (method, trial))}
     for row in rows:
-        for name, folder in (("tiled", pred), ("dark", trial)):
+        for name, folder in (("tiled", pred), (method, trial)):
             item = indexes[name][f"test/{row['id']}.png"]
             raw = np.load(folder / item["anomaly_map"], mmap_mode="r")
             shape = evaluator.target_size(*raw.shape, 512)
@@ -105,9 +105,12 @@ def main():
     result = {"category": CATEGORY, "device": "cpu", "normal_images": len(normal), "contrast_scale": scale,
               "checkpoint_sha256": digest, "split_sha256": sha256(args.split.read_bytes()).hexdigest()}
     print("Calibrated on", len(normal), "normal images, scale", scale, flush=True)
+    def adjust(image, base):
+        return weight_heat(base, line_contrast(image, dark_only=True), scale)
+
     for tag, rows, source, pred in (("development", dev, args.case, args.case / "pred"),
                                     ("holdout", hold, args.integrated, args.integrated / "input/pred")):
-        result[tag] = evaluate_split(args, rows, source, pred, model, scale, args.out / tag,
+        result[tag] = evaluate_split(args, rows, source, pred, model, adjust, "dark", args.out / tag,
                                      eval_offline, metrics.precision_recall_curve)
         write(args.out / "result.json", result)
     result["holdout_omit_one_defect_image_pixel_ap"] = holdout_sensitivity(
