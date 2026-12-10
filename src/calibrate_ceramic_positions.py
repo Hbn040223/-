@@ -46,9 +46,8 @@ def evaluate(args, reference, rows, pred_dir, evaluator, curve, corrected, predi
     index = read(pred_dir / "pred.json")
     if set(index) != {f"test/{row['id']}.png" for row in rows}:
         raise ValueError("Prediction manifest differs from evaluation split")
-    masks, maps, diagnostic = [], [], []
-    normal_indices = []
-    for row in rows:
+
+    def aligned(row):
         pred = index[f"test/{row['id']}.png"]
         raw = (np.load(pred_dir / pred["anomaly_map"], mmap_mode="r") if predict_map is None else predict_map(row))
         with Image.open(args.data_root / row["image"]) as image:
@@ -67,6 +66,17 @@ def evaluate(args, reference, rows, pred_dir, evaluator, curve, corrected, predi
             mask = evaluator._resize_mask(mask, *shape)
         else:
             mask = np.zeros(shape, dtype=np.uint8)
+        return amap, mask
+
+    return score_aligned_maps(rows, aligned, curve)
+
+
+def score_aligned_maps(rows, aligned, curve):
+    masks, maps, diagnostic = [], [], []
+    normal_indices = []
+    for row in rows:
+        amap, mask = aligned(row)
+        if not row["label"]:
             normal_indices.append(len(maps))
         values, gt = amap.ravel(), mask.ravel()
         if row["label"]:
