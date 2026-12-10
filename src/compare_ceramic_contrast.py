@@ -10,38 +10,12 @@ import cv2
 import numpy as np
 import torch
 
-from baseline import TiledPatchCoreNormalFeatureModel, TiledPatchCoreWithStatisticalImageScore, load_model
+from baseline import TiledPatchCoreNormalFeatureModel, TiledPatchCoreWithStatisticalImageScore, line_contrast, load_model, weight_heat
 from calibrate_ceramic_positions import score_aligned_maps
 from compare_patchcore import read
 from evaluate_tiled_full_development import development_cases, write
 from omni_ad import load_rgb, training_images
 from validate_tiled_holdout import load_validated_model
-
-
-def line_contrast(image):
-    width, height = image.size
-    scale = 1024 / max(width, height)
-    rgb = cv2.resize(np.asarray(image), (max(1, round(width*scale)), max(1, round(height*scale))),
-                     interpolation=cv2.INTER_AREA).astype(np.float32)
-    rgb = cv2.GaussianBlur(rgb, (3, 3), 0.8)
-    dark = -cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
-    red = rgb[:, :, 0] - (rgb[:, :, 1] + rgb[:, :, 2]) / 2
-    channels = np.stack((dark, red), axis=-1)
-    h, w = dark.shape
-    padded = cv2.copyMakeBorder(channels, 8, 8, 8, 8, cv2.BORDER_REPLICATE)
-    response = np.zeros_like(channels)
-    for radius in (4, 8):
-        diagonal = round(radius / np.sqrt(2))
-        for dy, dx in ((0, radius), (radius, 0), (diagonal, diagonal), (diagonal, -diagonal)):
-            first = padded[8+dy:8+dy+h, 8+dx:8+dx+w]
-            second = padded[8-dy:8-dy+h, 8-dx:8-dx+w]
-            np.maximum(response, channels - np.maximum(first, second), out=response)
-    return response
-
-
-def weight_heat(base, signal, scale):
-    weight = 0.25 + 0.75 * signal / (signal + scale)
-    return base * cv2.resize(weight, (base.shape[1], base.shape[0]), interpolation=cv2.INTER_LINEAR)
 
 
 def measure(args, rows, model, scales, evaluator, curve, split_name, variants):

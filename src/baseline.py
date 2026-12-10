@@ -3,6 +3,7 @@
 from hashlib import sha256
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image
 import torch
@@ -358,6 +359,35 @@ class TiledPatchCoreNormalFeatureModel(PatchCoreNormalFeatureModel):
         return float(image_score), restored[0, 0].cpu().numpy().astype(np.float32, copy=self.copy_output)
 
 
+def line_contrast(image, *, dark_only=False):
+    width, height = image.size
+    scale = 1024 / max(width, height)
+    rgb = cv2.resize(np.asarray(image), (max(1, round(width*scale)), max(1, round(height*scale))),
+                     interpolation=cv2.INTER_AREA).astype(np.float32)
+    rgb = cv2.GaussianBlur(rgb, (3, 3), 0.8)
+    dark = -cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    if dark_only:
+        channels = dark
+    else:
+        red = rgb[:, :, 0] - (rgb[:, :, 1] + rgb[:, :, 2]) / 2
+        channels = np.stack((dark, red), axis=-1)
+    h, w = dark.shape
+    padded = cv2.copyMakeBorder(channels, 8, 8, 8, 8, cv2.BORDER_REPLICATE)
+    response = np.zeros_like(channels)
+    for radius in (4, 8):
+        diagonal = round(radius / np.sqrt(2))
+        for dy, dx in ((0, radius), (radius, 0), (diagonal, diagonal), (diagonal, -diagonal)):
+            first = padded[8+dy:8+dy+h, 8+dx:8+dx+w]
+            second = padded[8-dy:8-dy+h, 8-dx:8-dx+w]
+            np.maximum(response, channels - np.maximum(first, second), out=response)
+    return response
+
+
+def weight_heat(base, signal, scale):
+    weight = 0.25 + 0.75 * signal / (signal + scale)
+    return base * cv2.resize(weight, (base.shape[1], base.shape[0]), interpolation=cv2.INTER_LINEAR)
+
+
 class TiledPatchCoreWithStatisticalImageScore(TiledPatchCoreNormalFeatureModel):
     feature_mode = "patchcore_tiles_statistical_image_score"
     method = "overlapping layer2 PatchCore crops for localization and full-image layer2 statistics for scoring"
@@ -365,6 +395,22 @@ class TiledPatchCoreWithStatisticalImageScore(TiledPatchCoreNormalFeatureModel):
     def __init__(self, image_size=256):
         super().__init__(image_size)
         self.register_buffer("statistical_scale", torch.ones(()))
+        self.dark_contrast_scale = None
+
+    def enable_dark_contrast(self, extra, scale):
+        if (not isinstance(extra, torch.Tensor) or extra.ndim != 2 or extra.shape[0] == 0
+                or extra.shape[1] != self.bank.shape[1] or extra.dtype != self.bank.dtype
+                or not torch.isfinite(extra).all() or not np.isfinite(scale) or scale <= 0):
+            raise ValueError("Invalid calibrated bank or dark-line contrast scale")
+        self.bank = torch.cat((self.bank, extra.to(self.bank.device)))
+        self.dark_contrast_scale = float(scale)
+
+    @torch.inference_mode()
+    def predict(self, image):
+        score, heat = super().predict(image)
+        if self.dark_contrast_scale is not None:
+            heat = weight_heat(heat, line_contrast(image, dark_only=True), self.dark_contrast_scale)
+        return score, heat
 
     @torch.inference_mode()
     def fit(self, images):
@@ -416,4 +462,9 @@ def load_model(path: Path, device: str = "cpu") -> NormalFeatureModel:
         raise ValueError(f"Unsupported checkpoint feature mode: {feature_mode}")
     model = MODEL_TYPES[feature_mode](checkpoint["image_size"])
     model.load_state_dict(checkpoint["state_dict"], strict=True)
+    if "ceramic_dark_contrast" in checkpoint:
+        if type(model) is not TiledPatchCoreWithStatisticalImageScore:
+            raise ValueError("Ceramic dark contrast requires the integrated tiled checkpoint")
+        config = checkpoint["ceramic_dark_contrast"]
+        model.enable_dark_contrast(config["extra_descriptors"], config["scale"])
     return model.to(device).eval()
