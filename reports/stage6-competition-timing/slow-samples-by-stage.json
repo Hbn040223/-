@@ -1,0 +1,146 @@
+{
+  "screw_thread": [
+    {
+      "image": "3fcc1f8545cb695f7796.png",
+      "preprocess_ms": 21.02337870746851,
+      "model_ms": 1.396126113831997,
+      "postprocess_ms": 42.34117642045021
+    },
+    {
+      "image": "a1e60ba619bd3d6242cd.png",
+      "preprocess_ms": 20.820231176912785,
+      "model_ms": 1.309126615524292,
+      "postprocess_ms": 30.935890041291714
+    },
+    {
+      "image": "4ed8ce1facd1f375ed12.png",
+      "preprocess_ms": 38.531893864274025,
+      "model_ms": 4.006930626928806,
+      "postprocess_ms": 16.752892173826694
+    },
+    {
+      "image": "9b9ef6447812160f8d74.png",
+      "preprocess_ms": 21.368185989558697,
+      "model_ms": 1.7790719866752625,
+      "postprocess_ms": 34.22023635357618
+    },
+    {
+      "image": "a740a47761bf654c2c5f.png",
+      "preprocess_ms": 31.607682816684246,
+      "model_ms": 1.3662762939929962,
+      "postprocess_ms": 23.901171050965786
+    },
+    {
+      "image": "785b2a648c7c00b5746f.png",
+      "preprocess_ms": 23.084509186446667,
+      "model_ms": 1.3398760929703712,
+      "postprocess_ms": 13.61035369336605
+    },
+    {
+      "image": "824e2e3c0ff2ff939bee.png",
+      "preprocess_ms": 23.026539012789726,
+      "model_ms": 1.3224370777606964,
+      "postprocess_ms": 22.50729501247406
+    },
+    {
+      "image": "866d0e54f389be32f6bc.png",
+      "preprocess_ms": 21.63976337760687,
+      "model_ms": 1.6736024990677834,
+      "postprocess_ms": 13.68002314120531
+    }
+  ],
+  "cloth3": [
+    {
+      "image": "589fd30c5ecb753eb0ec.png",
+      "preprocess_ms": 21.203537471592426,
+      "model_ms": 1.666163094341755,
+      "postprocess_ms": 42.82802063971758
+    },
+    {
+      "image": "d28b36993b9b9ee234d5.png",
+      "preprocess_ms": 22.55625370889902,
+      "model_ms": 1.7173318192362785,
+      "postprocess_ms": 63.99760954082012
+    },
+    {
+      "image": "e3d5b2d8d677be312fff.png",
+      "preprocess_ms": 21.90467994660139,
+      "model_ms": 1.631324179470539,
+      "postprocess_ms": 15.51023405045271
+    },
+    {
+      "image": "e49da2af3e35771739c9.png",
+      "preprocess_ms": 32.31043554842472,
+      "model_ms": 4.9177613109350204,
+      "postprocess_ms": 33.572712913155556
+    },
+    {
+      "image": "a3773f6621abdd1efb71.png",
+      "preprocess_ms": 23.64181261509657,
+      "model_ms": 1.6918433830142021,
+      "postprocess_ms": 15.18531795591116
+    },
+    {
+      "image": "d4e1e02ae94ca627da38.png",
+      "preprocess_ms": 33.678351901471615,
+      "model_ms": 2.6923837140202522,
+      "postprocess_ms": 17.338115721940994
+    },
+    {
+      "image": "7fe5e933b6b27cd7c31b.png",
+      "preprocess_ms": 21.446024999022484,
+      "model_ms": 1.2827971950173378,
+      "postprocess_ms": 16.16060733795166
+    }
+  ],
+  "ceramic_wafer": [
+    {
+      "image": "9d87493778611f8adaf9.png",
+      "preprocess_ms": 29.521173797547817,
+      "model_ms": 2.1902676671743393,
+      "postprocess_ms": 50.57198368012905
+    },
+    {
+      "image": "96ea52b1d61c937a6f3b.png",
+      "preprocess_ms": 29.31141573935747,
+      "model_ms": 1.478005200624466,
+      "postprocess_ms": 67.11644679307938
+    },
+    {
+      "image": "89092decc66f6a619870.png",
+      "preprocess_ms": 33.98716822266579,
+      "model_ms": 1.8387120217084885,
+      "postprocess_ms": 59.90756954997778
+    },
+    {
+      "image": "836445117cb3197af0ba.png",
+      "preprocess_ms": 30.51441442221403,
+      "model_ms": 1.3791853561997414,
+      "postprocess_ms": 78.25582474470139
+    },
+    {
+      "image": "9a3156ee2d31c6180e35.png",
+      "preprocess_ms": 29.648931697010994,
+      "model_ms": 1.5325136482715607,
+      "postprocess_ms": 49.79326017200947
+    },
+    {
+      "image": "99e3f6961f548b9085ee.png",
+      "preprocess_ms": 31.009328551590443,
+      "model_ms": 1.430685631930828,
+      "postprocess_ms": 53.24667505919933
+    },
+    {
+      "image": "35c0e0f55fed40854250.png",
+      "preprocess_ms": 45.80328054726124,
+      "model_ms": 4.997389391064644,
+      "postprocess_ms": 54.624130949378014
+    },
+    {
+      "image": "a47ec976ffed140a913f.png",
+      "preprocess_ms": 29.263836331665516,
+      "model_ms": 1.6690930351614952,
+      "postprocess_ms": 43.7303502112627
+    }
+  ]
+}

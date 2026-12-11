@@ -1,0 +1,39 @@
+{
+  "image_code_git": "9e0f0d8",
+  "report_git": "55ac9d7",
+  "image_tag": "docker.io/library/qizhi-task1:stage5",
+  "zip_name": "qizhi-task1-stage5.zip",
+  "zip_sha256": "43d266a8bb9f2dfd7590838a69849e29321f24e5d0c2ffe35920bdd851995606",
+  "zip_bytes": 4555797745,
+  "image_files": {
+    "docker/start.sh": "161f11cd9d793c1276707955d11722c1f5c692cbef3be55fa3dd4959b8d2448a",
+    "src/platform_entry.py": "c7fc6602e15d76601a67f5cca48324a1fcdf05f3187ec98be0099c57b8da191d",
+    "src/train.py": "968f6e9d4a40198c58f756eba53067a254cddcaea779c35b0a140ab6f3d13929",
+    "src/predict.py": "62ca04181e95276f43b10229a3f6b3128f4fac6de69a698505c4df263f5c6147",
+    "src/baseline.py": "b519976b3449289e2a8b96321aed97349e4bd6250a4859dbb6a124be2f25184c",
+    "src/omni_ad.py": "62afa5bd3fde6e9c594c2c510f725fa2138e33ef0bafd9a379a789cc405feaf2",
+    "pretrained/resnet18-f37072fd.pth": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "official_eval/eval_offline.py": "7940bf7d2600574ce835406cd115ff540f65d555f71b51c36ee7573dd1c04f60",
+    "official_eval/metrics.py": "446eedfbef54149b635892fabab068b065054ee963c81412e93284d6d4ab1c37"
+  },
+  "split_sha256": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+  "expected": {
+    "development": 1760,
+    "holdout": 448,
+    "holdout_categories": 29,
+    "holdout_normal": 155,
+    "training_images": 2252,
+    "training_categories": 30
+  },
+  "settings": {
+    "feature_mode": "layer2",
+    "image_size": 256,
+    "seed": 0,
+    "display_threshold": 0.5,
+    "eval_long_edge": 512,
+    "rounds": 3,
+    "warmup": 0,
+    "fit_rounds": 1,
+    "gpu_allocator_limit_bytes": 24000000000
+  }
+}
