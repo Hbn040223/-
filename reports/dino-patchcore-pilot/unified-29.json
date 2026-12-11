@@ -1,0 +1,520 @@
+{
+  "images": 448,
+  "categories": {
+    "spindle_top": {
+      "images": 4,
+      "checkpoint_sha256": "21a94e73095814f3f3f76a831acb5cdebcfbb1bf6de6a47f1357d7ff79866c1e",
+      "metrics": {
+        "pixel_ap": 0.14834482811153382,
+        "pixel_f1": 0.2786682666874778,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": true,
+      "difference_from_expected": {
+        "pixel_ap": 3.424598797596712e-07,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "iron_lattice": {
+      "images": 10,
+      "checkpoint_sha256": "c9d4cbb7ff5494cbe5379b2bbda9c3f7696279dcc065a37afeead9c60d4c8951",
+      "metrics": {
+        "pixel_ap": 0.5088178896863321,
+        "pixel_f1": 0.5473213838817399,
+        "image_ap": 0.7027777777777777,
+        "image_f1": 0.8333332833333363
+      },
+      "dino_tiles": true,
+      "difference_from_expected": {
+        "pixel_ap": -5.018617523333546e-06,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "infusion_bottle_bottom5": {
+      "images": 9,
+      "checkpoint_sha256": "f789966f69817c6d0d503cb61c58b18250f2f8c63597d3458e8c3f2efabd4fd6",
+      "metrics": {
+        "pixel_ap": 0.0881496680187983,
+        "pixel_f1": 0.16470585124611314,
+        "image_ap": 0.9266666666666667,
+        "image_f1": 0.9090908595041349
+      },
+      "dino_tiles": true,
+      "difference_from_expected": {
+        "pixel_ap": -1.484283428804245e-07,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "capacitor1": {
+      "images": 22,
+      "checkpoint_sha256": "8e00f050bf761162d14f13d296ab25326f0c9d55d078293c589fa3e49a620958",
+      "metrics": {
+        "pixel_ap": 0.047382207814504834,
+        "pixel_f1": 0.09747344634441989,
+        "image_ap": 0.9967320261437909,
+        "image_f1": 0.9714285214693903
+      },
+      "dino_tiles": true,
+      "difference_from_expected": {
+        "pixel_ap": -4.8900179676347744e-08,
+        "pixel_f1": 6.113909594984701e-07,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "ceramic_wafer": {
+      "images": 29,
+      "checkpoint_sha256": "05d8806e2bd857d524480d85db685dc7575f1731eac319dd53986809376959a6",
+      "metrics": {
+        "pixel_ap": 0.4988472479932976,
+        "pixel_f1": 0.5215929596459409,
+        "image_ap": 0.9458043110292246,
+        "image_f1": 0.8823528911764733
+      },
+      "dino_tiles": true,
+      "difference_from_expected": {
+        "pixel_ap": 6.528978744868574e-07,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "air_conditioner_filter": {
+      "images": 19,
+      "checkpoint_sha256": "8a771835d1ca61c7fc8b16dc049083537bb6342732f74bdf4c54ffba7364e0de",
+      "metrics": {
+        "pixel_ap": 0.08889107513396573,
+        "pixel_f1": 0.13702536954894706,
+        "image_ap": 0.6916666666666667,
+        "image_f1": 0.7499999507812533
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "battery_piece": {
+      "images": 3,
+      "checkpoint_sha256": "508cb30dc1fc79a86967690b7a9eb28bc057a58ae42356013fbda078ac994632",
+      "metrics": {
+        "pixel_ap": 0.4331718761279117,
+        "pixel_f1": 0.5841641785407968,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "battery_tab2": {
+      "images": 11,
+      "checkpoint_sha256": "1eb4c4e90ee7260f56be0afd915ac1b9efc5958414624871d78e4ce31e792efd",
+      "metrics": {
+        "pixel_ap": 0.4995155286968212,
+        "pixel_f1": 0.48859189922435436,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "button1": {
+      "images": 12,
+      "checkpoint_sha256": "31856b06da0992e040f180e3c20652469cf4ab6a582a5f7f37e0cf9e9c86c2d2",
+      "metrics": {
+        "pixel_ap": 0.2847880083856064,
+        "pixel_f1": 0.34098089391855335,
+        "image_ap": 0.959375,
+        "image_f1": 0.8888888395061756
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "capacitor3": {
+      "images": 12,
+      "checkpoint_sha256": "6bc5592a6467b0538f2f291960ecc0b503e9d300716938aebc6aeef3ac3ee551",
+      "metrics": {
+        "pixel_ap": 0.29723471480781244,
+        "pixel_f1": 0.36264596673179383,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "character_string": {
+      "images": 21,
+      "checkpoint_sha256": "3889be7c48feb43d30e72992d2c7ac11d1c9f79e905e8784a783ee900060346c",
+      "metrics": {
+        "pixel_ap": 0.1711680523285456,
+        "pixel_f1": 0.3118537615358032,
+        "image_ap": 0.9999999999999998,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "chip1": {
+      "images": 36,
+      "checkpoint_sha256": "cc26ba110639e8d22800da4f826062257312abeec81a1017bd25830fb440aed0",
+      "metrics": {
+        "pixel_ap": 0.2908847320870946,
+        "pixel_f1": 0.3323969530892855,
+        "image_ap": 0.9821389944075127,
+        "image_f1": 0.9259258759259287
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "cloth3": {
+      "images": 2,
+      "checkpoint_sha256": "1b1c8e8346a2087c8393081188f8c3041d6127fd45a2cdf96eb30fa904135620",
+      "metrics": {
+        "pixel_ap": 0.22425192510675282,
+        "pixel_f1": 0.26699024186209447,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "coffee_cup_lid1": {
+      "images": 14,
+      "checkpoint_sha256": "0c85590315d5985bff6b2ef54334bb2c580b61763a29824c0d81b99bd43bca2b",
+      "metrics": {
+        "pixel_ap": 0.4809427812501114,
+        "pixel_f1": 0.574557494437111,
+        "image_ap": 0.8503787878787878,
+        "image_f1": 0.7999999520000028
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "dumplings2": {
+      "images": 54,
+      "checkpoint_sha256": "830744ab31b039ed9ce80effd343c9bb98a4959ad52b1079c8cd422b39610a40",
+      "metrics": {
+        "pixel_ap": 0.05324499071618164,
+        "pixel_f1": 0.11841763239800336,
+        "image_ap": 0.9508534291682181,
+        "image_f1": 0.9278350018067834
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "ice_cream_stick": {
+      "images": 10,
+      "checkpoint_sha256": "56c86796fc7a098b7591a1a8eecc198b7d824573944037e2f0d99330830f0ddb",
+      "metrics": {
+        "pixel_ap": 0.4187389910818064,
+        "pixel_f1": 0.5725410213951743,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "infusion_pipe_interface2": {
+      "images": 12,
+      "checkpoint_sha256": "3fcf910d528afaa2533ea54fae74c57b3c57e8ce2c325cf1b94373bebdd42b46",
+      "metrics": {
+        "pixel_ap": 0.19171425397094083,
+        "pixel_f1": 0.3148320460982721,
+        "image_ap": 0.8870731120731121,
+        "image_f1": 0.8999999505000027
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "led": {
+      "images": 8,
+      "checkpoint_sha256": "d741cbf8867f8e9c0842d47a5a6e84670d722e35a34dc14af24d4d044d42b8ca",
+      "metrics": {
+        "pixel_ap": 0.08401095243580123,
+        "pixel_f1": 0.18191821724910737,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "lunch_box_lid": {
+      "images": 3,
+      "checkpoint_sha256": "68da232fddc24a3253f8db98ffbaccc0416b3b8bb19da12a5490e7a07e598b42",
+      "metrics": {
+        "pixel_ap": 0.22983892704938622,
+        "pixel_f1": 0.30904864856945097,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "nameplate7": {
+      "images": 8,
+      "checkpoint_sha256": "52fcd9bf87d6c678a1ab7d6565354ebb54ca8a446f28a18531df159c1675084c",
+      "metrics": {
+        "pixel_ap": 0.12159208842682992,
+        "pixel_f1": 0.25077155696615505,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "remote_control": {
+      "images": 12,
+      "checkpoint_sha256": "36885574e0b63c7ec03a158ac09878f3fb811064470fb45d450e217255b07214",
+      "metrics": {
+        "pixel_ap": 0.13734133665979825,
+        "pixel_f1": 0.18325986238989092,
+        "image_ap": 0.7542478354978355,
+        "image_f1": 0.7999999520000028
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "resistance13": {
+      "images": 6,
+      "checkpoint_sha256": "cb2d33d838d7aa02e32a7bb8f1d16cf602f328d83e74705e6fcdfd7e6a5d8877",
+      "metrics": {
+        "pixel_ap": 0.031829737087732776,
+        "pixel_f1": 0.10354490763500324,
+        "image_ap": 0.5666666666666667,
+        "image_f1": 0.7999999520000028
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "screw_thread": {
+      "images": 8,
+      "checkpoint_sha256": "3f7973f4aad66af95f411effced02c9c7e4eed2a644645054cdafb3e406b2379",
+      "metrics": {
+        "pixel_ap": 0.11669572799371493,
+        "pixel_f1": 0.18586106325726787,
+        "image_ap": 0.9761904761904762,
+        "image_f1": 0.9230768733727837
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "silicon_piece1": {
+      "images": 11,
+      "checkpoint_sha256": "c6dc30a19c51e382adf34393a2f3b6efa73d071a82458794ff2f4a67b0ce44b2",
+      "metrics": {
+        "pixel_ap": 0.36551971472637235,
+        "pixel_f1": 0.5711896744781871,
+        "image_ap": 0.9214285714285713,
+        "image_f1": 0.833333284722225
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "solar_panel": {
+      "images": 6,
+      "checkpoint_sha256": "c260f9fff8b84ccb2bf9831dc375039774be89532aeaccf6e070d0ff60395452",
+      "metrics": {
+        "pixel_ap": 0.05885319099030364,
+        "pixel_f1": 0.13019261131756016,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "wafer2": {
+      "images": 50,
+      "checkpoint_sha256": "8a4446f0b8ceaa7932118c3240e65a23dd4a7c8669aeb758f51137f95b342a5d",
+      "metrics": {
+        "pixel_ap": 0.10199175160597236,
+        "pixel_f1": 0.19626009007627865,
+        "image_ap": 0.9986975397428476,
+        "image_f1": 0.9896906716548011
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "work_piece12": {
+      "images": 5,
+      "checkpoint_sha256": "3fa1326a2335a545b5996d7ce392e5d69f37f3a90e20aabdca144fb22491f883",
+      "metrics": {
+        "pixel_ap": 0.5004559970037481,
+        "pixel_f1": 0.5637698398409935,
+        "image_ap": 0.75,
+        "image_f1": 0.6666666222222252
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "work_piece14": {
+      "images": 19,
+      "checkpoint_sha256": "b3f4ab5a4f0ae844bb3235e14d641117901ed2d81aa681c4130fbd1183da9bf7",
+      "metrics": {
+        "pixel_ap": 0.12369354060283438,
+        "pixel_f1": 0.22166533192963467,
+        "image_ap": 0.7019901394901393,
+        "image_f1": 0.7199999539200029
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "work_piece7": {
+      "images": 32,
+      "checkpoint_sha256": "4b04824eae30a6764a00be1fcd7b153df9e074d16799e0a6d18366fd7899f795",
+      "metrics": {
+        "pixel_ap": 0.18530812161314822,
+        "pixel_f1": 0.271331870317455,
+        "image_ap": 0.6224066006946107,
+        "image_f1": 0.5925925432098805
+      },
+      "dino_tiles": false,
+      "difference_from_expected": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    }
+  },
+  "device": "cpu",
+  "split_sha256": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+  "dino_weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "macro": {
+    "pixel_ap": 0.2339041330177124,
+    "pixel_f1": 0.3166749324349264,
+    "image_ap": 0.9029342966042381,
+    "image_f1": 0.9004901527277736
+  },
+  "previous_macro": {
+    "pixel_ap": 0.21938168887796564,
+    "pixel_f1": 0.2989728438263077,
+    "image_ap": 0.9029342966042381,
+    "image_f1": 0.9004901527277736
+  },
+  "expected_pixel": {
+    "pixel_ap": 0.2339042785552397,
+    "pixel_f1": 0.3166749113524795
+  },
+  "exact_image_scores": 448,
+  "exact_unchanged_maps": 374,
+  "max_metric_difference": 5.018617523333546e-06
+}

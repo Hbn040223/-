@@ -1,0 +1,371 @@
+{
+  "config": {
+    "weights": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+    "torch": "2.14.0+cpu",
+    "threads": 4,
+    "source": {
+      "baseline.py": "9d64d0d065d0b637e8596870ce4222f98d204ce0473c100c108fd0882b7912b8",
+      "compare_dino_patchcore.py": "704590f47d3641cd48a461d7db2667549986262c889198f0035a9b480be260d7",
+      "dino_patch_encoder.py": "c49a7977ee0c9f0d5be48863c683ee10ad661892ffb10714f8b01d01ea0b265d"
+    }
+  },
+  "banks": {
+    "spindle_top_full": "ef0c940563529c6265bed381c0087aabb0353feae1b8e7d8be0bc72258385408",
+    "spindle_top_tiles": "bd6b77eda437b184a9f93aebd398f90887fcbea211c805d452c7b7e2d9eb1c04",
+    "iron_lattice_full": "15d4a1846fa7a1f81e0cda28624285c2d4511b9f85c3871a8ee94d6854542164",
+    "iron_lattice_tiles": "e175cd56afc2bedafe8892887efd92eebdc46ede14b7a6e9d077ded658b0f461",
+    "infusion_bottle_bottom5_full": "23e0bffc7d584b78d83e1de44abf5b03ab9530dcfd606c03bf702ffc8652ac19",
+    "infusion_bottle_bottom5_tiles": "d764b74486d276bbf146b45b37521a6ea7f250671032f8db926e159eedb25f2a",
+    "capacitor1_full": "5935cc556f474db4354646c77a891d10cc9ebb3ce41cee746aadbb52e65f9622",
+    "capacitor1_tiles": "d5b5a28ad79aa68665d80432be639a52b7b8b8453b9ae1ed63906976a19dc33d",
+    "ceramic_wafer_full": "1e5d920fa0796cc18c38ec7bed99fd0da1ea1f636a84b01c49891b7b1ea5a3a6",
+    "ceramic_wafer_tiles": "99e93bd5721faa7d2e2e1aaa7bab766113eac32b4cdf9bfb2d532107912fc9ab"
+  },
+  "recomposed_29_holdout": {
+    "pixel_ap": 0.2339042785552397,
+    "pixel_f1": 0.3166749113524795
+  },
+  "development": {
+    "per_category": {
+      "spindle_top": {
+        "current": {
+          "pixel_ap": 0.07176781653833327,
+          "pixel_f1": 0.15822496319799012
+        },
+        "team_shared": {
+          "pixel_ap": 0.07396690141079294,
+          "pixel_f1": 0.17299412848011292
+        },
+        "resnet_tiles_plain": {
+          "pixel_ap": 0.07176781653833327,
+          "pixel_f1": 0.15822496319799012
+        },
+        "dino_full": {
+          "pixel_ap": 0.07146210379809821,
+          "pixel_f1": 0.15276867468138608
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.07146210379809821,
+          "pixel_f1": 0.15276867468138608
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.1303222409530729,
+          "pixel_f1": 0.23741353627700956
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.1303222409530729,
+          "pixel_f1": 0.23741353627700956
+        },
+        "images": 14,
+        "anomalous_images": 8
+      },
+      "iron_lattice": {
+        "current": {
+          "pixel_ap": 0.14804835145475587,
+          "pixel_f1": 0.22318785433603186
+        },
+        "team_shared": {
+          "pixel_ap": 0.10253916057146474,
+          "pixel_f1": 0.21149525155158413
+        },
+        "resnet_tiles_plain": {
+          "pixel_ap": 0.14804835145475587,
+          "pixel_f1": 0.22318785433603186
+        },
+        "dino_full": {
+          "pixel_ap": 0.13054417179170852,
+          "pixel_f1": 0.21288256280859696
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.13054417179170852,
+          "pixel_f1": 0.21288256280859696
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.20325222536610194,
+          "pixel_f1": 0.26175544283678426
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.20325222536610194,
+          "pixel_f1": 0.26175544283678426
+        },
+        "images": 32,
+        "anomalous_images": 18
+      },
+      "infusion_bottle_bottom5": {
+        "current": {
+          "pixel_ap": 0.1662854886888941,
+          "pixel_f1": 0.22472401499895228
+        },
+        "team_shared": {
+          "pixel_ap": 0.07861437995091898,
+          "pixel_f1": 0.2116638990304079
+        },
+        "resnet_tiles_plain": {
+          "pixel_ap": 0.1662854886888941,
+          "pixel_f1": 0.22472401499895228
+        },
+        "dino_full": {
+          "pixel_ap": 0.12848729196650527,
+          "pixel_f1": 0.24332876153817015
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.12848729196650527,
+          "pixel_f1": 0.24332876153817015
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.19548248009284414,
+          "pixel_f1": 0.2950250843522741
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.19548248009284414,
+          "pixel_f1": 0.2950250843522741
+        },
+        "images": 34,
+        "anomalous_images": 18
+      },
+      "capacitor1": {
+        "current": {
+          "pixel_ap": 0.01114469881812313,
+          "pixel_f1": 0.02597832084595419
+        },
+        "team_shared": {
+          "pixel_ap": 0.015589442347408338,
+          "pixel_f1": 0.03017260536251825
+        },
+        "resnet_tiles_plain": {
+          "pixel_ap": 0.010541989543604361,
+          "pixel_f1": 0.025021416417493517
+        },
+        "dino_full": {
+          "pixel_ap": 0.07123306568763088,
+          "pixel_f1": 0.14171739811544892
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.07123306568763088,
+          "pixel_f1": 0.14171739811544892
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.08182437084402994,
+          "pixel_f1": 0.14975922299692726
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.08182437084402994,
+          "pixel_f1": 0.14975922299692726
+        },
+        "images": 87,
+        "anomalous_images": 69
+      },
+      "ceramic_wafer": {
+        "current": {
+          "pixel_ap": 0.28349890500053665,
+          "pixel_f1": 0.3731080122756289
+        },
+        "team_shared": {
+          "pixel_ap": 0.041636416071436415,
+          "pixel_f1": 0.11689514703934425
+        },
+        "resnet_tiles_plain": {
+          "pixel_ap": 0.036395071310191485,
+          "pixel_f1": 0.08406935487483065
+        },
+        "dino_full": {
+          "pixel_ap": 0.0241887319953702,
+          "pixel_f1": 0.07649646688136431
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.3826469895216049,
+          "pixel_f1": 0.42293613925144374
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.039228078353558196,
+          "pixel_f1": 0.10241095525676082
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.3911848927841073,
+          "pixel_f1": 0.42871364302874154
+        },
+        "images": 113,
+        "anomalous_images": 67
+      }
+    },
+    "macro": {
+      "current": {
+        "pixel_ap": 0.1361490521001286,
+        "pixel_f1": 0.20104463313091148
+      },
+      "team_shared": {
+        "pixel_ap": 0.062469260070404285,
+        "pixel_f1": 0.14864420629279348
+      },
+      "resnet_tiles_plain": {
+        "pixel_ap": 0.08660774350715582,
+        "pixel_f1": 0.1430455207650597
+      },
+      "dino_full": {
+        "pixel_ap": 0.08518307304786261,
+        "pixel_f1": 0.16543877280499328
+      },
+      "dino_full_with_ceramic_cue": {
+        "pixel_ap": 0.15687472455310955,
+        "pixel_f1": 0.23472670727900918
+      },
+      "dino_tiles": {
+        "pixel_ap": 0.13002187912192142,
+        "pixel_f1": 0.2092728483439512
+      },
+      "dino_tiles_with_ceramic_cue": {
+        "pixel_ap": 0.20041324200803123,
+        "pixel_f1": 0.27453338589834736
+      }
+    },
+    "images": 280
+  },
+  "holdout": {
+    "per_category": {
+      "spindle_top": {
+        "current": {
+          "pixel_ap": 0.07981544949749302,
+          "pixel_f1": 0.12548456775946193
+        },
+        "dino_full": {
+          "pixel_ap": 0.06039584858172203,
+          "pixel_f1": 0.13377439614067624
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.06039584858172203,
+          "pixel_f1": 0.13377439614067624
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.14834448565165406,
+          "pixel_f1": 0.2786682666874778
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.14834448565165406,
+          "pixel_f1": 0.2786682666874778
+        },
+        "images": 4,
+        "anomalous_images": 2
+      },
+      "iron_lattice": {
+        "current": {
+          "pixel_ap": 0.39753607940922336,
+          "pixel_f1": 0.4539626548687744
+        },
+        "dino_full": {
+          "pixel_ap": 0.12700660039322778,
+          "pixel_f1": 0.1776033738557092
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.12700660039322778,
+          "pixel_f1": 0.1776033738557092
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.5088229083038555,
+          "pixel_f1": 0.5473213838817399
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.5088229083038555,
+          "pixel_f1": 0.5473213838817399
+        },
+        "images": 10,
+        "anomalous_images": 6
+      },
+      "infusion_bottle_bottom5": {
+        "current": {
+          "pixel_ap": 0.03019263447422371,
+          "pixel_f1": 0.09597518332549049
+        },
+        "dino_full": {
+          "pixel_ap": 0.04598543312770114,
+          "pixel_f1": 0.20018193362152792
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.04598543312770114,
+          "pixel_f1": 0.20018193362152792
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.08814981644714118,
+          "pixel_f1": 0.16470585124611314
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.08814981644714118,
+          "pixel_f1": 0.16470585124611314
+        },
+        "images": 9,
+        "anomalous_images": 5
+      },
+      "capacitor1": {
+        "current": {
+          "pixel_ap": 0.008654708466114467,
+          "pixel_f1": 0.02111607209882747
+        },
+        "dino_full": {
+          "pixel_ap": 0.08166049114933939,
+          "pixel_f1": 0.1732570216398396
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.08166049114933939,
+          "pixel_f1": 0.1732570216398396
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.04738225671468451,
+          "pixel_f1": 0.09747283495346039
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.04738225671468451,
+          "pixel_f1": 0.09747283495346039
+        },
+        "images": 22,
+        "anomalous_images": 17
+      },
+      "ceramic_wafer": {
+        "current": {
+          "pixel_ap": 0.354192089724756,
+          "pixel_f1": 0.39986286010319433
+        },
+        "dino_full": {
+          "pixel_ap": 0.010842642474352921,
+          "pixel_f1": 0.03386643448158165
+        },
+        "dino_full_with_ceramic_cue": {
+          "pixel_ap": 0.4888609077921589,
+          "pixel_f1": 0.48936165212767085
+        },
+        "dino_tiles": {
+          "pixel_ap": 0.03666875337162338,
+          "pixel_f1": 0.12110947268304452
+        },
+        "dino_tiles_with_ceramic_cue": {
+          "pixel_ap": 0.4988465950954231,
+          "pixel_f1": 0.5215929596459409
+        },
+        "images": 29,
+        "anomalous_images": 17
+      }
+    },
+    "macro": {
+      "current": {
+        "pixel_ap": 0.1740781923143621,
+        "pixel_f1": 0.21928026763114972
+      },
+      "dino_full": {
+        "pixel_ap": 0.06517820314526865,
+        "pixel_f1": 0.14373663194786693
+      },
+      "dino_full_with_ceramic_cue": {
+        "pixel_ap": 0.16078185620882984,
+        "pixel_f1": 0.23483567547708475
+      },
+      "dino_tiles": {
+        "pixel_ap": 0.1658736440977917,
+        "pixel_f1": 0.24185556189036714
+      },
+      "dino_tiles_with_ceramic_cue": {
+        "pixel_ap": 0.25830921244255167,
+        "pixel_f1": 0.3219522592829464
+      }
+    },
+    "images": 74
+  }
+}

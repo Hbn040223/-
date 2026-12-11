@@ -458,9 +458,14 @@ def load_model(path: Path, device: str = "cpu") -> NormalFeatureModel:
     if checkpoint["format_version"] != 1:
         raise ValueError("Unsupported baseline checkpoint version")
     feature_mode = checkpoint.get("feature_mode", NormalFeatureModel.feature_mode)
-    if feature_mode not in MODEL_TYPES:
+    if feature_mode in ("dinov2_tiles_resnet_image", "dinov2_full_resnet_image"):
+        from dino_patchcore import DinoTilesWithResNetScore, DinoFullWithResNetScore
+        cls = DinoTilesWithResNetScore if feature_mode == DinoTilesWithResNetScore.feature_mode else DinoFullWithResNetScore
+        model = cls(checkpoint["image_size"], checkpoint["dark_scale"])
+    elif feature_mode in MODEL_TYPES:
+        model = MODEL_TYPES[feature_mode](checkpoint["image_size"])
+    else:
         raise ValueError(f"Unsupported checkpoint feature mode: {feature_mode}")
-    model = MODEL_TYPES[feature_mode](checkpoint["image_size"])
     model.load_state_dict(checkpoint["state_dict"], strict=True)
     if "ceramic_dark_contrast" in checkpoint:
         if type(model) is not TiledPatchCoreWithStatisticalImageScore:

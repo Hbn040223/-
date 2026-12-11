@@ -1,0 +1,695 @@
+{
+  "images": 448,
+  "device": "cpu",
+  "split_sha256": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+  "selection_sha256": "3127117a102cb690cfecb42e979506e7a33d7b75e04167d202a8af3a6444029f",
+  "dino_weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "macro": {
+    "pixel_ap": 0.3983605597572784,
+    "pixel_f1": 0.4597702791912847,
+    "image_ap": 0.9029342966042381,
+    "image_f1": 0.9004901527277736
+  },
+  "previous_macro": {
+    "pixel_ap": 0.2339041330177124,
+    "pixel_f1": 0.3166749324349264,
+    "image_ap": 0.9029342966042381,
+    "image_f1": 0.9004901527277736
+  },
+  "categories": {
+    "air_conditioner_filter": {
+      "images": 19,
+      "checkpoint_sha256": "cf2d4fa09c58a4bf3eada4ff469135f4679c70a4ad34bc5a0ea753873622f159",
+      "metrics": {
+        "pixel_ap": 0.3492444031130965,
+        "pixel_f1": 0.43270321277575213,
+        "image_ap": 0.6916666666666667,
+        "image_f1": 0.7499999507812533
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.08889107513396573,
+        "pixel_f1": 0.13702536954894706,
+        "image_ap": 0.6916666666666667,
+        "image_f1": 0.7499999507812533
+      },
+      "difference": {
+        "pixel_ap": 0.2603533279791308,
+        "pixel_f1": 0.29567784322680507,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "battery_piece": {
+      "images": 3,
+      "checkpoint_sha256": "7a1ef6647de37b1dd900543bd1f01801d1a3b4665c7ea25b4a2e0b86381f6742",
+      "metrics": {
+        "pixel_ap": 0.6656800199958725,
+        "pixel_f1": 0.6773295767573653,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.4331718761279117,
+        "pixel_f1": 0.5841641785407968,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.23250814386796076,
+        "pixel_f1": 0.09316539821656844,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "battery_tab2": {
+      "images": 11,
+      "checkpoint_sha256": "1eb4c4e90ee7260f56be0afd915ac1b9efc5958414624871d78e4ce31e792efd",
+      "metrics": {
+        "pixel_ap": 0.4995155286968212,
+        "pixel_f1": 0.48859189922435436,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "previous",
+      "previous": {
+        "pixel_ap": 0.4995155286968212,
+        "pixel_f1": 0.48859189922435436,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "button1": {
+      "images": 12,
+      "checkpoint_sha256": "0e36282ca8d464211a319e157e6b9feab095886b68f413fb93f7a5e9fd6dc1c5",
+      "metrics": {
+        "pixel_ap": 0.7486553217281281,
+        "pixel_f1": 0.7340362080500543,
+        "image_ap": 0.959375,
+        "image_f1": 0.8888888395061756
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.2847880083856064,
+        "pixel_f1": 0.34098089391855335,
+        "image_ap": 0.959375,
+        "image_f1": 0.8888888395061756
+      },
+      "difference": {
+        "pixel_ap": 0.4638673133425217,
+        "pixel_f1": 0.39305531413150097,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "capacitor1": {
+      "images": 22,
+      "checkpoint_sha256": "8e00f050bf761162d14f13d296ab25326f0c9d55d078293c589fa3e49a620958",
+      "metrics": {
+        "pixel_ap": 0.047382207814504834,
+        "pixel_f1": 0.09747344634441989,
+        "image_ap": 0.9967320261437909,
+        "image_f1": 0.9714285214693903
+      },
+      "mode": "previous",
+      "previous": {
+        "pixel_ap": 0.047382207814504834,
+        "pixel_f1": 0.09747344634441989,
+        "image_ap": 0.9967320261437909,
+        "image_f1": 0.9714285214693903
+      },
+      "difference": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "capacitor3": {
+      "images": 12,
+      "checkpoint_sha256": "72ad2a2619aaa26e3a682eb1fb386bd52464f2e59cdef5f2e4b3ed2373a48a69",
+      "metrics": {
+        "pixel_ap": 0.46939831499260637,
+        "pixel_f1": 0.4923462644881847,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "full",
+      "previous": {
+        "pixel_ap": 0.29723471480781244,
+        "pixel_f1": 0.36264596673179383,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.17216360018479393,
+        "pixel_f1": 0.12970029775639086,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "ceramic_wafer": {
+      "images": 29,
+      "checkpoint_sha256": "05d8806e2bd857d524480d85db685dc7575f1731eac319dd53986809376959a6",
+      "metrics": {
+        "pixel_ap": 0.4988472479932976,
+        "pixel_f1": 0.5215929596459409,
+        "image_ap": 0.9458043110292246,
+        "image_f1": 0.8823528911764733
+      },
+      "mode": "previous",
+      "previous": {
+        "pixel_ap": 0.4988472479932976,
+        "pixel_f1": 0.5215929596459409,
+        "image_ap": 0.9458043110292246,
+        "image_f1": 0.8823528911764733
+      },
+      "difference": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "character_string": {
+      "images": 21,
+      "checkpoint_sha256": "3f9a328201cc6594021f2310858ef9a3c0da753c36bb5a3289f3d288db474105",
+      "metrics": {
+        "pixel_ap": 0.6249046733617566,
+        "pixel_f1": 0.628037333583286,
+        "image_ap": 0.9999999999999998,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.1711680523285456,
+        "pixel_f1": 0.3118537615358032,
+        "image_ap": 0.9999999999999998,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.453736621033211,
+        "pixel_f1": 0.31618357204748276,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "chip1": {
+      "images": 36,
+      "checkpoint_sha256": "737919825e1f8437e867a78d5a7ab2c86e852197cf90f54e8552d37b0ba058bd",
+      "metrics": {
+        "pixel_ap": 0.4833417221599492,
+        "pixel_f1": 0.48723616098702216,
+        "image_ap": 0.9821389944075127,
+        "image_f1": 0.9259258759259287
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.2908847320870946,
+        "pixel_f1": 0.3323969530892855,
+        "image_ap": 0.9821389944075127,
+        "image_f1": 0.9259258759259287
+      },
+      "difference": {
+        "pixel_ap": 0.1924569900728546,
+        "pixel_f1": 0.15483920789773664,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "cloth3": {
+      "images": 2,
+      "checkpoint_sha256": "d98b0bc1c82156794bf7aa1f07642fd4146f5b87adf49c4d995dd17ae5d30dce",
+      "metrics": {
+        "pixel_ap": 0.5611099683305831,
+        "pixel_f1": 0.5858272363469407,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.22425192510675282,
+        "pixel_f1": 0.26699024186209447,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.3368580432238303,
+        "pixel_f1": 0.3188369944848462,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "coffee_cup_lid1": {
+      "images": 14,
+      "checkpoint_sha256": "1c8ca5febd88f28f2ae408ba2b269ab74030dc7a02ef5412d724b741fde2fe39",
+      "metrics": {
+        "pixel_ap": 0.6656683598720989,
+        "pixel_f1": 0.6806042145938728,
+        "image_ap": 0.8503787878787878,
+        "image_f1": 0.7999999520000028
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.4809427812501114,
+        "pixel_f1": 0.574557494437111,
+        "image_ap": 0.8503787878787878,
+        "image_f1": 0.7999999520000028
+      },
+      "difference": {
+        "pixel_ap": 0.18472557862198752,
+        "pixel_f1": 0.10604672015676175,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "dumplings2": {
+      "images": 54,
+      "checkpoint_sha256": "64abeb29749cd8300e09c53ba010b9cb69233bb108137596f228feca1385aebc",
+      "metrics": {
+        "pixel_ap": 0.3217662514932093,
+        "pixel_f1": 0.4295246056624807,
+        "image_ap": 0.9508534291682181,
+        "image_f1": 0.9278350018067834
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.05324499071618164,
+        "pixel_f1": 0.11841763239800336,
+        "image_ap": 0.9508534291682181,
+        "image_f1": 0.9278350018067834
+      },
+      "difference": {
+        "pixel_ap": 0.26852126077702765,
+        "pixel_f1": 0.31110697326447734,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "ice_cream_stick": {
+      "images": 10,
+      "checkpoint_sha256": "a5a0dca502794cb9772876c0a37e885adab576bb73422046a9054ee7c73f5dc4",
+      "metrics": {
+        "pixel_ap": 0.5989605094465388,
+        "pixel_f1": 0.6158021741584725,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.4187389910818064,
+        "pixel_f1": 0.5725410213951743,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.18022151836473238,
+        "pixel_f1": 0.04326115276329823,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "infusion_bottle_bottom5": {
+      "images": 9,
+      "checkpoint_sha256": "f789966f69817c6d0d503cb61c58b18250f2f8c63597d3458e8c3f2efabd4fd6",
+      "metrics": {
+        "pixel_ap": 0.0881496680187983,
+        "pixel_f1": 0.16470585124611314,
+        "image_ap": 0.9266666666666667,
+        "image_f1": 0.9090908595041349
+      },
+      "mode": "previous",
+      "previous": {
+        "pixel_ap": 0.0881496680187983,
+        "pixel_f1": 0.16470585124611314,
+        "image_ap": 0.9266666666666667,
+        "image_f1": 0.9090908595041349
+      },
+      "difference": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "infusion_pipe_interface2": {
+      "images": 12,
+      "checkpoint_sha256": "fa75cbe6530d132ac36b82965b9b7b4775b69ae70100d9a46b59f63e9c80012d",
+      "metrics": {
+        "pixel_ap": 0.5271495558885403,
+        "pixel_f1": 0.5561404402149334,
+        "image_ap": 0.8870731120731121,
+        "image_f1": 0.8999999505000027
+      },
+      "mode": "full",
+      "previous": {
+        "pixel_ap": 0.19171425397094083,
+        "pixel_f1": 0.3148320460982721,
+        "image_ap": 0.8870731120731121,
+        "image_f1": 0.8999999505000027
+      },
+      "difference": {
+        "pixel_ap": 0.33543530191759946,
+        "pixel_f1": 0.24130839411666127,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "iron_lattice": {
+      "images": 10,
+      "checkpoint_sha256": "c9d4cbb7ff5494cbe5379b2bbda9c3f7696279dcc065a37afeead9c60d4c8951",
+      "metrics": {
+        "pixel_ap": 0.5088178896863321,
+        "pixel_f1": 0.5473213838817399,
+        "image_ap": 0.7027777777777777,
+        "image_f1": 0.8333332833333363
+      },
+      "mode": "previous",
+      "previous": {
+        "pixel_ap": 0.5088178896863321,
+        "pixel_f1": 0.5473213838817399,
+        "image_ap": 0.7027777777777777,
+        "image_f1": 0.8333332833333363
+      },
+      "difference": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "led": {
+      "images": 8,
+      "checkpoint_sha256": "0fece292b5cbe894d96332c62b615f916e4cc6e9feaf93d641bec5fab63d26e7",
+      "metrics": {
+        "pixel_ap": 0.07171348184565678,
+        "pixel_f1": 0.19430946140705263,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "full",
+      "previous": {
+        "pixel_ap": 0.08401095243580123,
+        "pixel_f1": 0.18191821724910737,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": -0.012297470590144452,
+        "pixel_f1": 0.012391244157945264,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "lunch_box_lid": {
+      "images": 3,
+      "checkpoint_sha256": "b954d1fe4538a4d072687e0473bb871947817b8eb66817561b6acceae188cb80",
+      "metrics": {
+        "pixel_ap": 0.3767600348883137,
+        "pixel_f1": 0.444973817218117,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.22983892704938622,
+        "pixel_f1": 0.30904864856945097,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.1469211078389275,
+        "pixel_f1": 0.13592516864866605,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "nameplate7": {
+      "images": 8,
+      "checkpoint_sha256": "52fcd9bf87d6c678a1ab7d6565354ebb54ca8a446f28a18531df159c1675084c",
+      "metrics": {
+        "pixel_ap": 0.12159208842682992,
+        "pixel_f1": 0.25077155696615505,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "previous",
+      "previous": {
+        "pixel_ap": 0.12159208842682992,
+        "pixel_f1": 0.25077155696615505,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "remote_control": {
+      "images": 12,
+      "checkpoint_sha256": "e781c204d3cdaccc5d9f94a2e8c3ce0aa5b3a319f5f313cfc0d32e0ac42444bb",
+      "metrics": {
+        "pixel_ap": 0.12481963122110593,
+        "pixel_f1": 0.25501198049709956,
+        "image_ap": 0.7542478354978355,
+        "image_f1": 0.7999999520000028
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.13734133665979825,
+        "pixel_f1": 0.18325986238989092,
+        "image_ap": 0.7542478354978355,
+        "image_f1": 0.7999999520000028
+      },
+      "difference": {
+        "pixel_ap": -0.012521705438692327,
+        "pixel_f1": 0.07175211810720863,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "resistance13": {
+      "images": 6,
+      "checkpoint_sha256": "8f65fbae2cf1adb639046e8e3bf5bfca3237df0db7810e3e6197d826c7f48470",
+      "metrics": {
+        "pixel_ap": 0.4611026519802026,
+        "pixel_f1": 0.4812029575603377,
+        "image_ap": 0.5666666666666667,
+        "image_f1": 0.7999999520000028
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.031829737087732776,
+        "pixel_f1": 0.10354490763500324,
+        "image_ap": 0.5666666666666667,
+        "image_f1": 0.7999999520000028
+      },
+      "difference": {
+        "pixel_ap": 0.4292729148924698,
+        "pixel_f1": 0.37765804992533447,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "screw_thread": {
+      "images": 8,
+      "checkpoint_sha256": "97c4318d998dbf7cb9e75e64aa3acdc3daf0c8fd19daafcd6b80ce92084b013c",
+      "metrics": {
+        "pixel_ap": 0.2669500499847842,
+        "pixel_f1": 0.35125892656429675,
+        "image_ap": 0.9761904761904762,
+        "image_f1": 0.9230768733727837
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.11669572799371493,
+        "pixel_f1": 0.18586106325726787,
+        "image_ap": 0.9761904761904762,
+        "image_f1": 0.9230768733727837
+      },
+      "difference": {
+        "pixel_ap": 0.1502543219910693,
+        "pixel_f1": 0.16539786330702888,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "silicon_piece1": {
+      "images": 11,
+      "checkpoint_sha256": "56a38971fe14a1b98ee2f417d132667d51c6e315b5fafb423096fcdc2cab03be",
+      "metrics": {
+        "pixel_ap": 0.554523200235497,
+        "pixel_f1": 0.7204380062921331,
+        "image_ap": 0.9214285714285713,
+        "image_f1": 0.833333284722225
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.36551971472637235,
+        "pixel_f1": 0.5711896744781871,
+        "image_ap": 0.9214285714285713,
+        "image_f1": 0.833333284722225
+      },
+      "difference": {
+        "pixel_ap": 0.1890034855091246,
+        "pixel_f1": 0.14924833181394592,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "solar_panel": {
+      "images": 6,
+      "checkpoint_sha256": "eaf278b718ad9b061b11f445a9f9bf26f4367f05006f7dc4f2ac09f87911ba03",
+      "metrics": {
+        "pixel_ap": 0.426529439081639,
+        "pixel_f1": 0.4640373139737384,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.05885319099030364,
+        "pixel_f1": 0.13019261131756016,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.36767624809133537,
+        "pixel_f1": 0.3338447026561782,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "spindle_top": {
+      "images": 4,
+      "checkpoint_sha256": "21a94e73095814f3f3f76a831acb5cdebcfbb1bf6de6a47f1357d7ff79866c1e",
+      "metrics": {
+        "pixel_ap": 0.14834482811153382,
+        "pixel_f1": 0.2786682666874778,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "mode": "previous",
+      "previous": {
+        "pixel_ap": 0.14834482811153382,
+        "pixel_f1": 0.2786682666874778,
+        "image_ap": 1.0,
+        "image_f1": 0.9999999500000026
+      },
+      "difference": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "wafer2": {
+      "images": 50,
+      "checkpoint_sha256": "3ffa377387c5321bec2eec385adc809c0a0cf39e67ea84c8584cb4a850ca619e",
+      "metrics": {
+        "pixel_ap": 0.28516286744765407,
+        "pixel_f1": 0.4204641527774417,
+        "image_ap": 0.9986975397428476,
+        "image_f1": 0.9896906716548011
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.10199175160597236,
+        "pixel_f1": 0.19626009007627865,
+        "image_ap": 0.9986975397428476,
+        "image_f1": 0.9896906716548011
+      },
+      "difference": {
+        "pixel_ap": 0.18317111584168172,
+        "pixel_f1": 0.22420406270116305,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "work_piece12": {
+      "images": 5,
+      "checkpoint_sha256": "3fa1326a2335a545b5996d7ce392e5d69f37f3a90e20aabdca144fb22491f883",
+      "metrics": {
+        "pixel_ap": 0.5004559970037481,
+        "pixel_f1": 0.5637698398409935,
+        "image_ap": 0.75,
+        "image_f1": 0.6666666222222252
+      },
+      "mode": "previous",
+      "previous": {
+        "pixel_ap": 0.5004559970037481,
+        "pixel_f1": 0.5637698398409935,
+        "image_ap": 0.75,
+        "image_f1": 0.6666666222222252
+      },
+      "difference": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "work_piece14": {
+      "images": 19,
+      "checkpoint_sha256": "5a0dd9f631315e93eac44963062d3e6891ca0024650c713f1e0d8f31e777271f",
+      "metrics": {
+        "pixel_ap": 0.17956293433590254,
+        "pixel_f1": 0.30624734730430303,
+        "image_ap": 0.7019901394901393,
+        "image_f1": 0.7199999539200029
+      },
+      "mode": "tiles",
+      "previous": {
+        "pixel_ap": 0.12369354060283438,
+        "pixel_f1": 0.22166533192963467,
+        "image_ap": 0.7019901394901393,
+        "image_f1": 0.7199999539200029
+      },
+      "difference": {
+        "pixel_ap": 0.05586939373306815,
+        "pixel_f1": 0.08458201537466836,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    },
+    "work_piece7": {
+      "images": 32,
+      "checkpoint_sha256": "882831d3fa58452f39f2796f240eb6e6e3ade3084615d80660dd4424dcc1c611",
+      "metrics": {
+        "pixel_ap": 0.376347385806072,
+        "pixel_f1": 0.4629115014971777,
+        "image_ap": 0.6224066006946107,
+        "image_f1": 0.5925925432098805
+      },
+      "mode": "full",
+      "previous": {
+        "pixel_ap": 0.18530812161314822,
+        "pixel_f1": 0.271331870317455,
+        "image_ap": 0.6224066006946107,
+        "image_f1": 0.5925925432098805
+      },
+      "difference": {
+        "pixel_ap": 0.1910392641929238,
+        "pixel_f1": 0.1915796311797227,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      }
+    }
+  },
+  "exact_image_scores": 448,
+  "exact_unchanged_maps": 98,
+  "new_categories": {
+    "tiles": 17,
+    "previous": 3,
+    "full": 4
+  }
+}

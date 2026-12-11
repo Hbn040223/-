@@ -171,4 +171,12 @@ python src/compare_patchcore.py --baseline runs/stage4/remaining_single_cpu/infu
 
 PatchCore 定位实验、陶瓷片亮度加权和瓶底误报对照见 [实验结果与复跑入口](reports/patchcore-localization/README.md)。
 
+五类本机 DINOv2 + PatchCore 实验的全图、局部裁图及陶瓷亮度增强对照见 [开发集与保留集结果](reports/dino-patchcore-pilot/README.md)。
+
+[29 类统一入口本机复跑](reports/dino-patchcore-pilot/unified-29.md)覆盖 448 张保留图，像素 AP 由 21.94% 提高到 23.39%，整图 AP 保持 90.29%。
+
+[其余 25 类的 DINOv2 全图和裁图对照](reports/dino-expansion/README.md)按开发集冻结配置后，在同一批 448 张保留图上复跑，像素 AP 达到 39.84%，像素 F1 达到 45.98%。
+
+[赛事口径测速报告](reports/stage6-competition-timing/README.md)对应早期冻结版本 `9e0f0d8`。本次像素 AP 为 39.84% 的 DINOv2 方案尚未按该口径完成 GPU 测速。
+
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。
