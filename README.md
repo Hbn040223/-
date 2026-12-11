@@ -169,4 +169,6 @@ python src/compare_patchcore.py --baseline runs/stage4/remaining_single_cpu/infu
 
 ## 三人协作
 
+PatchCore 定位实验、陶瓷片亮度加权和瓶底误报对照见 [实验结果与复跑入口](reports/patchcore-localization/README.md)。
+
 从最新的 `main` 按任务开分支。完成后发合并申请，写明改动、运行方法和验证结果，请队友复核。各自在独立目录运行实验，记录所用提交、配置和数据划分。

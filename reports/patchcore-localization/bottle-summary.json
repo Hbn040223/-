@@ -1,0 +1,108 @@
+{
+  "dark": {
+    "development": {
+      "tiled": {
+        "images": 34,
+        "normal_images": 16,
+        "defect_images": 18,
+        "pixel_ap": 0.1662854886888941,
+        "pixel_f1": 0.22472401499895228,
+        "mean_top1pct_recall": 0.7200990721045156,
+        "normal_pixel_fpr_at_70pct_recall": 0.011912276105182926
+      },
+      "dark": {
+        "images": 34,
+        "normal_images": 16,
+        "defect_images": 18,
+        "pixel_ap": 0.013366725609198552,
+        "pixel_f1": 0.05156570103880361,
+        "mean_top1pct_recall": 0.431858210756453,
+        "normal_pixel_fpr_at_70pct_recall": 0.06493574933307927
+      }
+    },
+    "holdout": {
+      "tiled": {
+        "images": 9,
+        "normal_images": 4,
+        "defect_images": 5,
+        "pixel_ap": 0.03019263447422371,
+        "pixel_f1": 0.09597518332549049,
+        "mean_top1pct_recall": 0.669197420127157,
+        "normal_pixel_fpr_at_70pct_recall": 0.014937833460365854
+      },
+      "dark": {
+        "images": 9,
+        "normal_images": 4,
+        "defect_images": 5,
+        "pixel_ap": 0.007329423775583126,
+        "pixel_f1": 0.04305944722558817,
+        "mean_top1pct_recall": 0.31660595588458346,
+        "normal_pixel_fpr_at_70pct_recall": 0.057144388338414634
+      }
+    },
+    "holdout_leave_one_defect_out_count_ap_higher": 0
+  },
+  "spatial": {
+    "development": {
+      "tiled": {
+        "images": 34,
+        "normal_images": 16,
+        "defect_images": 18,
+        "pixel_ap": 0.1662854886888941,
+        "pixel_f1": 0.22472401499895228,
+        "mean_top1pct_recall": 0.7200990721045156,
+        "normal_pixel_fpr_at_70pct_recall": 0.011912276105182926
+      },
+      "spatial": {
+        "images": 34,
+        "normal_images": 16,
+        "defect_images": 18,
+        "pixel_ap": 0.18238919429917078,
+        "pixel_f1": 0.2477946582432498,
+        "mean_top1pct_recall": 0.7009675707916018,
+        "normal_pixel_fpr_at_70pct_recall": 0.010075862233231708
+      }
+    },
+    "holdout": {
+      "tiled": {
+        "images": 9,
+        "normal_images": 4,
+        "defect_images": 5,
+        "pixel_ap": 0.03019263447422371,
+        "pixel_f1": 0.09597518332549049,
+        "mean_top1pct_recall": 0.669197420127157,
+        "normal_pixel_fpr_at_70pct_recall": 0.014937833460365854
+      },
+      "spatial": {
+        "images": 9,
+        "normal_images": 4,
+        "defect_images": 5,
+        "pixel_ap": 0.028963515270656957,
+        "pixel_f1": 0.09169430581616232,
+        "mean_top1pct_recall": 0.7016834449406535,
+        "normal_pixel_fpr_at_70pct_recall": 0.008405583079268293
+      }
+    },
+    "overlap": {
+      "development": {
+        "hot_area_fraction": 0.1,
+        "normal_top_hits": 9873,
+        "normal_top_total": 33584,
+        "normal_top_fraction_in_hot_area": 0.29397927584564076,
+        "defect_hits": 749,
+        "defect_pixels": 2837,
+        "defect_fraction_in_hot_area": 0.26401127952062037
+      },
+      "holdout": {
+        "hot_area_fraction": 0.1,
+        "normal_top_hits": 3452,
+        "normal_top_total": 8396,
+        "normal_top_fraction_in_hot_area": 0.4111481657932349,
+        "defect_hits": 46,
+        "defect_pixels": 549,
+        "defect_fraction_in_hot_area": 0.08378870673952642
+      }
+    },
+    "holdout_leave_one_defect_out_count_ap_higher": 2
+  }
+}
