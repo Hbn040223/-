@@ -1,0 +1,100 @@
+{
+  "config": {
+    "prior": "bfa67812770f30c5300d19463e5074e3c1f8b617c91aed3a6faa48b5f3e7a6be",
+    "code": {
+      "run_prototype.py": "ddf3650aadbf4c13d5da05978ffc7d6deaabbc76872082130d33bd89e35632dd",
+      "prototype.py": "6ab43e6e6b49fa9b9b0f9c1c54f1fe08db25b962c385a1c5e7d02040b254ab03",
+      "prototype_study.py": "c7a72bd1e93fe8d437b3eb7716e49c5bd2363ae79c595456a742f9d4ee1bfaca"
+    },
+    "base": "754745f064568a6a3e29c854176c0b7b278f397b25bd78a91646927448344a0b",
+    "stats": "be40a783e4944daab1412264354caadba260daab202b1a82fdbe063375503518",
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+    "pilot": "fced6c8697cea2ad7174556234ce4d0e5268d6c406ff571012081a1a2e886c3b"
+  },
+  "records": {
+    "cloth3": "19ef0859537da8ba5b167253a9661037d9543d3e46d589bb9acb7ac360129eb0",
+    "battery_piece": "2d0c13e93fabfae10db8e2c35a716a61fab574ee0c71b000d8bb42e1357fa5bb",
+    "lunch_box_lid": "f7180b755ec1ed64a35f76ed93184133dba1736214cefa341e0ce29e7643da48",
+    "spindle_top": "a1426c9af74e1b2b0581bd5a1ba8ef178e6ab693f91699147f1d7f21ce156ba4",
+    "work_piece12": "1f94032b0e41c4fe363ecf8d27a6846511a5e8a9a0bd98480e1386626e65c5ef",
+    "resistance13": "48f8770c569672ca858ff31775460bc180fc7e2206dca2a212e36f4e248d5a57",
+    "solar_panel": "c24e13235c8aa505f0a5819834dd815307efcb5058a5bb7c8b806ad0c1808ab8",
+    "led": "0b3b55fab0a7fb11db333e77e603540d41c560614b7a4b1e3c459baea03fe4f0",
+    "nameplate7": "b40b52faee93a3b2fb83beb2cd59029c70a3f08369990ec6e66efb829a239f99",
+    "screw_thread": "1c527b177689295004b21921c739f469270a58667dcc660d21132815b8f0e673",
+    "infusion_bottle_bottom5": "b8c0bb07f9aac720ea35218f4b9d831161d9f31a55283ebdd5c53202005b7fc6",
+    "ice_cream_stick": "93059f951f726b646d1c9584b8beff599a8d2b8fcec4d3a4fb4d00641a7b6a1b",
+    "iron_lattice": "6aca318dfcd6da2042fad3d65b0c0658385392f683946cb5d2fc840a9b6cac5f",
+    "battery_tab2": "b8a697dc66748e6fbca717b275e0cdb1a8f58f847a9f1d4c4e2f4e975dd8b23b",
+    "silicon_piece1": "a905e24d81adcf4820d42281172ea5c9f4d5d7e5b34065193f31c77e8990c378",
+    "button1": "aa2ec1d0cbdebe8b2a5e89415b2f074de48dcf41934c4ad0e2b29458afe504a8",
+    "capacitor3": "aedc2ecd2c8b2f4f43288955c0a19e8cf24b520ff2a01fa78a716532bb596ed3",
+    "infusion_pipe_interface2": "10806c31e47ae48c13f807e5203e66a8715ad6f1a1c143dc7859feb01629378b",
+    "remote_control": "3b243842ac928850757c4192667947587a4eb2a35838a20870dfc1484bdb1890",
+    "coffee_cup_lid1": "5c8728739c2c25dee6158e57a893bba6c00f7334b9597c22f9c6ce577cf624e9",
+    "air_conditioner_filter": "e8b7b811007df46336be294729649ade87e13bdbfc872c86a056411929d80e29",
+    "work_piece14": "873c24dc8457cf1a8693cd4584406f914afc34c4b1361a8d747235f1bd21e42d",
+    "character_string": "ec5ac7fa9280eeeeba4638d944330a24acfd437e1eb6e353ae3943c85cdbdc3a",
+    "capacitor1": "d9b22e9c53b0323c1fab0ea4c1d116c863d11185f913fb310ff0e6f9b25e3e6a",
+    "ceramic_wafer": "a7d90f277929b31f3ae48f87a990892b5ec79c72af7022181f3486ad827a9865",
+    "work_piece7": "e489a17d47aa06d9dfec488c4fc238d42bb8027df4053601656f1c76085eefdd",
+    "chip1": "337bc1c37efc628cc20513b456513afddb513e4bf0e40619226c494b3c3ffc41",
+    "wafer2": "65235cd42a69e8ab7ac25bd372e1932ea5517fb22d6d468e7d9998b930b62390",
+    "dumplings2": "c8722dddcc3fd55a777c7d5990ae8c14bbbe825bafea469193912d05c839f6fb"
+  },
+  "selection": {},
+  "decision": {
+    "clean": {
+      "selected": "clean_A",
+      "audit": {
+        "clean_B": {
+          "wins": 11,
+          "weighted_gain": -0.011314063529850725,
+          "pixel_gain": -0.022329896538429393,
+          "image_gain": -0.0029693553800402726,
+          "eligible": false
+        },
+        "clean_C": {
+          "wins": 9,
+          "weighted_gain": -0.012240344032753425,
+          "pixel_gain": -0.02105637780364193,
+          "image_gain": -0.002245596990824035,
+          "eligible": false
+        },
+        "clean_D": {
+          "wins": 14,
+          "weighted_gain": 0.0012778353914043123,
+          "pixel_gain": 0.002005476520434865,
+          "image_gain": 0.0008322454723130332,
+          "eligible": false
+        }
+      }
+    },
+    "full": {
+      "selected": "full_A",
+      "audit": {
+        "full_B": {
+          "wins": 13,
+          "weighted_gain": -0.004858487844884231,
+          "pixel_gain": -0.00942765872435647,
+          "image_gain": -0.0029693553800402726,
+          "eligible": false
+        },
+        "full_C": {
+          "wins": 9,
+          "weighted_gain": -0.011468332968914776,
+          "pixel_gain": -0.016206257095165762,
+          "image_gain": -0.002245596990824035,
+          "eligible": false
+        },
+        "full_D": {
+          "wins": 13,
+          "weighted_gain": 0.0004574893673033339,
+          "pixel_gain": 0.0006668871729849148,
+          "image_gain": 0.0008322454723130332,
+          "eligible": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2588 @@
+{
+  "clusters": [
+    128,
+    256
+  ],
+  "iterations": 8,
+  "records": {
+    "air_conditioner_filter": {
+      "images": 230,
+      "excluded": 24,
+      "references": 24
+    },
+    "battery_piece": {
+      "images": 106,
+      "excluded": 24,
+      "references": 24
+    },
+    "battery_tab2": {
+      "images": 88,
+      "excluded": 24,
+      "references": 24
+    },
+    "button1": {
+      "images": 51,
+      "excluded": 24,
+      "references": 24
+    },
+    "capacitor1": {
+      "images": 59,
+      "excluded": 24,
+      "references": 24
+    },
+    "capacitor3": {
+      "images": 52,
+      "excluded": 24,
+      "references": 24
+    },
+    "ceramic_wafer": {
+      "images": 144,
+      "excluded": 24,
+      "references": 24
+    },
+    "character_string": {
+      "images": 280,
+      "excluded": 24,
+      "references": 24
+    },
+    "chip1": {
+      "images": 118,
+      "excluded": 24,
+      "references": 24
+    },
+    "cloth3": {
+      "images": 10,
+      "excluded": 10,
+      "references": 10
+    },
+    "coffee_cup_lid1": {
+      "images": 81,
+      "excluded": 24,
+      "references": 24
+    },
+    "dumplings2": {
+      "images": 117,
+      "excluded": 24,
+      "references": 24
+    },
+    "ice_cream_stick": {
+      "images": 29,
+      "excluded": 24,
+      "references": 24
+    },
+    "infusion_bottle_bottom5": {
+      "images": 49,
+      "excluded": 24,
+      "references": 24
+    },
+    "infusion_pipe_interface2": {
+      "images": 34,
+      "excluded": 24,
+      "references": 24
+    },
+    "iron_lattice": {
+      "images": 45,
+      "excluded": 24,
+      "references": 24
+    },
+    "led": {
+      "images": 53,
+      "excluded": 24,
+      "references": 24
+    },
+    "lunch_box_lid": {
+      "images": 12,
+      "excluded": 12,
+      "references": 12
+    },
+    "nameplate7": {
+      "images": 6,
+      "excluded": 6,
+      "references": 6
+    },
+    "remote_control": {
+      "images": 54,
+      "excluded": 24,
+      "references": 24
+    },
+    "resistance13": {
+      "images": 23,
+      "excluded": 23,
+      "references": 23
+    },
+    "screw_thread": {
+      "images": 23,
+      "excluded": 23,
+      "references": 23
+    },
+    "silicon_piece1": {
+      "images": 44,
+      "excluded": 24,
+      "references": 24
+    },
+    "solar_panel": {
+      "images": 30,
+      "excluded": 24,
+      "references": 24
+    },
+    "spindle_top": {
+      "images": 20,
+      "excluded": 20,
+      "references": 20
+    },
+    "wafer2": {
+      "images": 23,
+      "excluded": 23,
+      "references": 23
+    },
+    "webbing": {
+      "images": 19,
+      "excluded": 19,
+      "references": 19
+    },
+    "work_piece12": {
+      "images": 35,
+      "excluded": 24,
+      "references": 24
+    },
+    "work_piece14": {
+      "images": 124,
+      "excluded": 24,
+      "references": 24
+    },
+    "work_piece7": {
+      "images": 293,
+      "excluded": 24,
+      "references": 24
+    }
+  },
+  "scales": {
+    "coarse": {
+      "previous": {
+        "count": 680937,
+        "observed": 502255,
+        "at_least_8": 66905,
+        "p10": 0.0,
+        "median": 1.0,
+        "p90": 7.0,
+        "maximum": 159
+      },
+      "shared": {
+        "count": 680937,
+        "observed": 680812,
+        "at_least_8": 670795,
+        "p10": 20.0,
+        "median": 51.0,
+        "p90": 230.0,
+        "maximum": 293
+      },
+      "prototypes": {
+        "count": 3840,
+        "observed": 3836,
+        "at_least_8": 3663,
+        "p10": 12.0,
+        "median": 47.0,
+        "p90": 144.0,
+        "maximum": 293
+      },
+      "per_class": {
+        "air_conditioner_filter": {
+          "previous": {
+            "count": 24576,
+            "observed": 22521,
+            "at_least_8": 12366,
+            "p10": 1.0,
+            "median": 8.0,
+            "p90": 18.0,
+            "maximum": 62
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24576,
+            "p10": 229.0,
+            "median": 230.0,
+            "p90": 230.0,
+            "maximum": 230
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 225.7,
+            "median": 230.0,
+            "p90": 230.0,
+            "maximum": 230
+          }
+        },
+        "battery_piece": {
+          "previous": {
+            "count": 24576,
+            "observed": 21707,
+            "at_least_8": 2818,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 8.0,
+            "maximum": 27
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24576,
+            "p10": 26.0,
+            "median": 86.0,
+            "p90": 106.0,
+            "maximum": 106
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 24.0,
+            "median": 86.0,
+            "p90": 106.0,
+            "maximum": 106
+          }
+        },
+        "battery_tab2": {
+          "previous": {
+            "count": 24072,
+            "observed": 18558,
+            "at_least_8": 2449,
+            "p10": 0.0,
+            "median": 2.0,
+            "p90": 8.0,
+            "maximum": 26
+          },
+          "shared": {
+            "count": 24072,
+            "observed": 24072,
+            "at_least_8": 23534,
+            "p10": 38.0,
+            "median": 83.0,
+            "p90": 88.0,
+            "maximum": 88
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 123,
+            "p10": 32.7,
+            "median": 81.5,
+            "p90": 88.0,
+            "maximum": 88
+          }
+        },
+        "button1": {
+          "previous": {
+            "count": 24576,
+            "observed": 19212,
+            "at_least_8": 510,
+            "p10": 0.0,
+            "median": 2.0,
+            "p90": 4.0,
+            "maximum": 17
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24576,
+            "p10": 51.0,
+            "median": 51.0,
+            "p90": 51.0,
+            "maximum": 51
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 51.0,
+            "median": 51.0,
+            "p90": 51.0,
+            "maximum": 51
+          }
+        },
+        "capacitor1": {
+          "previous": {
+            "count": 24600,
+            "observed": 19287,
+            "at_least_8": 676,
+            "p10": 0.0,
+            "median": 2.0,
+            "p90": 5.0,
+            "maximum": 18
+          },
+          "shared": {
+            "count": 24600,
+            "observed": 24600,
+            "at_least_8": 24543,
+            "p10": 46.0,
+            "median": 59.0,
+            "p90": 59.0,
+            "maximum": 59
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 127,
+            "p10": 43.400000000000006,
+            "median": 59.0,
+            "p90": 59.0,
+            "maximum": 59
+          }
+        },
+        "capacitor3": {
+          "previous": {
+            "count": 24576,
+            "observed": 18427,
+            "at_least_8": 433,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 4.0,
+            "maximum": 17
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24492,
+            "p10": 45.0,
+            "median": 52.0,
+            "p90": 52.0,
+            "maximum": 52
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 127,
+            "p10": 39.7,
+            "median": 52.0,
+            "p90": 52.0,
+            "maximum": 52
+          }
+        },
+        "ceramic_wafer": {
+          "previous": {
+            "count": 25200,
+            "observed": 22237,
+            "at_least_8": 6822,
+            "p10": 0.0,
+            "median": 4.0,
+            "p90": 12.0,
+            "maximum": 48
+          },
+          "shared": {
+            "count": 25200,
+            "observed": 25200,
+            "at_least_8": 25132,
+            "p10": 142.0,
+            "median": 144.0,
+            "p90": 144.0,
+            "maximum": 144
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 127,
+            "p10": 139.0,
+            "median": 144.0,
+            "p90": 144.0,
+            "maximum": 144
+          }
+        },
+        "character_string": {
+          "previous": {
+            "count": 24576,
+            "observed": 19978,
+            "at_least_8": 8980,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 33.0,
+            "maximum": 139
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24289,
+            "p10": 273.0,
+            "median": 280.0,
+            "p90": 280.0,
+            "maximum": 280
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 125,
+            "p10": 192.60000000000008,
+            "median": 280.0,
+            "p90": 280.0,
+            "maximum": 280
+          }
+        },
+        "chip1": {
+          "previous": {
+            "count": 24576,
+            "observed": 20996,
+            "at_least_8": 4564,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 11.0,
+            "maximum": 46
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24541,
+            "at_least_8": 24541,
+            "p10": 116.0,
+            "median": 118.0,
+            "p90": 118.0,
+            "maximum": 118
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 127,
+            "at_least_8": 127,
+            "p10": 115.0,
+            "median": 118.0,
+            "p90": 118.0,
+            "maximum": 118
+          }
+        },
+        "cloth3": {
+          "previous": {
+            "count": 10140,
+            "observed": 5857,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 5
+          },
+          "shared": {
+            "count": 10140,
+            "observed": 10140,
+            "at_least_8": 8955,
+            "p10": 7.0,
+            "median": 10.0,
+            "p90": 10.0,
+            "maximum": 10
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 110,
+            "p10": 6.700000000000001,
+            "median": 10.0,
+            "p90": 10.0,
+            "maximum": 10
+          }
+        },
+        "coffee_cup_lid1": {
+          "previous": {
+            "count": 24576,
+            "observed": 21570,
+            "at_least_8": 2397,
+            "p10": 0.0,
+            "median": 2.0,
+            "p90": 7.0,
+            "maximum": 27
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24576,
+            "p10": 81.0,
+            "median": 81.0,
+            "p90": 81.0,
+            "maximum": 81
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 81.0,
+            "median": 81.0,
+            "p90": 81.0,
+            "maximum": 81
+          }
+        },
+        "dumplings2": {
+          "previous": {
+            "count": 24576,
+            "observed": 21892,
+            "at_least_8": 3915,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 9.0,
+            "maximum": 31
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24576,
+            "p10": 112.0,
+            "median": 117.0,
+            "p90": 117.0,
+            "maximum": 117
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 104.0,
+            "median": 117.0,
+            "p90": 117.0,
+            "maximum": 117
+          }
+        },
+        "ice_cream_stick": {
+          "previous": {
+            "count": 24576,
+            "observed": 16776,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 6
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24206,
+            "p10": 23.0,
+            "median": 29.0,
+            "p90": 29.0,
+            "maximum": 29
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 124,
+            "p10": 15.0,
+            "median": 29.0,
+            "p90": 29.0,
+            "maximum": 29
+          }
+        },
+        "infusion_bottle_bottom5": {
+          "previous": {
+            "count": 25056,
+            "observed": 18536,
+            "at_least_8": 384,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 4.0,
+            "maximum": 21
+          },
+          "shared": {
+            "count": 25056,
+            "observed": 25056,
+            "at_least_8": 25056,
+            "p10": 49.0,
+            "median": 49.0,
+            "p90": 49.0,
+            "maximum": 49
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 48.0,
+            "median": 49.0,
+            "p90": 49.0,
+            "maximum": 49
+          }
+        },
+        "infusion_pipe_interface2": {
+          "previous": {
+            "count": 24864,
+            "observed": 17224,
+            "at_least_8": 8,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 3.0,
+            "maximum": 9
+          },
+          "shared": {
+            "count": 24864,
+            "observed": 24864,
+            "at_least_8": 24864,
+            "p10": 33.0,
+            "median": 34.0,
+            "p90": 34.0,
+            "maximum": 34
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 33.0,
+            "median": 34.0,
+            "p90": 34.0,
+            "maximum": 34
+          }
+        },
+        "iron_lattice": {
+          "previous": {
+            "count": 24768,
+            "observed": 18034,
+            "at_least_8": 379,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 4.0,
+            "maximum": 16
+          },
+          "shared": {
+            "count": 24768,
+            "observed": 24768,
+            "at_least_8": 24768,
+            "p10": 45.0,
+            "median": 45.0,
+            "p90": 45.0,
+            "maximum": 45
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 45.0,
+            "median": 45.0,
+            "p90": 45.0,
+            "maximum": 45
+          }
+        },
+        "led": {
+          "previous": {
+            "count": 24576,
+            "observed": 17398,
+            "at_least_8": 1178,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 6.0,
+            "maximum": 26
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24543,
+            "at_least_8": 24543,
+            "p10": 53.0,
+            "median": 53.0,
+            "p90": 53.0,
+            "maximum": 53
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 127,
+            "at_least_8": 127,
+            "p10": 53.0,
+            "median": 53.0,
+            "p90": 53.0,
+            "maximum": 53
+          }
+        },
+        "lunch_box_lid": {
+          "previous": {
+            "count": 12288,
+            "observed": 7113,
+            "at_least_8": 1,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 8
+          },
+          "shared": {
+            "count": 12288,
+            "observed": 12258,
+            "at_least_8": 12211,
+            "p10": 12.0,
+            "median": 12.0,
+            "p90": 12.0,
+            "maximum": 12
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 127,
+            "at_least_8": 125,
+            "p10": 11.0,
+            "median": 12.0,
+            "p90": 12.0,
+            "maximum": 12
+          }
+        },
+        "nameplate7": {
+          "previous": {
+            "count": 6210,
+            "observed": 3951,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 5
+          },
+          "shared": {
+            "count": 6210,
+            "observed": 6210,
+            "at_least_8": 0,
+            "p10": 6.0,
+            "median": 6.0,
+            "p90": 6.0,
+            "maximum": 6
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 0,
+            "p10": 6.0,
+            "median": 6.0,
+            "p90": 6.0,
+            "maximum": 6
+          }
+        },
+        "remote_control": {
+          "previous": {
+            "count": 24696,
+            "observed": 16922,
+            "at_least_8": 1309,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 6.0,
+            "maximum": 22
+          },
+          "shared": {
+            "count": 24696,
+            "observed": 24696,
+            "at_least_8": 24696,
+            "p10": 54.0,
+            "median": 54.0,
+            "p90": 54.0,
+            "maximum": 54
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 54.0,
+            "median": 54.0,
+            "p90": 54.0,
+            "maximum": 54
+          }
+        },
+        "resistance13": {
+          "previous": {
+            "count": 23805,
+            "observed": 14329,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 7
+          },
+          "shared": {
+            "count": 23805,
+            "observed": 23805,
+            "at_least_8": 23111,
+            "p10": 18.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 123,
+            "p10": 13.100000000000003,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          }
+        },
+        "screw_thread": {
+          "previous": {
+            "count": 23322,
+            "observed": 15334,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 6
+          },
+          "shared": {
+            "count": 23322,
+            "observed": 23322,
+            "at_least_8": 23121,
+            "p10": 21.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 126,
+            "p10": 21.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          }
+        },
+        "silicon_piece1": {
+          "previous": {
+            "count": 24840,
+            "observed": 17890,
+            "at_least_8": 43,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 4.0,
+            "maximum": 10
+          },
+          "shared": {
+            "count": 24840,
+            "observed": 24840,
+            "at_least_8": 24654,
+            "p10": 19.0,
+            "median": 43.0,
+            "p90": 44.0,
+            "maximum": 44
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 127,
+            "p10": 19.0,
+            "median": 43.0,
+            "p90": 44.0,
+            "maximum": 44
+          }
+        },
+        "solar_panel": {
+          "previous": {
+            "count": 24192,
+            "observed": 15710,
+            "at_least_8": 19,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 3.0,
+            "maximum": 9
+          },
+          "shared": {
+            "count": 24192,
+            "observed": 24192,
+            "at_least_8": 24143,
+            "p10": 30.0,
+            "median": 30.0,
+            "p90": 30.0,
+            "maximum": 30
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 127,
+            "p10": 29.700000000000003,
+            "median": 30.0,
+            "p90": 30.0,
+            "maximum": 30
+          }
+        },
+        "spindle_top": {
+          "previous": {
+            "count": 20480,
+            "observed": 12600,
+            "at_least_8": 1,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 8
+          },
+          "shared": {
+            "count": 20480,
+            "observed": 20480,
+            "at_least_8": 20480,
+            "p10": 20.0,
+            "median": 20.0,
+            "p90": 20.0,
+            "maximum": 20
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 20.0,
+            "median": 20.0,
+            "p90": 20.0,
+            "maximum": 20
+          }
+        },
+        "wafer2": {
+          "previous": {
+            "count": 23460,
+            "observed": 13358,
+            "at_least_8": 4,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 10
+          },
+          "shared": {
+            "count": 23460,
+            "observed": 23460,
+            "at_least_8": 23460,
+            "p10": 23.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 23.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          }
+        },
+        "webbing": {
+          "previous": {
+            "count": 19456,
+            "observed": 4105,
+            "at_least_8": 813,
+            "p10": 0.0,
+            "median": 0.0,
+            "p90": 1.0,
+            "maximum": 17
+          },
+          "shared": {
+            "count": 19456,
+            "observed": 19429,
+            "at_least_8": 19388,
+            "p10": 19.0,
+            "median": 19.0,
+            "p90": 19.0,
+            "maximum": 19
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 127,
+            "at_least_8": 126,
+            "p10": 18.700000000000003,
+            "median": 19.0,
+            "p90": 19.0,
+            "maximum": 19
+          }
+        },
+        "work_piece12": {
+          "previous": {
+            "count": 24576,
+            "observed": 17025,
+            "at_least_8": 69,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 3.0,
+            "maximum": 19
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24576,
+            "p10": 35.0,
+            "median": 35.0,
+            "p90": 35.0,
+            "maximum": 35
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 35.0,
+            "median": 35.0,
+            "p90": 35.0,
+            "maximum": 35
+          }
+        },
+        "work_piece14": {
+          "previous": {
+            "count": 24576,
+            "observed": 20877,
+            "at_least_8": 5351,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 12.0,
+            "maximum": 56
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24576,
+            "p10": 124.0,
+            "median": 124.0,
+            "p90": 124.0,
+            "maximum": 124
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 124.0,
+            "median": 124.0,
+            "p90": 124.0,
+            "maximum": 124
+          }
+        },
+        "work_piece7": {
+          "previous": {
+            "count": 24576,
+            "observed": 22831,
+            "at_least_8": 11416,
+            "p10": 1.0,
+            "median": 7.0,
+            "p90": 29.0,
+            "maximum": 159
+          },
+          "shared": {
+            "count": 24576,
+            "observed": 24576,
+            "at_least_8": 24576,
+            "p10": 293.0,
+            "median": 293.0,
+            "p90": 293.0,
+            "maximum": 293
+          },
+          "prototypes": {
+            "count": 128,
+            "observed": 128,
+            "at_least_8": 128,
+            "p10": 293.0,
+            "median": 293.0,
+            "p90": 293.0,
+            "maximum": 293
+          }
+        }
+      },
+      "mean": [
+        0.016773432731955147,
+        0.02057617912782106
+      ],
+      "sd": [
+        0.013975148445382671,
+        0.01590901328772582
+      ],
+      "loo_mae": {
+        "air_conditioner_filter": {
+          "previous": [
+            0.005252292267266779,
+            0.005049325945598434
+          ],
+          "shared": [
+            0.005848697300498446,
+            0.005901015178593629
+          ]
+        },
+        "battery_piece": {
+          "previous": [
+            0.007050903714692133,
+            0.007511509494363523
+          ],
+          "shared": [
+            0.006464533971312536,
+            0.00706224793202512
+          ]
+        },
+        "battery_tab2": {
+          "previous": [
+            0.010727420599123056,
+            0.011304866442564341
+          ],
+          "shared": [
+            0.009529123275910155,
+            0.009619601434601506
+          ]
+        },
+        "button1": {
+          "previous": [
+            0.00968579180325733,
+            0.010709263675189264
+          ],
+          "shared": [
+            0.00545207887181963,
+            0.005497674345131944
+          ]
+        },
+        "capacitor1": {
+          "previous": [
+            0.009700613620712327,
+            0.010576002705358604
+          ],
+          "shared": [
+            0.008177619820800026,
+            0.00854995965086254
+          ]
+        },
+        "capacitor3": {
+          "previous": [
+            0.011376229477957774,
+            0.012641378883750444
+          ],
+          "shared": [
+            0.008466298892185328,
+            0.009077453361775107
+          ]
+        },
+        "ceramic_wafer": {
+          "previous": [
+            0.005339316463645063,
+            0.005582493610799746
+          ],
+          "shared": [
+            0.005610494568367711,
+            0.006033443684768212
+          ]
+        },
+        "character_string": {
+          "previous": [
+            0.0043725776568722865,
+            0.004306019045238911
+          ],
+          "shared": [
+            0.004559278289051585,
+            0.004799658337519686
+          ]
+        },
+        "chip1": {
+          "previous": [
+            0.006669901235663857,
+            0.006857217420251669
+          ],
+          "shared": [
+            0.0069598899734628055,
+            0.007272145384577166
+          ]
+        },
+        "cloth3": {
+          "previous": [
+            0.006791440435937174,
+            0.008206343209585878
+          ],
+          "shared": [
+            0.005872690863890058,
+            0.006220496985494498
+          ]
+        },
+        "coffee_cup_lid1": {
+          "previous": [
+            0.006987143542335661,
+            0.008219782699776027
+          ],
+          "shared": [
+            0.004320555226804323,
+            0.004946420591474432
+          ]
+        },
+        "dumplings2": {
+          "previous": [
+            0.012341525029411209,
+            0.011007336437426334
+          ],
+          "shared": [
+            0.012603507987396354,
+            0.011411206262346462
+          ]
+        },
+        "ice_cream_stick": {
+          "previous": [
+            0.01044886382670993,
+            0.01057183988817806
+          ],
+          "shared": [
+            0.01038679568249019,
+            0.01008205911899386
+          ]
+        },
+        "infusion_bottle_bottom5": {
+          "previous": [
+            0.010710312629482995,
+            0.011760986184761648
+          ],
+          "shared": [
+            0.006485056673199404,
+            0.006808901271148922
+          ]
+        },
+        "infusion_pipe_interface2": {
+          "previous": [
+            0.008254136531312475,
+            0.008899229697026721
+          ],
+          "shared": [
+            0.006861314889705239,
+            0.0071616056439865695
+          ]
+        },
+        "iron_lattice": {
+          "previous": [
+            0.005023757616205963,
+            0.0059222725092950325
+          ],
+          "shared": [
+            0.0034397645343671557,
+            0.0041230611876438466
+          ]
+        },
+        "led": {
+          "previous": [
+            0.005155072134193194,
+            0.0059971616354312805
+          ],
+          "shared": [
+            0.0030793668392408435,
+            0.0034677742376623007
+          ]
+        },
+        "lunch_box_lid": {
+          "previous": [
+            0.010053447004069039,
+            0.011440782341224302
+          ],
+          "shared": [
+            0.008084689037836391,
+            0.00897647349368017
+          ]
+        },
+        "nameplate7": {
+          "previous": [
+            0.01073932597598238,
+            0.012648920115541992
+          ],
+          "shared": [
+            0.008127632805880117,
+            0.009600981888831435
+          ]
+        },
+        "remote_control": {
+          "previous": [
+            0.004518394383774247,
+            0.005524594655523675
+          ],
+          "shared": [
+            0.0025495659389313196,
+            0.0031284283747773116
+          ]
+        },
+        "resistance13": {
+          "previous": [
+            0.007889313145630676,
+            0.008530527956623074
+          ],
+          "shared": [
+            0.007048382922961687,
+            0.007599425763490516
+          ]
+        },
+        "screw_thread": {
+          "previous": [
+            0.00821378264117702,
+            0.009178949754944824
+          ],
+          "shared": [
+            0.00500791508074816,
+            0.005702294791113483
+          ]
+        },
+        "silicon_piece1": {
+          "previous": [
+            0.0052333076370167445,
+            0.005725057563245833
+          ],
+          "shared": [
+            0.004919959368859467,
+            0.00539148529978856
+          ]
+        },
+        "solar_panel": {
+          "previous": [
+            0.00827993071585368,
+            0.0093353308853923
+          ],
+          "shared": [
+            0.006209833691355003,
+            0.006698819339697262
+          ]
+        },
+        "spindle_top": {
+          "previous": [
+            0.006470802865983843,
+            0.007638108129686102
+          ],
+          "shared": [
+            0.0038546371508432916,
+            0.00436620872018919
+          ]
+        },
+        "wafer2": {
+          "previous": [
+            0.006687025819016726,
+            0.007991275974612655
+          ],
+          "shared": [
+            0.005153261262527612,
+            0.0061288107473886164
+          ]
+        },
+        "webbing": {
+          "previous": [
+            0.005162925846205553,
+            0.0053424765075471255
+          ],
+          "shared": [
+            0.007163581368931845,
+            0.007315788229156688
+          ]
+        },
+        "work_piece12": {
+          "previous": [
+            0.006328766410533144,
+            0.007678763931064439
+          ],
+          "shared": [
+            0.0022882283306869897,
+            0.0028026551128562715
+          ]
+        },
+        "work_piece14": {
+          "previous": [
+            0.0038519352772093353,
+            0.004104334359298824
+          ],
+          "shared": [
+            0.0038468029828992623,
+            0.004122970068307102
+          ]
+        },
+        "work_piece7": {
+          "previous": [
+            0.004674024517236059,
+            0.0049796598119796745
+          ],
+          "shared": [
+            0.004821072654259118,
+            0.005211612103848362
+          ]
+        }
+      }
+    },
+    "fine": {
+      "previous": {
+        "count": 1797230,
+        "observed": 1299906,
+        "at_least_8": 163750,
+        "p10": 0.0,
+        "median": 1.0,
+        "p90": 7.0,
+        "maximum": 130
+      },
+      "shared": {
+        "count": 1797230,
+        "observed": 1796413,
+        "at_least_8": 1759627,
+        "p10": 20.0,
+        "median": 51.0,
+        "p90": 230.0,
+        "maximum": 293
+      },
+      "prototypes": {
+        "count": 7680,
+        "observed": 7669,
+        "at_least_8": 7235,
+        "p10": 12.0,
+        "median": 45.0,
+        "p90": 144.0,
+        "maximum": 293
+      },
+      "per_class": {
+        "air_conditioner_filter": {
+          "previous": {
+            "count": 64896,
+            "observed": 58316,
+            "at_least_8": 31484,
+            "p10": 0.0,
+            "median": 7.0,
+            "p90": 18.0,
+            "maximum": 70
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 64739,
+            "p10": 229.0,
+            "median": 230.0,
+            "p90": 230.0,
+            "maximum": 230
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 254,
+            "p10": 227.0,
+            "median": 230.0,
+            "p90": 230.0,
+            "maximum": 230
+          }
+        },
+        "battery_piece": {
+          "previous": {
+            "count": 64896,
+            "observed": 57165,
+            "at_least_8": 6544,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 8.0,
+            "maximum": 25
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 64501,
+            "p10": 24.0,
+            "median": 86.0,
+            "p90": 106.0,
+            "maximum": 106
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 252,
+            "p10": 20.0,
+            "median": 86.0,
+            "p90": 106.0,
+            "maximum": 106
+          }
+        },
+        "battery_tab2": {
+          "previous": {
+            "count": 63840,
+            "observed": 47088,
+            "at_least_8": 5409,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 7.0,
+            "maximum": 25
+          },
+          "shared": {
+            "count": 63840,
+            "observed": 63536,
+            "at_least_8": 60755,
+            "p10": 26.0,
+            "median": 80.0,
+            "p90": 88.0,
+            "maximum": 88
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 254,
+            "at_least_8": 238,
+            "p10": 14.5,
+            "median": 71.5,
+            "p90": 88.0,
+            "maximum": 88
+          }
+        },
+        "button1": {
+          "previous": {
+            "count": 64896,
+            "observed": 50298,
+            "at_least_8": 1035,
+            "p10": 0.0,
+            "median": 2.0,
+            "p90": 4.0,
+            "maximum": 16
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 64896,
+            "p10": 51.0,
+            "median": 51.0,
+            "p90": 51.0,
+            "maximum": 51
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 256,
+            "p10": 50.0,
+            "median": 51.0,
+            "p90": 51.0,
+            "maximum": 51
+          }
+        },
+        "capacitor1": {
+          "previous": {
+            "count": 64320,
+            "observed": 49222,
+            "at_least_8": 1336,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 4.0,
+            "maximum": 17
+          },
+          "shared": {
+            "count": 64320,
+            "observed": 64320,
+            "at_least_8": 64224,
+            "p10": 40.0,
+            "median": 59.0,
+            "p90": 59.0,
+            "maximum": 59
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 255,
+            "p10": 35.0,
+            "median": 59.0,
+            "p90": 59.0,
+            "maximum": 59
+          }
+        },
+        "capacitor3": {
+          "previous": {
+            "count": 64896,
+            "observed": 46545,
+            "at_least_8": 908,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 4.0,
+            "maximum": 16
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 64468,
+            "p10": 35.0,
+            "median": 52.0,
+            "p90": 52.0,
+            "maximum": 52
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 253,
+            "p10": 34.0,
+            "median": 52.0,
+            "p90": 52.0,
+            "maximum": 52
+          }
+        },
+        "ceramic_wafer": {
+          "previous": {
+            "count": 64512,
+            "observed": 57006,
+            "at_least_8": 16403,
+            "p10": 0.0,
+            "median": 4.0,
+            "p90": 12.0,
+            "maximum": 51
+          },
+          "shared": {
+            "count": 64512,
+            "observed": 64512,
+            "at_least_8": 64405,
+            "p10": 142.0,
+            "median": 144.0,
+            "p90": 144.0,
+            "maximum": 144
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 255,
+            "p10": 140.0,
+            "median": 144.0,
+            "p90": 144.0,
+            "maximum": 144
+          }
+        },
+        "character_string": {
+          "previous": {
+            "count": 64896,
+            "observed": 50485,
+            "at_least_8": 22439,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 34.0,
+            "maximum": 130
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64788,
+            "at_least_8": 64234,
+            "p10": 276.0,
+            "median": 280.0,
+            "p90": 280.0,
+            "maximum": 280
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 255,
+            "at_least_8": 252,
+            "p10": 274.0,
+            "median": 280.0,
+            "p90": 280.0,
+            "maximum": 280
+          }
+        },
+        "chip1": {
+          "previous": {
+            "count": 64872,
+            "observed": 54400,
+            "at_least_8": 10585,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 10.0,
+            "maximum": 58
+          },
+          "shared": {
+            "count": 64872,
+            "observed": 64872,
+            "at_least_8": 64872,
+            "p10": 116.0,
+            "median": 118.0,
+            "p90": 118.0,
+            "maximum": 118
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 256,
+            "p10": 113.0,
+            "median": 118.0,
+            "p90": 118.0,
+            "maximum": 118
+          }
+        },
+        "cloth3": {
+          "previous": {
+            "count": 26880,
+            "observed": 14251,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 1.0,
+            "maximum": 5
+          },
+          "shared": {
+            "count": 26880,
+            "observed": 26880,
+            "at_least_8": 16241,
+            "p10": 3.0,
+            "median": 8.0,
+            "p90": 10.0,
+            "maximum": 10
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 147,
+            "p10": 3.0,
+            "median": 8.0,
+            "p90": 10.0,
+            "maximum": 10
+          }
+        },
+        "coffee_cup_lid1": {
+          "previous": {
+            "count": 64896,
+            "observed": 55901,
+            "at_least_8": 5979,
+            "p10": 0.0,
+            "median": 2.0,
+            "p90": 7.0,
+            "maximum": 30
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 64896,
+            "p10": 81.0,
+            "median": 81.0,
+            "p90": 81.0,
+            "maximum": 81
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 256,
+            "p10": 80.0,
+            "median": 81.0,
+            "p90": 81.0,
+            "maximum": 81
+          }
+        },
+        "dumplings2": {
+          "previous": {
+            "count": 64896,
+            "observed": 56413,
+            "at_least_8": 8580,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 8.0,
+            "maximum": 33
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 64813,
+            "p10": 83.0,
+            "median": 116.0,
+            "p90": 117.0,
+            "maximum": 117
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 254,
+            "p10": 72.0,
+            "median": 116.0,
+            "p90": 117.0,
+            "maximum": 117
+          }
+        },
+        "ice_cream_stick": {
+          "previous": {
+            "count": 64896,
+            "observed": 42608,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 7
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 63204,
+            "p10": 14.0,
+            "median": 29.0,
+            "p90": 29.0,
+            "maximum": 29
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 244,
+            "p10": 10.0,
+            "median": 29.0,
+            "p90": 29.0,
+            "maximum": 29
+          }
+        },
+        "infusion_bottle_bottom5": {
+          "previous": {
+            "count": 65424,
+            "observed": 47374,
+            "at_least_8": 781,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 4.0,
+            "maximum": 19
+          },
+          "shared": {
+            "count": 65424,
+            "observed": 65424,
+            "at_least_8": 65424,
+            "p10": 48.0,
+            "median": 49.0,
+            "p90": 49.0,
+            "maximum": 49
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 256,
+            "p10": 48.0,
+            "median": 49.0,
+            "p90": 49.0,
+            "maximum": 49
+          }
+        },
+        "infusion_pipe_interface2": {
+          "previous": {
+            "count": 64800,
+            "observed": 43070,
+            "at_least_8": 14,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 3.0,
+            "maximum": 9
+          },
+          "shared": {
+            "count": 64800,
+            "observed": 64741,
+            "at_least_8": 64741,
+            "p10": 30.0,
+            "median": 34.0,
+            "p90": 34.0,
+            "maximum": 34
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 255,
+            "at_least_8": 255,
+            "p10": 29.0,
+            "median": 34.0,
+            "p90": 34.0,
+            "maximum": 34
+          }
+        },
+        "iron_lattice": {
+          "previous": {
+            "count": 65520,
+            "observed": 47585,
+            "at_least_8": 965,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 4.0,
+            "maximum": 16
+          },
+          "shared": {
+            "count": 65520,
+            "observed": 65520,
+            "at_least_8": 65520,
+            "p10": 45.0,
+            "median": 45.0,
+            "p90": 45.0,
+            "maximum": 45
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 256,
+            "p10": 45.0,
+            "median": 45.0,
+            "p90": 45.0,
+            "maximum": 45
+          }
+        },
+        "led": {
+          "previous": {
+            "count": 64896,
+            "observed": 45228,
+            "at_least_8": 3173,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 6.0,
+            "maximum": 21
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64836,
+            "at_least_8": 64836,
+            "p10": 53.0,
+            "median": 53.0,
+            "p90": 53.0,
+            "maximum": 53
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 255,
+            "at_least_8": 255,
+            "p10": 53.0,
+            "median": 53.0,
+            "p90": 53.0,
+            "maximum": 53
+          }
+        },
+        "lunch_box_lid": {
+          "previous": {
+            "count": 32448,
+            "observed": 17964,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 7
+          },
+          "shared": {
+            "count": 32448,
+            "observed": 32448,
+            "at_least_8": 32271,
+            "p10": 12.0,
+            "median": 12.0,
+            "p90": 12.0,
+            "maximum": 12
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 252,
+            "p10": 11.0,
+            "median": 12.0,
+            "p90": 12.0,
+            "maximum": 12
+          }
+        },
+        "nameplate7": {
+          "previous": {
+            "count": 15984,
+            "observed": 9699,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 5
+          },
+          "shared": {
+            "count": 15984,
+            "observed": 15946,
+            "at_least_8": 0,
+            "p10": 6.0,
+            "median": 6.0,
+            "p90": 6.0,
+            "maximum": 6
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 253,
+            "at_least_8": 0,
+            "p10": 6.0,
+            "median": 6.0,
+            "p90": 6.0,
+            "maximum": 6
+          }
+        },
+        "remote_control": {
+          "previous": {
+            "count": 65280,
+            "observed": 44467,
+            "at_least_8": 3215,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 6.0,
+            "maximum": 21
+          },
+          "shared": {
+            "count": 65280,
+            "observed": 65280,
+            "at_least_8": 65036,
+            "p10": 54.0,
+            "median": 54.0,
+            "p90": 54.0,
+            "maximum": 54
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 255,
+            "p10": 54.0,
+            "median": 54.0,
+            "p90": 54.0,
+            "maximum": 54
+          }
+        },
+        "resistance13": {
+          "previous": {
+            "count": 62974,
+            "observed": 36850,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 7
+          },
+          "shared": {
+            "count": 62974,
+            "observed": 62940,
+            "at_least_8": 61246,
+            "p10": 14.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 255,
+            "at_least_8": 247,
+            "p10": 10.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          }
+        },
+        "screw_thread": {
+          "previous": {
+            "count": 61824,
+            "observed": 39817,
+            "at_least_8": 0,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 5
+          },
+          "shared": {
+            "count": 61824,
+            "observed": 61740,
+            "at_least_8": 60951,
+            "p10": 21.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 255,
+            "at_least_8": 249,
+            "p10": 19.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          }
+        },
+        "silicon_piece1": {
+          "previous": {
+            "count": 65712,
+            "observed": 45911,
+            "at_least_8": 94,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 4.0,
+            "maximum": 11
+          },
+          "shared": {
+            "count": 65712,
+            "observed": 65712,
+            "at_least_8": 64789,
+            "p10": 29.0,
+            "median": 44.0,
+            "p90": 44.0,
+            "maximum": 44
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 249,
+            "p10": 25.5,
+            "median": 44.0,
+            "p90": 44.0,
+            "maximum": 44
+          }
+        },
+        "solar_panel": {
+          "previous": {
+            "count": 65520,
+            "observed": 41489,
+            "at_least_8": 30,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 3.0,
+            "maximum": 10
+          },
+          "shared": {
+            "count": 65520,
+            "observed": 65520,
+            "at_least_8": 65455,
+            "p10": 30.0,
+            "median": 30.0,
+            "p90": 30.0,
+            "maximum": 30
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 255,
+            "p10": 29.0,
+            "median": 30.0,
+            "p90": 30.0,
+            "maximum": 30
+          }
+        },
+        "spindle_top": {
+          "previous": {
+            "count": 54080,
+            "observed": 32998,
+            "at_least_8": 3,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 10
+          },
+          "shared": {
+            "count": 54080,
+            "observed": 54080,
+            "at_least_8": 54080,
+            "p10": 20.0,
+            "median": 20.0,
+            "p90": 20.0,
+            "maximum": 20
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 256,
+            "p10": 20.0,
+            "median": 20.0,
+            "p90": 20.0,
+            "maximum": 20
+          }
+        },
+        "wafer2": {
+          "previous": {
+            "count": 63112,
+            "observed": 35538,
+            "at_least_8": 8,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 2.0,
+            "maximum": 10
+          },
+          "shared": {
+            "count": 63112,
+            "observed": 63112,
+            "at_least_8": 63096,
+            "p10": 23.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 255,
+            "p10": 23.0,
+            "median": 23.0,
+            "p90": 23.0,
+            "maximum": 23
+          }
+        },
+        "webbing": {
+          "previous": {
+            "count": 51376,
+            "observed": 10701,
+            "at_least_8": 2157,
+            "p10": 0.0,
+            "median": 0.0,
+            "p90": 1.0,
+            "maximum": 17
+          },
+          "shared": {
+            "count": 51376,
+            "observed": 51246,
+            "at_least_8": 51246,
+            "p10": 19.0,
+            "median": 19.0,
+            "p90": 19.0,
+            "maximum": 19
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 255,
+            "at_least_8": 255,
+            "p10": 18.0,
+            "median": 19.0,
+            "p90": 19.0,
+            "maximum": 19
+          }
+        },
+        "work_piece12": {
+          "previous": {
+            "count": 64896,
+            "observed": 46505,
+            "at_least_8": 78,
+            "p10": 0.0,
+            "median": 1.0,
+            "p90": 3.0,
+            "maximum": 14
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 64896,
+            "p10": 35.0,
+            "median": 35.0,
+            "p90": 35.0,
+            "maximum": 35
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 256,
+            "p10": 35.0,
+            "median": 35.0,
+            "p90": 35.0,
+            "maximum": 35
+          }
+        },
+        "work_piece14": {
+          "previous": {
+            "count": 64896,
+            "observed": 55630,
+            "at_least_8": 13486,
+            "p10": 0.0,
+            "median": 3.0,
+            "p90": 11.0,
+            "maximum": 62
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 64896,
+            "p10": 124.0,
+            "median": 124.0,
+            "p90": 124.0,
+            "maximum": 124
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 256,
+            "p10": 124.0,
+            "median": 124.0,
+            "p90": 124.0,
+            "maximum": 124
+          }
+        },
+        "work_piece7": {
+          "previous": {
+            "count": 64896,
+            "observed": 59382,
+            "at_least_8": 29044,
+            "p10": 1.0,
+            "median": 6.0,
+            "p90": 31.0,
+            "maximum": 121
+          },
+          "shared": {
+            "count": 64896,
+            "observed": 64896,
+            "at_least_8": 64896,
+            "p10": 293.0,
+            "median": 293.0,
+            "p90": 293.0,
+            "maximum": 293
+          },
+          "prototypes": {
+            "count": 256,
+            "observed": 256,
+            "at_least_8": 256,
+            "p10": 292.0,
+            "median": 293.0,
+            "p90": 293.0,
+            "maximum": 293
+          }
+        }
+      },
+      "mean": [
+        0.015096726444923343,
+        0.018487063405843617
+      ],
+      "sd": [
+        0.01273760235461472,
+        0.01456918846299804
+      ],
+      "loo_mae": {
+        "air_conditioner_filter": {
+          "previous": [
+            0.004358291014073431,
+            0.004191405190713976
+          ],
+          "shared": [
+            0.004794324592753658,
+            0.004842426167904454
+          ]
+        },
+        "battery_piece": {
+          "previous": [
+            0.006706736956881177,
+            0.007303121159539007
+          ],
+          "shared": [
+            0.005754337108538683,
+            0.00631249776002505
+          ]
+        },
+        "battery_tab2": {
+          "previous": [
+            0.010256486638184152,
+            0.010969396698112891
+          ],
+          "shared": [
+            0.008867762765330111,
+            0.009028958345575794
+          ]
+        },
+        "button1": {
+          "previous": [
+            0.008911580174078566,
+            0.009861084613647613
+          ],
+          "shared": [
+            0.005029071011716808,
+            0.005093912458676647
+          ]
+        },
+        "capacitor1": {
+          "previous": [
+            0.009136978529567958,
+            0.010103395647146823
+          ],
+          "shared": [
+            0.007193452682383702,
+            0.00743267025455372
+          ]
+        },
+        "capacitor3": {
+          "previous": [
+            0.011209539993824383,
+            0.012569651365202121
+          ],
+          "shared": [
+            0.007890749516416294,
+            0.008385907908173064
+          ]
+        },
+        "ceramic_wafer": {
+          "previous": [
+            0.0042940194659531195,
+            0.004526394351253389
+          ],
+          "shared": [
+            0.0045128193291882005,
+            0.004879809321504235
+          ]
+        },
+        "character_string": {
+          "previous": [
+            0.003578564284963386,
+            0.003543923680635611
+          ],
+          "shared": [
+            0.003644438717527703,
+            0.0037929328866559476
+          ]
+        },
+        "chip1": {
+          "previous": [
+            0.006597899648858967,
+            0.006618701951090751
+          ],
+          "shared": [
+            0.006692137903575201,
+            0.006806222746888397
+          ]
+        },
+        "cloth3": {
+          "previous": [
+            0.008048448861495378,
+            0.011764290714092157
+          ],
+          "shared": [
+            0.006677533075416631,
+            0.00791653606495646
+          ]
+        },
+        "coffee_cup_lid1": {
+          "previous": [
+            0.006226810017626195,
+            0.0072400587324549645
+          ],
+          "shared": [
+            0.003871775939022895,
+            0.004237071571894707
+          ]
+        },
+        "dumplings2": {
+          "previous": [
+            0.01210776049437135,
+            0.010693164595663128
+          ],
+          "shared": [
+            0.012095079509908097,
+            0.010516000607036148
+          ]
+        },
+        "ice_cream_stick": {
+          "previous": [
+            0.009192839013230591,
+            0.00967730714142286
+          ],
+          "shared": [
+            0.009198127877415592,
+            0.008944642146652151
+          ]
+        },
+        "infusion_bottle_bottom5": {
+          "previous": [
+            0.010352091651609144,
+            0.011488169578323156
+          ],
+          "shared": [
+            0.005806279784534356,
+            0.006001237593014252
+          ]
+        },
+        "infusion_pipe_interface2": {
+          "previous": [
+            0.007635342514441768,
+            0.008359781624999774
+          ],
+          "shared": [
+            0.005982487183063593,
+            0.006140197336495433
+          ]
+        },
+        "iron_lattice": {
+          "previous": [
+            0.004821887444007158,
+            0.005684852813293544
+          ],
+          "shared": [
+            0.0033485192839057313,
+            0.003996432964770019
+          ]
+        },
+        "led": {
+          "previous": [
+            0.0040837111499390484,
+            0.004709674393482077
+          ],
+          "shared": [
+            0.002420596001315845,
+            0.0027001544246671506
+          ]
+        },
+        "lunch_box_lid": {
+          "previous": [
+            0.00929902382895621,
+            0.010556593776374421
+          ],
+          "shared": [
+            0.007360127583386169,
+            0.008122883175458073
+          ]
+        },
+        "nameplate7": {
+          "previous": [
+            0.008780415906524302,
+            0.010134884311339253
+          ],
+          "shared": [
+            0.006861093053529665,
+            0.007871297711242094
+          ]
+        },
+        "remote_control": {
+          "previous": [
+            0.003824120236466332,
+            0.004584788605732573
+          ],
+          "shared": [
+            0.0024331386559581403,
+            0.0028986321178068315
+          ]
+        },
+        "resistance13": {
+          "previous": [
+            0.006449114497788502,
+            0.007120999243997883
+          ],
+          "shared": [
+            0.0055920888102247365,
+            0.006139323680007361
+          ]
+        },
+        "screw_thread": {
+          "previous": [
+            0.007361646971700276,
+            0.008205467569077357
+          ],
+          "shared": [
+            0.004492993783930656,
+            0.0051622164971084706
+          ]
+        },
+        "silicon_piece1": {
+          "previous": [
+            0.004606387536717217,
+            0.0052161131223157405
+          ],
+          "shared": [
+            0.004310230355391223,
+            0.004842792139606578
+          ]
+        },
+        "solar_panel": {
+          "previous": [
+            0.007369983658097023,
+            0.008196028954524707
+          ],
+          "shared": [
+            0.005284246910086084,
+            0.005634668739201164
+          ]
+        },
+        "spindle_top": {
+          "previous": [
+            0.005504802339062817,
+            0.0065957886489763935
+          ],
+          "shared": [
+            0.0031145231560526497,
+            0.003534616985318542
+          ]
+        },
+        "wafer2": {
+          "previous": [
+            0.00538358228785602,
+            0.006538690311532033
+          ],
+          "shared": [
+            0.0040401620312534355,
+            0.0047060461382661765
+          ]
+        },
+        "webbing": {
+          "previous": [
+            0.005015619954458337,
+            0.005295504723480835
+          ],
+          "shared": [
+            0.006865067476212933,
+            0.0071099765543386016
+          ]
+        },
+        "work_piece12": {
+          "previous": [
+            0.0057209775087586935,
+            0.006884206289069534
+          ],
+          "shared": [
+            0.002220411424579976,
+            0.0026540748761858615
+          ]
+        },
+        "work_piece14": {
+          "previous": [
+            0.003138131930167503,
+            0.003280355060638468
+          ],
+          "shared": [
+            0.0031222377621601995,
+            0.0032819514098563537
+          ]
+        },
+        "work_piece7": {
+          "previous": [
+            0.004083178496843973,
+            0.0042217939129024435
+          ],
+          "shared": [
+            0.004039098979791668,
+            0.00418743068270183
+          ]
+        }
+      }
+    }
+  },
+  "seconds": 708.6448981190333,
+  "sha": "be40a783e4944daab1412264354caadba260daab202b1a82fdbe063375503518",
+  "bytes": 5133993,
+  "source": "6ab43e6e6b49fa9b9b0f9c1c54f1fe08db25b962c385a1c5e7d02040b254ab03",
+  "order": "9f8efd74896ff273a9d3cbbbf9e1e5f64773101179199e1f3b83f81024dc9397"
+}

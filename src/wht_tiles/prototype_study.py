@@ -1,0 +1,111 @@
+"""Test normal feature prototypes using the unchanged paired evaluation and selection rule."""
+from collections import defaultdict
+from pathlib import Path
+import time
+import torch
+from tile_bank import DATA,PROJECT,SPLIT_HASH,digest,read,write
+from stability_study import average
+from focus_maps import normal_prints
+from calibration import MODES
+from calibration_choice import decide,BRANCHES
+from calibration_eval import evaluate_group
+from prototype import fit,unpack
+
+
+@torch.inference_mode()
+def run(target,surface,model):
+    recipe=read(surface/"frozen.json")["recipe"]
+    info=read(target/"fit.json") if (target/"fit.json").exists() else fit(model,DATA,target)
+    assert info["source"]==digest(target/"prototype.py") and info["sha"]==digest(target/"prototype.pt")
+    assert info["order"]==digest(Path("references.json"))
+    for scale,m in info["scales"].items():
+        print("support",scale,m["previous"],m["shared"],flush=True)
+    print("FITTED",info["seconds"],info["bytes"],flush=True)
+    state=torch.load(target/"prototype.pt",weights_only=True,map_location="cuda:0")
+    evaluate(target,surface,model,recipe,normal_prints(DATA),unpack(state))
+
+
+@torch.inference_mode()
+def evaluate(target,surface,model,recipe,templates,stats):
+    src=PROJECT/"项目记录/第二阶段/验证划分.json"
+    assert digest(src)==SPLIT_HASH
+    split=read(src)
+    all_dev={r["image"]:r for r in split["development"]}
+    first=read(Path("dev536.json"))
+    assert len(all_dev)==1760 and len(set(first))==len(first)==536 and set(first)<=all_dev.keys()
+    assert not set(all_dev).intersection(r["image"] for r in split["holdout"])
+    names=["run_prototype.py","prototype.py","prototype_study.py"]
+    previous=target.parent/"wht_calibration_v1"/"summary.json"
+    prior=read(previous)["pilot"]["per_class"]
+    config=dict(prior=digest(previous),code={k:digest(target/k) for k in names},base=digest(surface/"frozen.json"),
+                stats=digest(target/"prototype.pt"),split=SPLIT_HASH,pilot=digest(Path("dev536.json")))
+    def phase(name,rows,choices,lock=None):
+        groups=defaultdict(list)
+        for row in rows:
+            groups[row["category"]].append(row)
+        folder=target/name
+        folder.mkdir(exist_ok=True)
+        records={}
+        max_error=0.
+        for i,c in enumerate(sorted(groups,key=lambda c:(len(groups[c]),c)),1):
+            dest=folder/(c+".json")
+            cases=groups[c]
+            paths=[row["image"] for row in cases]
+            if not dest.exists():
+                print("start",name,i,c,len(paths),flush=True)
+                t=time.monotonic()
+                rec=evaluate_group(cases,choices,model,recipe,templates,stats)
+                rec.update(config=config,seconds=time.monotonic()-t,choices=choices,paths=paths,selection=lock)
+                write(dest,rec)
+            item=read(dest)
+            assert item["paths"]==paths and item["config"]==config and item["selection"]==lock
+            assert item["choices"]==choices
+            if name=="pilot":
+                old=read(Path("trial/development")/(c+".json"))
+                assert set(old["paths"])==set(paths)
+                for b in BRANCHES:
+                    a=b+"_A"
+                    max_error=max(max_error,max(abs(prior[c][a][k]-v) for k,v in item["metrics"][a].items()))
+                prev=old["metrics"]["baseline"]
+                baseline=item["metrics"]["clean_A"]
+                max_error=max(max_error,max(abs(prev[k]-v) for k,v in baseline.items()))
+            if name!="pilot" and "full" in choices:
+                old=read(surface.parent/"wht_global30_v4"/name/(c+".json"))
+                assert old["paths"]==paths
+                max_error=max(max_error,max(abs(old["metrics"]["previous"][k]-v)
+                              for k,v in item["metrics"]["full_A"].items()))
+            records[c]=item
+            print("done",name,i,c,[round(v["pixel_ap"]*100,2) for v in item["metrics"].values()],
+                  round(item["seconds"],1),flush=True)
+        assert max_error<1e-5,max_error
+        perf={c:r["metrics"] for c,r in records.items()}
+        result=dict(samples=len(rows),choices=choices,macro=average(records,next(iter(perf.values())).keys()),
+                    per_class=perf,replay_error=max_error,decision=decide(perf,choices),
+                    records={c:digest(folder/(c+".json")) for c in groups})
+        print("RESULT",name,{k:[round(100*v[m],3) for m in ("pixel_ap","image_ap","weighted")]
+                            for k,v in result["macro"].items()},flush=True)
+        return result
+
+    def advance(current,stage):
+        path=target/(stage+"_decision.json")
+        decision={b:["A",v["selected"][-1]] for b,v in current["decision"].items() if not v["selected"].endswith("_A")}
+        obj=dict(config=config,records=current["records"],selection=decision,decision=current["decision"])
+        if path.exists():
+            assert read(path)==obj
+        else:
+            write(path,obj)
+        print("LOCKED",stage,decision,flush=True)
+        return decision,digest(path)
+
+    pilot=phase("pilot",[all_dev[k] for k in first],{b:list(MODES) for b in BRANCHES})
+    summary=dict(config=config,pilot=pilot)
+    choices,lock=advance(pilot,"pilot")
+    if choices:
+        dev=phase("development",split["development"],choices,lock)
+        summary["development"]=dev
+        choices,lock=advance(dev,"development")
+        if choices:
+            summary["holdout"]=phase("holdout",split["holdout"],choices,lock)
+    summary["peak_mib"]=torch.cuda.max_memory_allocated()/2**20
+    write(target/"summary.json",summary)
+    print("COMPLETE",list(summary),flush=True)
