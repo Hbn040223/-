@@ -1,0 +1,44 @@
+{
+  "commit": "e4f4cea339b2485e253b65894c0b80bcf84b9219",
+  "checkpoint_sha256": "b956f695029a43181837480602f24fd2c94b24ca022270a1f4becfc4ff2dfed2",
+  "checkpoint_bytes": 2237491241,
+  "training_count": 2252,
+  "normal_references": 664,
+  "torch": "2.8.0+cu128",
+  "opencv": "5.0.0",
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "fit_wall_s": 463.9820626619621,
+  "eval_wall_s": 478.2498228600016,
+  "fit_peak_mib": 359.89501953125,
+  "eval_peak_mib": 2049.96240234375,
+  "split_sha256": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+  "eval_manifest_sha256": "161cb1577d62bedb7a46c3c728e5033b6cc509e24340ffbc9af113871fd038cd",
+  "matched_images": 448,
+  "class_counts": {
+    "pixel_ap": [
+      21,
+      8,
+      0
+    ],
+    "pixel_f1": [
+      18,
+      11,
+      0
+    ],
+    "image_ap": [
+      11,
+      10,
+      8
+    ],
+    "image_f1": [
+      11,
+      9,
+      9
+    ]
+  },
+  "class_counts_order": [
+    "higher",
+    "lower",
+    "tied"
+  ]
+}
