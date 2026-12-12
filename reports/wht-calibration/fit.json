@@ -1,0 +1,189 @@
+{
+  "records": {
+    "air_conditioner_filter": {
+      "images": 230,
+      "excluded": 24,
+      "references": 24
+    },
+    "battery_piece": {
+      "images": 106,
+      "excluded": 24,
+      "references": 24
+    },
+    "battery_tab2": {
+      "images": 88,
+      "excluded": 24,
+      "references": 24
+    },
+    "button1": {
+      "images": 51,
+      "excluded": 24,
+      "references": 24
+    },
+    "capacitor1": {
+      "images": 59,
+      "excluded": 24,
+      "references": 24
+    },
+    "capacitor3": {
+      "images": 52,
+      "excluded": 24,
+      "references": 24
+    },
+    "ceramic_wafer": {
+      "images": 144,
+      "excluded": 24,
+      "references": 24
+    },
+    "character_string": {
+      "images": 280,
+      "excluded": 24,
+      "references": 24
+    },
+    "chip1": {
+      "images": 118,
+      "excluded": 24,
+      "references": 24
+    },
+    "cloth3": {
+      "images": 10,
+      "excluded": 10,
+      "references": 10
+    },
+    "coffee_cup_lid1": {
+      "images": 81,
+      "excluded": 24,
+      "references": 24
+    },
+    "dumplings2": {
+      "images": 117,
+      "excluded": 24,
+      "references": 24
+    },
+    "ice_cream_stick": {
+      "images": 29,
+      "excluded": 24,
+      "references": 24
+    },
+    "infusion_bottle_bottom5": {
+      "images": 49,
+      "excluded": 24,
+      "references": 24
+    },
+    "infusion_pipe_interface2": {
+      "images": 34,
+      "excluded": 24,
+      "references": 24
+    },
+    "iron_lattice": {
+      "images": 45,
+      "excluded": 24,
+      "references": 24
+    },
+    "led": {
+      "images": 53,
+      "excluded": 24,
+      "references": 24
+    },
+    "lunch_box_lid": {
+      "images": 12,
+      "excluded": 12,
+      "references": 12
+    },
+    "nameplate7": {
+      "images": 6,
+      "excluded": 6,
+      "references": 6
+    },
+    "remote_control": {
+      "images": 54,
+      "excluded": 24,
+      "references": 24
+    },
+    "resistance13": {
+      "images": 23,
+      "excluded": 23,
+      "references": 23
+    },
+    "screw_thread": {
+      "images": 23,
+      "excluded": 23,
+      "references": 23
+    },
+    "silicon_piece1": {
+      "images": 44,
+      "excluded": 24,
+      "references": 24
+    },
+    "solar_panel": {
+      "images": 30,
+      "excluded": 24,
+      "references": 24
+    },
+    "spindle_top": {
+      "images": 20,
+      "excluded": 20,
+      "references": 20
+    },
+    "wafer2": {
+      "images": 23,
+      "excluded": 23,
+      "references": 23
+    },
+    "webbing": {
+      "images": 19,
+      "excluded": 19,
+      "references": 19
+    },
+    "work_piece12": {
+      "images": 35,
+      "excluded": 24,
+      "references": 24
+    },
+    "work_piece14": {
+      "images": 124,
+      "excluded": 24,
+      "references": 24
+    },
+    "work_piece7": {
+      "images": 293,
+      "excluded": 24,
+      "references": 24
+    }
+  },
+  "scales": {
+    "coarse": {
+      "cells": 680937,
+      "observed": 502255,
+      "count_median": 1.0,
+      "count_max": 159,
+      "mean": [
+        0.016773432731955147,
+        0.02057617912782106
+      ],
+      "sd": [
+        0.013975148445382671,
+        0.01590901328772582
+      ]
+    },
+    "fine": {
+      "cells": 1797230,
+      "observed": 1299906,
+      "count_median": 1.0,
+      "count_max": 130,
+      "mean": [
+        0.015096726444923343,
+        0.018487063405843617
+      ],
+      "sd": [
+        0.01273760235461472,
+        0.01456918846299804
+      ]
+    }
+  },
+  "seconds": 407.3602133090026,
+  "sha": "c26f5f32c91d505a3cb512d83e9cba534b8fe9613fdbfe780592f7de09ea5d62",
+  "bytes": 20156677,
+  "source": "74512c6feaa1da2483514c42064b22b6194a797cc01a199066fa17b044e634b7",
+  "order": "9f8efd74896ff273a9d3cbbbf9e1e5f64773101179199e1f3b83f81024dc9397"
+}

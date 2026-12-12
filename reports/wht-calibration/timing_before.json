@@ -1,0 +1,500 @@
+{
+  "rows": [
+    {
+      "ms": {
+        "wcoat": 105.47631798544899,
+        "surface": 106.2851200113073
+      },
+      "category": "air_conditioner_filter",
+      "index": 1
+    },
+    {
+      "ms": {
+        "surface": 109.3093020026572,
+        "wcoat": 1545.955077977851
+      },
+      "category": "air_conditioner_filter",
+      "index": 2
+    },
+    {
+      "ms": {
+        "wcoat": 71.454819990322,
+        "surface": 62.26311798673123
+      },
+      "category": "battery_piece",
+      "index": 3
+    },
+    {
+      "ms": {
+        "surface": 60.6592430267483,
+        "wcoat": 47.70806495798752
+      },
+      "category": "battery_piece",
+      "index": 4
+    },
+    {
+      "ms": {
+        "wcoat": 59.67687600059435,
+        "surface": 59.49265998788178
+      },
+      "category": "battery_tab2",
+      "index": 5
+    },
+    {
+      "ms": {
+        "surface": 104.81753799831495,
+        "wcoat": 59.732515015639365
+      },
+      "category": "battery_tab2",
+      "index": 6
+    },
+    {
+      "ms": {
+        "wcoat": 235.4846799862571,
+        "surface": 7709.282903000712
+      },
+      "category": "button1",
+      "index": 7
+    },
+    {
+      "ms": {
+        "surface": 487.05958301434293,
+        "wcoat": 134.84413601690903
+      },
+      "category": "button1",
+      "index": 8
+    },
+    {
+      "ms": {
+        "wcoat": 384.3963890103623,
+        "surface": 99.79098901385441
+      },
+      "category": "capacitor1",
+      "index": 9
+    },
+    {
+      "ms": {
+        "surface": 98.48861797945574,
+        "wcoat": 81.74653101013973
+      },
+      "category": "capacitor1",
+      "index": 10
+    },
+    {
+      "ms": {
+        "wcoat": 1375.6231589941308,
+        "surface": 741.6872120229527
+      },
+      "category": "capacitor3",
+      "index": 11
+    },
+    {
+      "ms": {
+        "surface": 1020.2481669839472,
+        "wcoat": 1126.9881159532815
+      },
+      "category": "capacitor3",
+      "index": 12
+    },
+    {
+      "ms": {
+        "wcoat": 328.882648027502,
+        "surface": 2656.7377140163444
+      },
+      "category": "ceramic_wafer",
+      "index": 13
+    },
+    {
+      "ms": {
+        "surface": 2419.786450045649,
+        "wcoat": 312.74715799372643
+      },
+      "category": "ceramic_wafer",
+      "index": 14
+    },
+    {
+      "ms": {
+        "wcoat": 53.10262198327109,
+        "surface": 52.74929094593972
+      },
+      "category": "character_string",
+      "index": 15
+    },
+    {
+      "ms": {
+        "surface": 43.24951895978302,
+        "wcoat": 52.80534003395587
+      },
+      "category": "character_string",
+      "index": 16
+    },
+    {
+      "ms": {
+        "wcoat": 132.73603603010997,
+        "surface": 174.9211800051853
+      },
+      "category": "chip1",
+      "index": 17
+    },
+    {
+      "ms": {
+        "surface": 176.2123960070312,
+        "wcoat": 120.64156401902437
+      },
+      "category": "chip1",
+      "index": 18
+    },
+    {
+      "ms": {
+        "wcoat": 541.5037480415776,
+        "surface": 2539.7425039554946
+      },
+      "category": "cloth3",
+      "index": 19
+    },
+    {
+      "ms": {
+        "surface": 259.70061402767897,
+        "wcoat": 163.94219500944018
+      },
+      "category": "cloth3",
+      "index": 20
+    },
+    {
+      "ms": {
+        "wcoat": 130.72870095493272,
+        "surface": 224.11950601963326
+      },
+      "category": "coffee_cup_lid1",
+      "index": 21
+    },
+    {
+      "ms": {
+        "surface": 305.3763610078022,
+        "wcoat": 116.08530301600695
+      },
+      "category": "coffee_cup_lid1",
+      "index": 22
+    },
+    {
+      "ms": {
+        "wcoat": 1027.501292002853,
+        "surface": 136.06455404078588
+      },
+      "category": "dumplings2",
+      "index": 23
+    },
+    {
+      "ms": {
+        "surface": 126.9317950354889,
+        "wcoat": 128.7833339883946
+      },
+      "category": "dumplings2",
+      "index": 24
+    },
+    {
+      "ms": {
+        "wcoat": 61.041117005515844,
+        "surface": 99.27728696493432
+      },
+      "category": "ice_cream_stick",
+      "index": 25
+    },
+    {
+      "ms": {
+        "surface": 103.49648603005335,
+        "wcoat": 66.41821004450321
+      },
+      "category": "ice_cream_stick",
+      "index": 26
+    },
+    {
+      "ms": {
+        "wcoat": 108.86121302610263,
+        "surface": 295.1452370034531
+      },
+      "category": "infusion_bottle_bottom5",
+      "index": 27
+    },
+    {
+      "ms": {
+        "surface": 509.7837770008482,
+        "wcoat": 1277.261136972811
+      },
+      "category": "infusion_bottle_bottom5",
+      "index": 28
+    },
+    {
+      "ms": {
+        "wcoat": 86.48480102419853,
+        "surface": 128.68864100892097
+      },
+      "category": "infusion_pipe_interface2",
+      "index": 29
+    },
+    {
+      "ms": {
+        "surface": 137.69921602215618,
+        "wcoat": 87.19004696467891
+      },
+      "category": "infusion_pipe_interface2",
+      "index": 30
+    },
+    {
+      "ms": {
+        "wcoat": 90.05008504027501,
+        "surface": 88.7014459585771
+      },
+      "category": "iron_lattice",
+      "index": 31
+    },
+    {
+      "ms": {
+        "surface": 95.83782200934365,
+        "wcoat": 84.0680769761093
+      },
+      "category": "iron_lattice",
+      "index": 32
+    },
+    {
+      "ms": {
+        "wcoat": 103.04322704905644,
+        "surface": 1712.2397939674556
+      },
+      "category": "led",
+      "index": 33
+    },
+    {
+      "ms": {
+        "surface": 120.78781897434965,
+        "wcoat": 96.70759795699269
+      },
+      "category": "led",
+      "index": 34
+    },
+    {
+      "ms": {
+        "wcoat": 129.06879500951618,
+        "surface": 388.2413200335577
+      },
+      "category": "lunch_box_lid",
+      "index": 35
+    },
+    {
+      "ms": {
+        "surface": 214.66300799511373,
+        "wcoat": 291.7439620359801
+      },
+      "category": "lunch_box_lid",
+      "index": 36
+    },
+    {
+      "ms": {
+        "wcoat": 623.7855390063487,
+        "surface": 2029.3782470398583
+      },
+      "category": "nameplate7",
+      "index": 37
+    },
+    {
+      "ms": {
+        "surface": 1330.0342360162176,
+        "wcoat": 90.8170779584907
+      },
+      "category": "nameplate7",
+      "index": 38
+    },
+    {
+      "ms": {
+        "wcoat": 124.07131004147232,
+        "surface": 607.4177059927024
+      },
+      "category": "remote_control",
+      "index": 39
+    },
+    {
+      "ms": {
+        "surface": 197.09337898530066,
+        "wcoat": 118.36681701242924
+      },
+      "category": "remote_control",
+      "index": 40
+    },
+    {
+      "ms": {
+        "wcoat": 73.19786201696843,
+        "surface": 71.09372597187757
+      },
+      "category": "resistance13",
+      "index": 41
+    },
+    {
+      "ms": {
+        "surface": 73.53456399869174,
+        "wcoat": 67.85566499456763
+      },
+      "category": "resistance13",
+      "index": 42
+    },
+    {
+      "ms": {
+        "wcoat": 283.6924160365015,
+        "surface": 1861.00879102014
+      },
+      "category": "screw_thread",
+      "index": 43
+    },
+    {
+      "ms": {
+        "surface": 349.16292497655377,
+        "wcoat": 166.16369603434578
+      },
+      "category": "screw_thread",
+      "index": 44
+    },
+    {
+      "ms": {
+        "wcoat": 105.34803802147508,
+        "surface": 175.1306499936618
+      },
+      "category": "silicon_piece1",
+      "index": 45
+    },
+    {
+      "ms": {
+        "surface": 346.8725910061039,
+        "wcoat": 110.66686501726508
+      },
+      "category": "silicon_piece1",
+      "index": 46
+    },
+    {
+      "ms": {
+        "wcoat": 78.30459298565984,
+        "surface": 46.87678802292794
+      },
+      "category": "solar_panel",
+      "index": 47
+    },
+    {
+      "ms": {
+        "surface": 46.36779899010435,
+        "wcoat": 46.01731599541381
+      },
+      "category": "solar_panel",
+      "index": 48
+    },
+    {
+      "ms": {
+        "wcoat": 347.31955599272624,
+        "surface": 341.6835259995423
+      },
+      "category": "spindle_top",
+      "index": 49
+    },
+    {
+      "ms": {
+        "surface": 198.28324200352654,
+        "wcoat": 334.9391339579597
+      },
+      "category": "spindle_top",
+      "index": 50
+    },
+    {
+      "ms": {
+        "wcoat": 997.8242799988948,
+        "surface": 124.58578398218378
+      },
+      "category": "wafer2",
+      "index": 51
+    },
+    {
+      "ms": {
+        "surface": 121.70673499349505,
+        "wcoat": 127.56861001253128
+      },
+      "category": "wafer2",
+      "index": 52
+    },
+    {
+      "ms": {
+        "wcoat": 59.14492398733273,
+        "surface": 60.70294202072546
+      },
+      "category": "webbing",
+      "index": 53
+    },
+    {
+      "ms": {
+        "surface": 55.088560038711876,
+        "wcoat": 58.28246200690046
+      },
+      "category": "webbing",
+      "index": 54
+    },
+    {
+      "ms": {
+        "wcoat": 268.3662679628469,
+        "surface": 944.4086099974811
+      },
+      "category": "work_piece12",
+      "index": 55
+    },
+    {
+      "ms": {
+        "surface": 287.7325530280359,
+        "wcoat": 165.79492500750348
+      },
+      "category": "work_piece12",
+      "index": 56
+    },
+    {
+      "ms": {
+        "wcoat": 105.26849899906665,
+        "surface": 163.82776002865285
+      },
+      "category": "work_piece14",
+      "index": 57
+    },
+    {
+      "ms": {
+        "surface": 152.3354619857855,
+        "wcoat": 107.86570503842086
+      },
+      "category": "work_piece14",
+      "index": 58
+    },
+    {
+      "ms": {
+        "wcoat": 97.8862660122104,
+        "surface": 89.57723097410053
+      },
+      "category": "work_piece7",
+      "index": 59
+    },
+    {
+      "ms": {
+        "surface": 101.91951197339222,
+        "wcoat": 99.04869296588004
+      },
+      "category": "work_piece7",
+      "index": 60
+    }
+  ],
+  "ms": {
+    "wcoat": {
+      "mean": 257.96802350281115,
+      "median": 113.37608401663601,
+      "p95": 1134.5017670042575,
+      "over100": 37
+    },
+    "surface": {
+      "mean": 557.4226918184044,
+      "median": 158.08161100721918,
+      "p95": 2425.784252741141,
+      "over100": 43
+    }
+  },
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "peak_mib": 4480.58984375
+}
