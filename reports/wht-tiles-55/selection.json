@@ -1,0 +1,101 @@
+{
+  "config": {
+    "code": {
+      "run_tiles.py": "dacd6c674db597a7718859ac88a6bb249c474e62058539a3ffb4387399e98cbc",
+      "tile_bank.py": "a5dcb9f1bb1540c8bdae9a612a42b506b6c6b3ff11a24318130604b86af8843d",
+      "tiled_match.py": "6fffdb5e6f341008d08c804bf0acf8ba258c3597a924a51cdd0035f3444e1ce1"
+    },
+    "build": {
+      "parent": "b956f695029a43181837480602f24fd2c94b24ca022270a1f4becfc4ff2dfed2",
+      "side": 42,
+      "taps": [
+        6,
+        12
+      ],
+      "dimension": 256,
+      "training_images": 2252,
+      "references": 664,
+      "code": "a5dcb9f1bb1540c8bdae9a612a42b506b6c6b3ff11a24318130604b86af8843d",
+      "order": "9f8efd74896ff273a9d3cbbbf9e1e5f64773101179199e1f3b83f81024dc9397",
+      "patches": 4681332,
+      "elapsed_s": 932.0043671110179,
+      "bytes": 2397777551,
+      "peak_mib": 222.1689453125
+    },
+    "dev": "fced6c8697cea2ad7174556234ce4d0e5268d6c406ff571012081a1a2e886c3b",
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54"
+  },
+  "recipe": {
+    "cloth3": "detail",
+    "lunch_box_lid": "dark",
+    "battery_piece": "fusion",
+    "spindle_top": "dark",
+    "resistance13": "baseline",
+    "work_piece12": "baseline",
+    "air_conditioner_filter": "baseline",
+    "battery_tab2": "baseline",
+    "button1": "baseline",
+    "capacitor1": "baseline",
+    "capacitor3": "baseline",
+    "ceramic_wafer": "dark",
+    "character_string": "baseline",
+    "chip1": "fusion",
+    "coffee_cup_lid1": "baseline",
+    "dumplings2": "fusion",
+    "ice_cream_stick": "baseline",
+    "infusion_bottle_bottom5": "detail",
+    "infusion_pipe_interface2": "baseline",
+    "iron_lattice": "baseline",
+    "led": "baseline",
+    "nameplate7": "dark",
+    "remote_control": "fusion",
+    "screw_thread": "tiles",
+    "silicon_piece1": "tiles",
+    "solar_panel": "baseline",
+    "wafer2": "detail",
+    "work_piece14": "fusion",
+    "work_piece7": "baseline"
+  },
+  "macro": {
+    "baseline": {
+      "pixel_ap": 0.526014663490263,
+      "pixel_f1": 0.5375939482292247,
+      "pixel_aupro": 0.8610511091346202,
+      "image_ap": 0.9621421746069247,
+      "image_f1": 0.9355290596581735,
+      "weighted": 0.721445194310939
+    },
+    "tiles": {
+      "pixel_ap": 0.42909761639050703,
+      "pixel_f1": 0.4671378938124355,
+      "pixel_aupro": 0.8427818077255627,
+      "image_ap": 0.9621421746069247,
+      "image_f1": 0.9355290596581735,
+      "weighted": 0.6757358717475502
+    },
+    "fusion": {
+      "pixel_ap": 0.5284040187800648,
+      "pixel_f1": 0.5479694533946236,
+      "pixel_aupro": 0.868365745111534,
+      "image_ap": 0.9621421746069247,
+      "image_f1": 0.9355290596581735,
+      "weighted": 0.7256418143465208
+    },
+    "detail": {
+      "pixel_ap": 0.5053551332095065,
+      "pixel_f1": 0.5329315371847193,
+      "pixel_aupro": 0.8618296924900211,
+      "image_ap": 0.9621421746069247,
+      "image_f1": 0.9355290596581735,
+      "weighted": 0.7149549195690189
+    },
+    "dark": {
+      "pixel_ap": 0.38214995080505476,
+      "pixel_f1": 0.4353014000922681,
+      "pixel_aupro": 0.8219119070504705,
+      "image_ap": 0.9621421746069247,
+      "image_f1": 0.9355290596581735,
+      "weighted": 0.6527476022470781
+    }
+  }
+}
