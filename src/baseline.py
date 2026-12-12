@@ -220,6 +220,9 @@ class PatchCoreNormalFeatureModel(NormalFeatureModel):
         if not image_ids or image_ids[-1] < 1:
             raise ValueError("Fit requires at least two normal training images")
         points = torch.cat(patches)
+        return self.fit_sampled_bank(points, image_ids, generator)
+
+    def fit_sampled_bank(self, points, image_ids, generator):
         origins = torch.tensor(image_ids, device=points.device)
         candidates = torch.randperm(len(points), generator=generator)[:8192].to(points.device)
         if len(candidates) > self.bank_size:
@@ -458,7 +461,11 @@ def load_model(path: Path, device: str = "cpu") -> NormalFeatureModel:
     if checkpoint["format_version"] != 1:
         raise ValueError("Unsupported baseline checkpoint version")
     feature_mode = checkpoint.get("feature_mode", NormalFeatureModel.feature_mode)
-    if feature_mode in ("dinov2_tiles_resnet_image", "dinov2_full_resnet_image"):
+    if feature_mode == "dinov2_multilayer_tiles_resnet_image":
+        from dino_patchcore import DinoTilesWithResNetScore
+        model = DinoTilesWithResNetScore(checkpoint["image_size"], checkpoint["dark_scale"],
+                                         tile_edge=checkpoint["tile_edge"], layers=checkpoint["layers"])
+    elif feature_mode in ("dinov2_tiles_resnet_image", "dinov2_full_resnet_image"):
         from dino_patchcore import DinoTilesWithResNetScore, DinoFullWithResNetScore
         cls = DinoTilesWithResNetScore if feature_mode == DinoTilesWithResNetScore.feature_mode else DinoFullWithResNetScore
         model = cls(checkpoint["image_size"], checkpoint["dark_scale"])

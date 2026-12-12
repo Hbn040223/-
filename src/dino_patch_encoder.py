@@ -43,11 +43,12 @@ class Block(nn.Module):
 
 
 class PatchEncoder(nn.Module):
-    def __init__(self, backbone="deit_tiny"):
+    def __init__(self, backbone="deit_tiny", *, long_edge=LONG_EDGE):
         super().__init__()
         if backbone not in WEIGHTS_BY_MODEL:
             raise ValueError(f"Unknown backbone: {backbone}")
         self.dino = backbone == "dinov2_small"
+        self.long_edge = long_edge
         width, self.patch_size, self.pos_side, self.taps = (
             (384, 14, 37, (6, 12)) if self.dino else (192, 16, 14, (3, 6)))
         self.patch_embed = nn.ModuleDict(dict(proj=nn.Conv2d(3, width, self.patch_size, self.patch_size)))
@@ -68,10 +69,10 @@ class PatchEncoder(nn.Module):
             return F.interpolate(field, scale_factor=factors, mode="bicubic", align_corners=False)
         return F.interpolate(field, (gh, gw), mode="bicubic", align_corners=False)
 
-    def forward(self, image):
+    def extract_layers(self, image, taps):
         image = image.convert("RGB")
         w, h = image.size
-        scale = LONG_EDGE / max(w, h)
+        scale = self.long_edge / max(w, h)
         rw, rh = max(1, round(w * scale)), max(1, round(h * scale))
         pixels = np.array(image.resize((rw, rh), RESAMPLE))
         x = torch.from_numpy(pixels).permute(2, 0, 1)[None].to(self.cls_token.device, torch.float32) / 255
@@ -80,9 +81,13 @@ class PatchEncoder(nn.Module):
         gh, gw = patches.shape[-2:]
         position = self.positional_grid(gh, gw)
         x = torch.cat((self.cls_token + self.pos_embed[:, :1], (patches + position).flatten(2).transpose(1, 2)), 1)
-        features = []
+        features = {}
         for index, block in enumerate(self.blocks, 1):
             x = block(x)
-            if index in self.taps:
-                features.append(F.normalize(self.norm(x[0, 1:]), dim=-1))
-        return F.normalize(torch.cat(features, dim=-1), dim=-1), (gh, gw), (rh, rw)
+            if index in taps:
+                features[index] = F.normalize(self.norm(x[0, 1:]), dim=-1)
+        return features, (gh, gw), (rh, rw)
+
+    def forward(self, image):
+        features, shape, resized = self.extract_layers(image, self.taps)
+        return F.normalize(torch.cat(list(features.values()), dim=-1), dim=-1), shape, resized

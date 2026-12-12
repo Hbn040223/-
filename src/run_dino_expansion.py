@@ -70,13 +70,18 @@ def main():
     torch.set_num_threads(2)
     frozen_sha = digest(args.selection)
     selection, groups, old, modes, encoder = load_inputs(args)
+    replay(args, frozen_sha, selection, groups, old, modes, encoder, eval_offline, metrics)
+
+
+def replay(args, frozen_sha, selection, groups, old, modes, encoder, eval_offline, metrics,
+           builder=None, fixed=PILOT, target=0.25):
     args.out.mkdir(parents=True, exist_ok=False)
     write(args.out / "frozen.json", dict(selection_sha256=frozen_sha, modes=modes))
     order = sorted(groups, key=lambda n: (modes[n] == "previous", -len(groups[n]), n))
     results = {}
     with ThreadPoolExecutor(max_workers=2) as pool:
         jobs = {pool.submit(predict, args, name, groups[name], old["categories"][name],
-                            selection, encoder, modes[name]): name for name in order}
+                            selection, encoder, modes[name], builder): name for name in order}
         for i, job in enumerate(as_completed(jobs), 1):
             name = jobs[job]
             checkpoint = job.result()
@@ -100,9 +105,9 @@ def main():
                   previous_macro=old["macro"], categories=dict(sorted(results.items())),
                   exact_image_scores=sum(map(len, groups.values())),
                   exact_unchanged_maps=sum(len(groups[n]) for n in groups if modes[n] == "previous"),
-                  new_categories=dict(Counter(m for n, m in modes.items() if n not in PILOT)))
+                  new_categories=dict(Counter(m for n, m in modes.items() if n not in fixed)))
     write(args.out / "summary.json", report)
-    print(macro, "target reached", macro["pixel_ap"] >= 0.25, flush=True)
+    print(macro, "target reached", macro["pixel_ap"] >= target, flush=True)
 
 
 if __name__ == "__main__":

@@ -15,7 +15,9 @@ class DinoPatchCore(TiledPatchCoreNormalFeatureModel):
 
     def __init__(self, encoder, tiled):
         torch.nn.Module.__init__(self)
-        self.image_size = LONG_EDGE
+        self.image_size = getattr(encoder, "long_edge", LONG_EDGE)
+        if hasattr(encoder, "taps"):
+            self.descriptor_channels = len(getattr(self, "layers", encoder.taps)) * 384
         self.copy_output = False
         self.encoder = encoder
         self.tiled = tiled
@@ -51,13 +53,17 @@ class DinoTilesWithResNetScore(NormalFeatureModel):
     feature_mode = "dinov2_tiles_resnet_image"
     tiled = True
 
-    def __init__(self, image_size, dark_scale):
+    def __init__(self, image_size, dark_scale, *, tile_edge=LONG_EDGE, layers=(6, 12)):
         if image_size != LONG_EDGE:
             raise ValueError("Expected a 256-pixel long edge")
         if dark_scale is not None and (not np.isfinite(dark_scale) or dark_scale <= 0):
             raise ValueError("Expected a positive dark contrast scale")
         super().__init__(image_size)
-        self.localizer = DinoPatchCore(PatchEncoder("dinov2_small"), tiled=self.tiled)
+        if tile_edge not in (256, 336) or tuple(layers) not in ((6, 12), (3, 6, 9, 12)):
+            raise ValueError("Unsupported tile edge or feature layers")
+        encoder = PatchEncoder("dinov2_small", long_edge=tile_edge)
+        encoder.taps = tuple(layers)
+        self.localizer = DinoPatchCore(encoder, tiled=self.tiled)
         self.dark_scale = dark_scale
 
     @torch.inference_mode()

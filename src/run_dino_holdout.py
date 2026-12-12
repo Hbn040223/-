@@ -47,7 +47,7 @@ def package(source, destination, encoder, bank_path, dark_scale, mode="tiles"):
                     state_dict=state, dark_scale=dark_scale), destination)
 
 
-def predict(args, name, rows, prior, pilot, encoder, mode):
+def predict(args, name, rows, prior, pilot, encoder, mode, builder=None):
     source = args.previous / name
     if (read(source / "selection.json") != rows or prior["images"] != len(rows)
             or digest(source / "input/model/output.bin") != prior["checkpoint_sha256"]):
@@ -61,7 +61,9 @@ def predict(args, name, rows, prior, pilot, encoder, mode):
     write(folder / "selection.json", rows)
     dest = mount / "model/output.bin"
     dest.parent.mkdir()
-    if mode != "previous":
+    if mode != "previous" and builder is not None:
+        builder(source / "input/model/output.bin", dest, name, mode, encoder)
+    elif mode != "previous":
         key = name + "_" + mode
         bank = args.banks / (key + ".pt")
         trial = read(args.banks / (key + ".development.json"))
