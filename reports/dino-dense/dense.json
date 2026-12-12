@@ -1,0 +1,2713 @@
+{
+  "config": {
+    "edge": 784,
+    "normals": 16,
+    "cap": 20,
+    "device": "cuda",
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+    "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+    "source": {
+      "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+      "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+      "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+      "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+    }
+  },
+  "categories": {
+    "cloth3": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "002.png",
+        "006.png",
+        "008.png",
+        "007.png",
+        "005.png",
+        "001.png",
+        "003.png",
+        "000.png",
+        "009.png",
+        "004.png"
+      ],
+      "dev": [
+        "cloth3/test/good/004.png",
+        "cloth3/test/破损/001.png",
+        "cloth3/test/异物/001.png",
+        "cloth3/test/good/006.png",
+        "cloth3/test/combined/000.png",
+        "cloth3/test/good/007.png",
+        "cloth3/test/破损/004.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.5082015840158928,
+          "pixel_f1": 0.5789432649739723
+        },
+        "dense": {
+          "pixel_ap": 0.6313280349458692,
+          "pixel_f1": 0.6296295799123756
+        },
+        "spatial": {
+          "pixel_ap": 0.6316841873707375,
+          "pixel_f1": 0.6299306489204202
+        },
+        "fused": {
+          "pixel_ap": 0.6387269854457301,
+          "pixel_f1": 0.6455086577748699
+        },
+        "detail": {
+          "pixel_ap": 0.6669059276153295,
+          "pixel_f1": 0.6647090143241583
+        }
+      },
+      "selected": "detail",
+      "patches": 21280,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.5611390039630131,
+          "pixel_f1": 0.5859030347125453,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "detail": {
+          "pixel_ap": 0.8792780172770144,
+          "pixel_f1": 0.8028654318060343,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 2,
+      "seconds": 62.447697064024396
+    },
+    "battery_piece": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "101.png",
+        "052.png",
+        "012.png",
+        "022.png",
+        "094.png",
+        "047.png",
+        "043.png",
+        "002.png",
+        "100.png",
+        "076.png",
+        "057.png",
+        "016.png",
+        "006.png",
+        "071.png",
+        "015.png",
+        "102.png"
+      ],
+      "dev": [
+        "battery_piece/test/good/017.png",
+        "battery_piece/test/异物/004.png",
+        "battery_piece/test/异物/002.png",
+        "battery_piece/test/good/000.png",
+        "battery_piece/test/good/012.png",
+        "battery_piece/test/good/015.png",
+        "battery_piece/test/异物/007.png",
+        "battery_piece/test/good/011.png",
+        "battery_piece/test/good/006.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.716209947674972,
+          "pixel_f1": 0.6224823857797317
+        },
+        "dense": {
+          "pixel_ap": 0.7570234921434712,
+          "pixel_f1": 0.6541187479305863
+        },
+        "spatial": {
+          "pixel_ap": 0.760588108036156,
+          "pixel_f1": 0.6550781727753889
+        },
+        "fused": {
+          "pixel_ap": 0.7861454371548178,
+          "pixel_f1": 0.6701871803343243
+        },
+        "detail": {
+          "pixel_ap": 0.7762220937437581,
+          "pixel_f1": 0.6717632059207633
+        }
+      },
+      "selected": "fused",
+      "patches": 12544,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.6656597515299489,
+          "pixel_f1": 0.6780013402390663,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "fused": {
+          "pixel_ap": 0.8651486847585991,
+          "pixel_f1": 0.8057438675098346,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 3,
+      "seconds": 4.344011681969278
+    },
+    "lunch_box_lid": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "002.png",
+        "006.png",
+        "008.png",
+        "010.png",
+        "007.png",
+        "011.png",
+        "005.png",
+        "001.png",
+        "003.png",
+        "000.png",
+        "009.png",
+        "004.png"
+      ],
+      "dev": [
+        "lunch_box_lid/test/卷边/002.png",
+        "lunch_box_lid/test/异物/010.png",
+        "lunch_box_lid/test/异物/004.png",
+        "lunch_box_lid/test/异物/007.png",
+        "lunch_box_lid/test/good/004.png",
+        "lunch_box_lid/test/异物/008.png",
+        "lunch_box_lid/test/good/009.png",
+        "lunch_box_lid/test/good/002.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.38841693509174724,
+          "pixel_f1": 0.4365754888535331
+        },
+        "dense": {
+          "pixel_ap": 0.39589150308136994,
+          "pixel_f1": 0.4434147470777119
+        },
+        "spatial": {
+          "pixel_ap": 0.39199137386264776,
+          "pixel_f1": 0.43794139472950944
+        },
+        "fused": {
+          "pixel_ap": 0.40772402522144074,
+          "pixel_f1": 0.4540416397721006
+        },
+        "detail": {
+          "pixel_ap": 0.3962016127051891,
+          "pixel_f1": 0.46281673439522414
+        }
+      },
+      "selected": "fused",
+      "patches": 37632,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.41572166471833394,
+          "pixel_f1": 0.4688061748471263,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "fused": {
+          "pixel_ap": 0.41777145867828874,
+          "pixel_f1": 0.48127123299726404,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 3,
+      "seconds": 9.147617178037763
+    },
+    "spindle_top": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "017.png",
+        "008.png",
+        "010.png",
+        "013.png",
+        "007.png",
+        "019.png",
+        "011.png",
+        "005.png",
+        "001.png",
+        "014.png",
+        "003.png"
+      ],
+      "dev": [
+        "spindle_top/test/污点/000.png",
+        "spindle_top/test/combined/000.png",
+        "spindle_top/test/good/011.png",
+        "spindle_top/test/异物/011.png",
+        "spindle_top/test/异物/008.png",
+        "spindle_top/test/combined/007.png",
+        "spindle_top/test/good/010.png",
+        "spindle_top/test/good/013.png",
+        "spindle_top/test/异物/009.png",
+        "spindle_top/test/异物/010.png",
+        "spindle_top/test/combined/004.png",
+        "spindle_top/test/good/015.png",
+        "spindle_top/test/good/014.png",
+        "spindle_top/test/good/016.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.1659927250140159,
+          "pixel_f1": 0.27045407183045417
+        },
+        "dense": {
+          "pixel_ap": 0.19648145479482892,
+          "pixel_f1": 0.28587880146147393
+        },
+        "spatial": {
+          "pixel_ap": 0.19650320891249354,
+          "pixel_f1": 0.2863463066287417
+        },
+        "fused": {
+          "pixel_ap": 0.19724181633830334,
+          "pixel_f1": 0.29400480511905913
+        },
+        "detail": {
+          "pixel_ap": 0.2026154123835358,
+          "pixel_f1": 0.3060688240249892
+        }
+      },
+      "selected": "detail",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.18401078110037705,
+          "pixel_f1": 0.2964833456395859,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "detail": {
+          "pixel_ap": 0.1863591259583945,
+          "pixel_f1": 0.3161833021732195,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 4,
+      "seconds": 16.01976882101735
+    },
+    "work_piece12": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "032.png",
+        "008.png",
+        "010.png",
+        "020.png",
+        "025.png",
+        "027.png",
+        "013.png",
+        "007.png"
+      ],
+      "dev": [
+        "work_piece12/test/good/016.png",
+        "work_piece12/test/good/028.png",
+        "work_piece12/test/good/004.png",
+        "work_piece12/test/good/001.png",
+        "work_piece12/test/破损/013.png",
+        "work_piece12/test/破损/016.png",
+        "work_piece12/test/good/012.png",
+        "work_piece12/test/good/020.png",
+        "work_piece12/test/good/033.png",
+        "work_piece12/test/破损/002.png",
+        "work_piece12/test/good/002.png",
+        "work_piece12/test/good/006.png",
+        "work_piece12/test/破损/009.png",
+        "work_piece12/test/破损/022.png",
+        "work_piece12/test/破损/007.png",
+        "work_piece12/test/good/030.png",
+        "work_piece12/test/破损/010.png",
+        "work_piece12/test/破损/004.png",
+        "work_piece12/test/good/008.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.5066567268766597,
+          "pixel_f1": 0.545751774821833
+        },
+        "dense": {
+          "pixel_ap": 0.39070111351551373,
+          "pixel_f1": 0.41213481227998155
+        },
+        "spatial": {
+          "pixel_ap": 0.3903581393966637,
+          "pixel_f1": 0.41223998284046565
+        },
+        "fused": {
+          "pixel_ap": 0.4643274706882826,
+          "pixel_f1": 0.45199074772662856
+        },
+        "detail": {
+          "pixel_ap": 0.4268391926130362,
+          "pixel_f1": 0.4184493566288055
+        }
+      },
+      "selected": "reference",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.5004522286596896,
+          "pixel_f1": 0.5637698398409935,
+          "image_ap": 0.75,
+          "image_f1": 0.6666666222222252
+        }
+      },
+      "images": 5,
+      "seconds": 51.95226662099594
+    },
+    "resistance13": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "017.png",
+        "008.png",
+        "010.png",
+        "020.png",
+        "013.png",
+        "007.png",
+        "019.png",
+        "011.png",
+        "005.png",
+        "001.png"
+      ],
+      "dev": [
+        "resistance13/test/破损/002.png",
+        "resistance13/test/沾污/007.png",
+        "resistance13/test/沾污/005.png",
+        "resistance13/test/沾锡/000.png",
+        "resistance13/test/沾锡/002.png",
+        "resistance13/test/good/008.png",
+        "resistance13/test/good/020.png",
+        "resistance13/test/good/022.png",
+        "resistance13/test/good/010.png",
+        "resistance13/test/combined/004.png",
+        "resistance13/test/good/012.png",
+        "resistance13/test/沾锡/009.png",
+        "resistance13/test/good/005.png",
+        "resistance13/test/沾锡/007.png",
+        "resistance13/test/good/018.png",
+        "resistance13/test/combined/001.png",
+        "resistance13/test/combined/002.png",
+        "resistance13/test/沾污/009.png",
+        "resistance13/test/沾锡/001.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.29287144224900585,
+          "pixel_f1": 0.36336117485455766
+        },
+        "dense": {
+          "pixel_ap": 0.2799150128639912,
+          "pixel_f1": 0.34420909934710436
+        },
+        "spatial": {
+          "pixel_ap": 0.27882873226881444,
+          "pixel_f1": 0.3404284252963722
+        },
+        "fused": {
+          "pixel_ap": 0.3103929288821649,
+          "pixel_f1": 0.36517408147149844
+        },
+        "detail": {
+          "pixel_ap": 0.28728115020036343,
+          "pixel_f1": 0.3485027679597058
+        }
+      },
+      "selected": "fused",
+      "patches": 25088,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.5325409700741514,
+          "pixel_f1": 0.4955751713909616,
+          "image_ap": 0.5666666666666667,
+          "image_f1": 0.7999999520000028
+        },
+        "fused": {
+          "pixel_ap": 0.5475413785435457,
+          "pixel_f1": 0.5801952083467107,
+          "image_ap": 0.5666666666666667,
+          "image_f1": 0.7999999520000028
+        }
+      },
+      "images": 6,
+      "seconds": 7.650310364027973
+    },
+    "solar_panel": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "008.png",
+        "010.png",
+        "020.png",
+        "025.png",
+        "027.png",
+        "013.png",
+        "007.png",
+        "019.png"
+      ],
+      "dev": [
+        "solar_panel/test/脏污/017.png",
+        "solar_panel/test/脏污/019.png",
+        "solar_panel/test/脏污/020.png",
+        "solar_panel/test/脏污/027.png",
+        "solar_panel/test/脏污/036.png",
+        "solar_panel/test/脏污/029.png",
+        "solar_panel/test/脏污/013.png",
+        "solar_panel/test/脏污/011.png",
+        "solar_panel/test/脏污/007.png",
+        "solar_panel/test/脏污/021.png",
+        "solar_panel/test/脏污/004.png",
+        "solar_panel/test/脏污/039.png",
+        "solar_panel/test/good/000.png",
+        "solar_panel/test/good/008.png",
+        "solar_panel/test/good/023.png",
+        "solar_panel/test/good/006.png",
+        "solar_panel/test/good/013.png",
+        "solar_panel/test/good/022.png",
+        "solar_panel/test/good/012.png",
+        "solar_panel/test/good/014.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.5580596105235258,
+          "pixel_f1": 0.5787060121509875
+        },
+        "dense": {
+          "pixel_ap": 0.46751050067550376,
+          "pixel_f1": 0.5393223244620556
+        },
+        "spatial": {
+          "pixel_ap": 0.4671910191311298,
+          "pixel_f1": 0.5390946007765423
+        },
+        "fused": {
+          "pixel_ap": 0.5272276928771819,
+          "pixel_f1": 0.5670299446588773
+        },
+        "detail": {
+          "pixel_ap": 0.49862243363037106,
+          "pixel_f1": 0.54728365228356
+        }
+      },
+      "selected": "reference",
+      "patches": 22400,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.5381397023361207,
+          "pixel_f1": 0.5440949813915356,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 6,
+      "seconds": 7.456080604984891
+    },
+    "led": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "052.png",
+        "012.png",
+        "022.png",
+        "047.png",
+        "043.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "035.png",
+        "041.png",
+        "049.png",
+        "050.png",
+        "032.png"
+      ],
+      "dev": [
+        "led/test/包压伤/028.png",
+        "led/test/包压伤/051.png",
+        "led/test/包压伤/009.png",
+        "led/test/包压伤/016.png",
+        "led/test/包压伤/007.png",
+        "led/test/包压伤/024.png",
+        "led/test/包压伤/010.png",
+        "led/test/包压伤/032.png",
+        "led/test/包压伤/041.png",
+        "led/test/包压伤/011.png",
+        "led/test/包压伤/054.png",
+        "led/test/good/015.png",
+        "led/test/good/037.png",
+        "led/test/good/016.png",
+        "led/test/good/040.png",
+        "led/test/good/024.png",
+        "led/test/good/000.png",
+        "led/test/good/012.png",
+        "led/test/good/005.png",
+        "led/test/good/009.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.14126746819632335,
+          "pixel_f1": 0.21709409463383475
+        },
+        "dense": {
+          "pixel_ap": 0.10702412393075582,
+          "pixel_f1": 0.18914207761723703
+        },
+        "spatial": {
+          "pixel_ap": 0.10634114237819636,
+          "pixel_f1": 0.18881168153052247
+        },
+        "fused": {
+          "pixel_ap": 0.13701080665717996,
+          "pixel_f1": 0.21492028997735294
+        },
+        "detail": {
+          "pixel_ap": 0.11084622599183783,
+          "pixel_f1": 0.19748190804609106
+        }
+      },
+      "selected": "reference",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.10903537725312015,
+          "pixel_f1": 0.22860643210441417,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 8,
+      "seconds": 9.242228057002649
+    },
+    "nameplate7": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "002.png",
+        "005.png",
+        "001.png",
+        "003.png",
+        "000.png",
+        "004.png"
+      ],
+      "dev": [
+        "nameplate7/test/脏污/003.png",
+        "nameplate7/test/缺失/059.png",
+        "nameplate7/test/缺失/042.png",
+        "nameplate7/test/缺失/012.png",
+        "nameplate7/test/缺失/056.png",
+        "nameplate7/test/缺失/011.png",
+        "nameplate7/test/缺失/025.png",
+        "nameplate7/test/缺失/023.png",
+        "nameplate7/test/缺失/048.png",
+        "nameplate7/test/缺失/018.png",
+        "nameplate7/test/缺失/003.png",
+        "nameplate7/test/缺失/058.png",
+        "nameplate7/test/缺失/060.png",
+        "nameplate7/test/缺失/044.png",
+        "nameplate7/test/缺失/055.png",
+        "nameplate7/test/缺失/030.png",
+        "nameplate7/test/缺失/032.png",
+        "nameplate7/test/缺失/038.png",
+        "nameplate7/test/缺失/014.png",
+        "nameplate7/test/good/000.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.2130501605952195,
+          "pixel_f1": 0.3629734373712256
+        },
+        "dense": {
+          "pixel_ap": 0.03622446403866567,
+          "pixel_f1": 0.10748778612432265
+        },
+        "spatial": {
+          "pixel_ap": 0.036720481282198375,
+          "pixel_f1": 0.10837129476037323
+        },
+        "fused": {
+          "pixel_ap": 0.23591241670259555,
+          "pixel_f1": 0.3576069713058886
+        },
+        "detail": {
+          "pixel_ap": 0.1998763567546635,
+          "pixel_f1": 0.3371472652523584
+        }
+      },
+      "selected": "fused",
+      "patches": 9744,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.14349801867000897,
+          "pixel_f1": 0.2622293175525473,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "fused": {
+          "pixel_ap": 0.13740256353033728,
+          "pixel_f1": 0.19932227141794584,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 8,
+      "seconds": 9.529624759976286
+    },
+    "screw_thread": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "017.png",
+        "008.png",
+        "010.png",
+        "020.png",
+        "013.png",
+        "007.png",
+        "019.png",
+        "011.png",
+        "005.png",
+        "001.png"
+      ],
+      "dev": [
+        "screw_thread/test/螺纹损伤/013.png",
+        "screw_thread/test/螺纹损伤/027.png",
+        "screw_thread/test/螺纹损伤/068.png",
+        "screw_thread/test/螺纹损伤/061.png",
+        "screw_thread/test/螺纹损伤/032.png",
+        "screw_thread/test/螺纹损伤/069.png",
+        "screw_thread/test/螺纹损伤/055.png",
+        "screw_thread/test/螺纹损伤/067.png",
+        "screw_thread/test/螺纹损伤/039.png",
+        "screw_thread/test/螺纹损伤/020.png",
+        "screw_thread/test/螺纹损伤/046.png",
+        "screw_thread/test/螺纹损伤/021.png",
+        "screw_thread/test/螺纹损伤/010.png",
+        "screw_thread/test/螺纹损伤/017.png",
+        "screw_thread/test/螺纹损伤/071.png",
+        "screw_thread/test/good/008.png",
+        "screw_thread/test/good/017.png",
+        "screw_thread/test/good/001.png",
+        "screw_thread/test/good/006.png",
+        "screw_thread/test/good/000.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.417586854333217,
+          "pixel_f1": 0.46575583478541366
+        },
+        "dense": {
+          "pixel_ap": 0.4376196978710448,
+          "pixel_f1": 0.4837067057038373
+        },
+        "spatial": {
+          "pixel_ap": 0.43752557131986186,
+          "pixel_f1": 0.48369991101215615
+        },
+        "fused": {
+          "pixel_ap": 0.44657981269705166,
+          "pixel_f1": 0.48682681595399746
+        },
+        "detail": {
+          "pixel_ap": 0.44869034048187356,
+          "pixel_f1": 0.49633932239995815
+        }
+      },
+      "selected": "detail",
+      "patches": 34048,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.33604177385796,
+          "pixel_f1": 0.4164748989941018,
+          "image_ap": 0.9761904761904762,
+          "image_f1": 0.9230768733727837
+        },
+        "detail": {
+          "pixel_ap": 0.3904183533512739,
+          "pixel_f1": 0.42397920044058235,
+          "image_ap": 0.9761904761904762,
+          "image_f1": 0.9230768733727837
+        }
+      },
+      "images": 8,
+      "seconds": 267.6671723470208
+    },
+    "infusion_bottle_bottom5": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "047.png",
+        "043.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "035.png",
+        "041.png",
+        "032.png",
+        "008.png",
+        "010.png",
+        "020.png"
+      ],
+      "dev": [
+        "infusion_bottle_bottom5/test/异物/020.png",
+        "infusion_bottle_bottom5/test/异物/018.png",
+        "infusion_bottle_bottom5/test/异物/007.png",
+        "infusion_bottle_bottom5/test/异物/011.png",
+        "infusion_bottle_bottom5/test/异物/002.png",
+        "infusion_bottle_bottom5/test/异物/003.png",
+        "infusion_bottle_bottom5/test/异物/049.png",
+        "infusion_bottle_bottom5/test/异物/033.png",
+        "infusion_bottle_bottom5/test/异物/045.png",
+        "infusion_bottle_bottom5/test/异物/021.png",
+        "infusion_bottle_bottom5/test/异物/025.png",
+        "infusion_bottle_bottom5/test/good/007.png",
+        "infusion_bottle_bottom5/test/good/018.png",
+        "infusion_bottle_bottom5/test/good/026.png",
+        "infusion_bottle_bottom5/test/good/001.png",
+        "infusion_bottle_bottom5/test/good/030.png",
+        "infusion_bottle_bottom5/test/good/041.png",
+        "infusion_bottle_bottom5/test/good/029.png",
+        "infusion_bottle_bottom5/test/good/048.png",
+        "infusion_bottle_bottom5/test/good/034.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.436641395429936,
+          "pixel_f1": 0.47516067518175453
+        },
+        "dense": {
+          "pixel_ap": 0.48232976212586914,
+          "pixel_f1": 0.5167890371066207
+        },
+        "spatial": {
+          "pixel_ap": 0.4712119685805426,
+          "pixel_f1": 0.5153866238031253
+        },
+        "fused": {
+          "pixel_ap": 0.5248151496820082,
+          "pixel_f1": 0.5887422069400622
+        },
+        "detail": {
+          "pixel_ap": 0.5770027598286518,
+          "pixel_f1": 0.5806841773765283
+        }
+      },
+      "selected": "detail",
+      "patches": 40320,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.10858210182932657,
+          "pixel_f1": 0.19170980347560546,
+          "image_ap": 0.9266666666666667,
+          "image_f1": 0.9090908595041349
+        },
+        "detail": {
+          "pixel_ap": 0.2122914084070665,
+          "pixel_f1": 0.27295914169389707,
+          "image_ap": 0.9266666666666667,
+          "image_f1": 0.9090908595041349
+        }
+      },
+      "images": 9,
+      "seconds": 10.497496160969604
+    },
+    "ice_cream_stick": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "008.png",
+        "010.png",
+        "020.png",
+        "025.png",
+        "027.png",
+        "013.png",
+        "007.png",
+        "019.png"
+      ],
+      "dev": [
+        "ice_cream_stick/test/脏污/032.png",
+        "ice_cream_stick/test/combined/003.png",
+        "ice_cream_stick/test/脏污/022.png",
+        "ice_cream_stick/test/破损/009.png",
+        "ice_cream_stick/test/脏污/048.png",
+        "ice_cream_stick/test/脏污/065.png",
+        "ice_cream_stick/test/脏污/039.png",
+        "ice_cream_stick/test/脏污/046.png",
+        "ice_cream_stick/test/脏污/053.png",
+        "ice_cream_stick/test/脏污/073.png",
+        "ice_cream_stick/test/脏污/040.png",
+        "ice_cream_stick/test/脏污/045.png",
+        "ice_cream_stick/test/脏污/064.png",
+        "ice_cream_stick/test/脏污/000.png",
+        "ice_cream_stick/test/脏污/031.png",
+        "ice_cream_stick/test/破损/006.png",
+        "ice_cream_stick/test/good/002.png",
+        "ice_cream_stick/test/good/019.png",
+        "ice_cream_stick/test/good/010.png",
+        "ice_cream_stick/test/good/011.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.5318353637806181,
+          "pixel_f1": 0.49815945942658196
+        },
+        "dense": {
+          "pixel_ap": 0.39725333539575447,
+          "pixel_f1": 0.4509951859371701
+        },
+        "spatial": {
+          "pixel_ap": 0.38444960034094633,
+          "pixel_f1": 0.4492320700999565
+        },
+        "fused": {
+          "pixel_ap": 0.45585417077700674,
+          "pixel_f1": 0.4664605221749121
+        },
+        "detail": {
+          "pixel_ap": 0.4151910703162761,
+          "pixel_f1": 0.4567998800871397
+        }
+      },
+      "selected": "reference",
+      "patches": 6272,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.7193836878593677,
+          "pixel_f1": 0.6820226749502517,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 10,
+      "seconds": 7.250372912036255
+    },
+    "iron_lattice": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "043.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "035.png",
+        "041.png",
+        "032.png",
+        "008.png",
+        "010.png",
+        "020.png",
+        "025.png"
+      ],
+      "dev": [
+        "iron_lattice/test/隐断/010.png",
+        "iron_lattice/test/破损毛边/011.png",
+        "iron_lattice/test/破损毛边/008.png",
+        "iron_lattice/test/combined/002.png",
+        "iron_lattice/test/破损毛边/006.png",
+        "iron_lattice/test/隐断/022.png",
+        "iron_lattice/test/隐断/009.png",
+        "iron_lattice/test/破损毛边/018.png",
+        "iron_lattice/test/隐断/002.png",
+        "iron_lattice/test/异物/001.png",
+        "iron_lattice/test/combined/011.png",
+        "iron_lattice/test/good/001.png",
+        "iron_lattice/test/good/035.png",
+        "iron_lattice/test/good/015.png",
+        "iron_lattice/test/good/019.png",
+        "iron_lattice/test/good/005.png",
+        "iron_lattice/test/good/041.png",
+        "iron_lattice/test/good/013.png",
+        "iron_lattice/test/good/018.png",
+        "iron_lattice/test/good/043.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.32105373529478876,
+          "pixel_f1": 0.3627631675589973
+        },
+        "dense": {
+          "pixel_ap": 0.34729379128496557,
+          "pixel_f1": 0.3765261575193844
+        },
+        "spatial": {
+          "pixel_ap": 0.3483987856324736,
+          "pixel_f1": 0.37637791882634075
+        },
+        "fused": {
+          "pixel_ap": 0.35094673590545133,
+          "pixel_f1": 0.3695149756957628
+        },
+        "detail": {
+          "pixel_ap": 0.3610062738660867,
+          "pixel_f1": 0.39190816459435174
+        }
+      },
+      "selected": "detail",
+      "patches": 27776,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.7172640327961054,
+          "pixel_f1": 0.7604811752786331,
+          "image_ap": 0.7027777777777777,
+          "image_f1": 0.8333332833333363
+        },
+        "detail": {
+          "pixel_ap": 0.7912197735216082,
+          "pixel_f1": 0.791270629441352,
+          "image_ap": 0.7027777777777777,
+          "image_f1": 0.8333332833333363
+        }
+      },
+      "images": 10,
+      "seconds": 11.932489364990033
+    },
+    "battery_tab2": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "052.png",
+        "012.png",
+        "022.png",
+        "047.png",
+        "043.png",
+        "002.png",
+        "076.png",
+        "057.png",
+        "016.png",
+        "006.png",
+        "071.png",
+        "015.png",
+        "080.png",
+        "024.png",
+        "087.png",
+        "062.png"
+      ],
+      "dev": [
+        "battery_tab2/test/褶皱/006.png",
+        "battery_tab2/test/褶皱/029.png",
+        "battery_tab2/test/褶皱/009.png",
+        "battery_tab2/test/褶皱/019.png",
+        "battery_tab2/test/褶皱/002.png",
+        "battery_tab2/test/褶皱/026.png",
+        "battery_tab2/test/褶皱/005.png",
+        "battery_tab2/test/good/009.png",
+        "battery_tab2/test/good/032.png",
+        "battery_tab2/test/good/026.png",
+        "battery_tab2/test/good/074.png",
+        "battery_tab2/test/good/017.png",
+        "battery_tab2/test/good/072.png",
+        "battery_tab2/test/good/070.png",
+        "battery_tab2/test/good/047.png",
+        "battery_tab2/test/good/083.png",
+        "battery_tab2/test/good/055.png",
+        "battery_tab2/test/good/001.png",
+        "battery_tab2/test/good/013.png",
+        "battery_tab2/test/good/030.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.4322102796771617,
+          "pixel_f1": 0.5045664237473809
+        },
+        "dense": {
+          "pixel_ap": 0.2951551442618103,
+          "pixel_f1": 0.32927070489844057
+        },
+        "spatial": {
+          "pixel_ap": 0.2931112767002715,
+          "pixel_f1": 0.32689805222147494
+        },
+        "fused": {
+          "pixel_ap": 0.3947907590809794,
+          "pixel_f1": 0.41989896501191026
+        },
+        "detail": {
+          "pixel_ap": 0.38134127152469494,
+          "pixel_f1": 0.3919905960471412
+        }
+      },
+      "selected": "reference",
+      "patches": 15232,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.4994845457041531,
+          "pixel_f1": 0.4885596400271368,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 11,
+      "seconds": 2.878602847980801
+    },
+    "silicon_piece1": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "043.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "035.png",
+        "041.png",
+        "032.png",
+        "008.png",
+        "010.png",
+        "020.png",
+        "025.png"
+      ],
+      "dev": [
+        "silicon_piece1/test/combined/021.png",
+        "silicon_piece1/test/脏污/022.png",
+        "silicon_piece1/test/破损/010.png",
+        "silicon_piece1/test/脏污/024.png",
+        "silicon_piece1/test/脏污/039.png",
+        "silicon_piece1/test/combined/000.png",
+        "silicon_piece1/test/脏污/031.png",
+        "silicon_piece1/test/脏污/012.png",
+        "silicon_piece1/test/combined/016.png",
+        "silicon_piece1/test/破损/011.png",
+        "silicon_piece1/test/combined/006.png",
+        "silicon_piece1/test/combined/007.png",
+        "silicon_piece1/test/脏污/029.png",
+        "silicon_piece1/test/脏污/014.png",
+        "silicon_piece1/test/good/033.png",
+        "silicon_piece1/test/good/028.png",
+        "silicon_piece1/test/good/019.png",
+        "silicon_piece1/test/good/006.png",
+        "silicon_piece1/test/good/013.png",
+        "silicon_piece1/test/good/004.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.46533339173863003,
+          "pixel_f1": 0.5002232148050095
+        },
+        "dense": {
+          "pixel_ap": 0.5123895166298654,
+          "pixel_f1": 0.5262016969058954
+        },
+        "spatial": {
+          "pixel_ap": 0.514042217043503,
+          "pixel_f1": 0.5303857208705317
+        },
+        "fused": {
+          "pixel_ap": 0.5154086725138785,
+          "pixel_f1": 0.5242559086405448
+        },
+        "detail": {
+          "pixel_ap": 0.5062024779695381,
+          "pixel_f1": 0.5413407822906281
+        }
+      },
+      "selected": "fused",
+      "patches": 25088,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.6039625194948867,
+          "pixel_f1": 0.731736103644127,
+          "image_ap": 0.9214285714285713,
+          "image_f1": 0.833333284722225
+        },
+        "fused": {
+          "pixel_ap": 0.6773025460647091,
+          "pixel_f1": 0.7573822056479984,
+          "image_ap": 0.9214285714285713,
+          "image_f1": 0.833333284722225
+        }
+      },
+      "images": 11,
+      "seconds": 19.17968583595939
+    },
+    "button1": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "047.png",
+        "043.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "035.png",
+        "041.png",
+        "049.png",
+        "050.png",
+        "032.png",
+        "008.png"
+      ],
+      "dev": [
+        "button1/test/NG/018.png",
+        "button1/test/NG/056.png",
+        "button1/test/NG/054.png",
+        "button1/test/NG/023.png",
+        "button1/test/NG/015.png",
+        "button1/test/NG/005.png",
+        "button1/test/NG/057.png",
+        "button1/test/NG/088.png",
+        "button1/test/NG/096.png",
+        "button1/test/NG/066.png",
+        "button1/test/NG/069.png",
+        "button1/test/NG/092.png",
+        "button1/test/NG/035.png",
+        "button1/test/good/050.png",
+        "button1/test/good/002.png",
+        "button1/test/good/025.png",
+        "button1/test/good/015.png",
+        "button1/test/good/014.png",
+        "button1/test/good/046.png",
+        "button1/test/good/043.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.758407941277046,
+          "pixel_f1": 0.7261712559016047
+        },
+        "dense": {
+          "pixel_ap": 0.8374903180863202,
+          "pixel_f1": 0.7839637099712422
+        },
+        "spatial": {
+          "pixel_ap": 0.8362810309230915,
+          "pixel_f1": 0.7835142218067286
+        },
+        "fused": {
+          "pixel_ap": 0.8422255277584979,
+          "pixel_f1": 0.7863526537574163
+        },
+        "detail": {
+          "pixel_ap": 0.8122844169637484,
+          "pixel_f1": 0.7959414303705468
+        }
+      },
+      "selected": "fused",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.7486337346428655,
+          "pixel_f1": 0.7339769813276698,
+          "image_ap": 0.959375,
+          "image_f1": 0.8888888395061756
+        },
+        "fused": {
+          "pixel_ap": 0.8327906183012144,
+          "pixel_f1": 0.7744414342071964,
+          "image_ap": 0.959375,
+          "image_f1": 0.8888888395061756
+        }
+      },
+      "images": 12,
+      "seconds": 33.20493683300447
+    },
+    "capacitor3": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "047.png",
+        "043.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "035.png",
+        "041.png",
+        "049.png",
+        "050.png",
+        "032.png",
+        "008.png"
+      ],
+      "dev": [
+        "capacitor3/test/脏污/058.png",
+        "capacitor3/test/脏污/064.png",
+        "capacitor3/test/脏污/039.png",
+        "capacitor3/test/漏液/024.png",
+        "capacitor3/test/漏液/010.png",
+        "capacitor3/test/脏污/038.png",
+        "capacitor3/test/脏污/046.png",
+        "capacitor3/test/漏液/011.png",
+        "capacitor3/test/combined/000.png",
+        "capacitor3/test/脏污/049.png",
+        "capacitor3/test/脏污/008.png",
+        "capacitor3/test/脏污/012.png",
+        "capacitor3/test/漏液/013.png",
+        "capacitor3/test/good/027.png",
+        "capacitor3/test/good/014.png",
+        "capacitor3/test/good/043.png",
+        "capacitor3/test/good/050.png",
+        "capacitor3/test/good/040.png",
+        "capacitor3/test/good/045.png",
+        "capacitor3/test/good/019.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.6213002304957501,
+          "pixel_f1": 0.5948202412394279
+        },
+        "dense": {
+          "pixel_ap": 0.5963440787206424,
+          "pixel_f1": 0.5615638172163439
+        },
+        "spatial": {
+          "pixel_ap": 0.5957609336351029,
+          "pixel_f1": 0.5607182441865134
+        },
+        "fused": {
+          "pixel_ap": 0.6549776462726605,
+          "pixel_f1": 0.6108351767384901
+        },
+        "detail": {
+          "pixel_ap": 0.5722044403458494,
+          "pixel_f1": 0.5487352932394007
+        }
+      },
+      "selected": "fused",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.46930538382691556,
+          "pixel_f1": 0.49232732626766323,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "fused": {
+          "pixel_ap": 0.5860696951507347,
+          "pixel_f1": 0.5598644273593142,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 12,
+      "seconds": 7.395263183978386
+    },
+    "infusion_pipe_interface2": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "032.png",
+        "008.png",
+        "010.png",
+        "020.png",
+        "025.png",
+        "027.png",
+        "013.png",
+        "007.png"
+      ],
+      "dev": [
+        "infusion_pipe_interface2/test/缺失/009.png",
+        "infusion_pipe_interface2/test/脏污/064.png",
+        "infusion_pipe_interface2/test/缺失/004.png",
+        "infusion_pipe_interface2/test/缺失/039.png",
+        "infusion_pipe_interface2/test/combined/006.png",
+        "infusion_pipe_interface2/test/脏污/003.png",
+        "infusion_pipe_interface2/test/脏污/056.png",
+        "infusion_pipe_interface2/test/缺失/035.png",
+        "infusion_pipe_interface2/test/脏污/063.png",
+        "infusion_pipe_interface2/test/脏污/024.png",
+        "infusion_pipe_interface2/test/脏污/018.png",
+        "infusion_pipe_interface2/test/缺失/030.png",
+        "infusion_pipe_interface2/test/脏污/032.png",
+        "infusion_pipe_interface2/test/缺失/001.png",
+        "infusion_pipe_interface2/test/脏污/034.png",
+        "infusion_pipe_interface2/test/脏污/052.png",
+        "infusion_pipe_interface2/test/good/029.png",
+        "infusion_pipe_interface2/test/good/014.png",
+        "infusion_pipe_interface2/test/good/019.png",
+        "infusion_pipe_interface2/test/good/001.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.42686770922587325,
+          "pixel_f1": 0.4960644179873185
+        },
+        "dense": {
+          "pixel_ap": 0.29053576842058126,
+          "pixel_f1": 0.4100542505624228
+        },
+        "spatial": {
+          "pixel_ap": 0.2905747250174312,
+          "pixel_f1": 0.41027790537847747
+        },
+        "fused": {
+          "pixel_ap": 0.3708283043042409,
+          "pixel_f1": 0.47200787991661525
+        },
+        "detail": {
+          "pixel_ap": 0.28307623290983086,
+          "pixel_f1": 0.39737335803915896
+        }
+      },
+      "selected": "reference",
+      "patches": 37632,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.5269669286911616,
+          "pixel_f1": 0.5559800077425116,
+          "image_ap": 0.8870731120731121,
+          "image_f1": 0.8999999505000027
+        }
+      },
+      "images": 12,
+      "seconds": 5.765921948011965
+    },
+    "remote_control": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "052.png",
+        "012.png",
+        "022.png",
+        "047.png",
+        "043.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "035.png",
+        "041.png",
+        "049.png",
+        "050.png",
+        "032.png"
+      ],
+      "dev": [
+        "remote_control/test/白键脏污/002.png",
+        "remote_control/test/脏污/037.png",
+        "remote_control/test/combined/014.png",
+        "remote_control/test/脏污/031.png",
+        "remote_control/test/脏污/019.png",
+        "remote_control/test/combined/004.png",
+        "remote_control/test/脏污/018.png",
+        "remote_control/test/combined/007.png",
+        "remote_control/test/combined/020.png",
+        "remote_control/test/脏污/063.png",
+        "remote_control/test/脏污/029.png",
+        "remote_control/test/脏污/049.png",
+        "remote_control/test/脏污/040.png",
+        "remote_control/test/脏污/033.png",
+        "remote_control/test/good/008.png",
+        "remote_control/test/good/031.png",
+        "remote_control/test/good/018.png",
+        "remote_control/test/good/035.png",
+        "remote_control/test/good/016.png",
+        "remote_control/test/good/024.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.2692780723785704,
+          "pixel_f1": 0.4002452038232503
+        },
+        "dense": {
+          "pixel_ap": 0.4320650107929432,
+          "pixel_f1": 0.48369732353435585
+        },
+        "spatial": {
+          "pixel_ap": 0.4310719257879646,
+          "pixel_f1": 0.4823584268334417
+        },
+        "fused": {
+          "pixel_ap": 0.4223683841254829,
+          "pixel_f1": 0.4961855834489318
+        },
+        "detail": {
+          "pixel_ap": 0.42814307502945054,
+          "pixel_f1": 0.49708315674277626
+        }
+      },
+      "selected": "dense",
+      "patches": 21504,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.2016279354586004,
+          "pixel_f1": 0.34745757801508886,
+          "image_ap": 0.7542478354978355,
+          "image_f1": 0.7999999520000028
+        },
+        "dense": {
+          "pixel_ap": 0.35843589097688977,
+          "pixel_f1": 0.4481300369216039,
+          "image_ap": 0.7542478354978355,
+          "image_f1": 0.7999999520000028
+        }
+      },
+      "images": 12,
+      "seconds": 78.97980690398254
+    },
+    "coffee_cup_lid1": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "052.png",
+        "012.png",
+        "022.png",
+        "047.png",
+        "043.png",
+        "002.png",
+        "076.png",
+        "057.png",
+        "016.png",
+        "006.png",
+        "071.png",
+        "015.png",
+        "080.png",
+        "024.png",
+        "062.png",
+        "017.png"
+      ],
+      "dev": [
+        "coffee_cup_lid1/test/脏污/010.png",
+        "coffee_cup_lid1/test/黑点/033.png",
+        "coffee_cup_lid1/test/缺盖/004.png",
+        "coffee_cup_lid1/test/combined/013.png",
+        "coffee_cup_lid1/test/缺盖/000.png",
+        "coffee_cup_lid1/test/缺盖/013.png",
+        "coffee_cup_lid1/test/黑点/050.png",
+        "coffee_cup_lid1/test/脏污/006.png",
+        "coffee_cup_lid1/test/combined/017.png",
+        "coffee_cup_lid1/test/缺盖/008.png",
+        "coffee_cup_lid1/test/黑点/026.png",
+        "coffee_cup_lid1/test/good/054.png",
+        "coffee_cup_lid1/test/good/030.png",
+        "coffee_cup_lid1/test/good/072.png",
+        "coffee_cup_lid1/test/good/063.png",
+        "coffee_cup_lid1/test/good/076.png",
+        "coffee_cup_lid1/test/good/038.png",
+        "coffee_cup_lid1/test/good/064.png",
+        "coffee_cup_lid1/test/good/065.png",
+        "coffee_cup_lid1/test/good/032.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.6813643437531334,
+          "pixel_f1": 0.7282443086556349
+        },
+        "dense": {
+          "pixel_ap": 0.8152149847101334,
+          "pixel_f1": 0.812050117576731
+        },
+        "spatial": {
+          "pixel_ap": 0.9116709214314197,
+          "pixel_f1": 0.8591779487210064
+        },
+        "fused": {
+          "pixel_ap": 0.8567005692305935,
+          "pixel_f1": 0.8454105780193575
+        },
+        "detail": {
+          "pixel_ap": 0.7660913122788174,
+          "pixel_f1": 0.8053740182934419
+        }
+      },
+      "selected": "spatial",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.6666464028861335,
+          "pixel_f1": 0.6818242493733432,
+          "image_ap": 0.8503787878787878,
+          "image_f1": 0.7999999520000028
+        },
+        "spatial": {
+          "pixel_ap": 0.680186782461826,
+          "pixel_f1": 0.7303425683406093,
+          "image_ap": 0.8503787878787878,
+          "image_f1": 0.7999999520000028
+        }
+      },
+      "images": 14,
+      "seconds": 23.287844395963475
+    },
+    "air_conditioner_filter": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "209.png",
+        "101.png",
+        "052.png",
+        "187.png",
+        "205.png",
+        "012.png",
+        "217.png",
+        "022.png",
+        "094.png",
+        "047.png",
+        "111.png",
+        "177.png",
+        "043.png",
+        "154.png",
+        "002.png",
+        "100.png"
+      ],
+      "dev": [
+        "air_conditioner_filter/test/变形/028.png",
+        "air_conditioner_filter/test/变形/059.png",
+        "air_conditioner_filter/test/变形/041.png",
+        "air_conditioner_filter/test/变形/045.png",
+        "air_conditioner_filter/test/变形/052.png",
+        "air_conditioner_filter/test/变形/043.png",
+        "air_conditioner_filter/test/good/076.png",
+        "air_conditioner_filter/test/good/095.png",
+        "air_conditioner_filter/test/good/053.png",
+        "air_conditioner_filter/test/good/030.png",
+        "air_conditioner_filter/test/good/054.png",
+        "air_conditioner_filter/test/good/072.png",
+        "air_conditioner_filter/test/good/078.png",
+        "air_conditioner_filter/test/good/049.png",
+        "air_conditioner_filter/test/good/052.png",
+        "air_conditioner_filter/test/good/118.png",
+        "air_conditioner_filter/test/good/014.png",
+        "air_conditioner_filter/test/good/098.png",
+        "air_conditioner_filter/test/good/128.png",
+        "air_conditioner_filter/test/good/120.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.6957551142425017,
+          "pixel_f1": 0.6616556913767075
+        },
+        "dense": {
+          "pixel_ap": 0.5519990865740169,
+          "pixel_f1": 0.5423733182604161
+        },
+        "spatial": {
+          "pixel_ap": 0.5469711294976928,
+          "pixel_f1": 0.5396294190371476
+        },
+        "fused": {
+          "pixel_ap": 0.6646688392732909,
+          "pixel_f1": 0.625452925375742
+        },
+        "detail": {
+          "pixel_ap": 0.5193024939902395,
+          "pixel_f1": 0.5295353918787437
+        }
+      },
+      "selected": "reference",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.349213854130506,
+          "pixel_f1": 0.43258489262180316,
+          "image_ap": 0.6916666666666667,
+          "image_f1": 0.7499999507812533
+        }
+      },
+      "images": 19,
+      "seconds": 12.997975690988824
+    },
+    "work_piece14": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "101.png",
+        "052.png",
+        "012.png",
+        "022.png",
+        "094.png",
+        "047.png",
+        "111.png",
+        "043.png",
+        "002.png",
+        "100.png",
+        "076.png",
+        "057.png",
+        "016.png",
+        "006.png",
+        "119.png",
+        "106.png"
+      ],
+      "dev": [
+        "work_piece14/test/脏污/026.png",
+        "work_piece14/test/脏污/024.png",
+        "work_piece14/test/脏污/085.png",
+        "work_piece14/test/脏污/079.png",
+        "work_piece14/test/脏污/086.png",
+        "work_piece14/test/脏污/025.png",
+        "work_piece14/test/脏污/037.png",
+        "work_piece14/test/脏污/010.png",
+        "work_piece14/test/脏污/089.png",
+        "work_piece14/test/good/019.png",
+        "work_piece14/test/good/015.png",
+        "work_piece14/test/good/102.png",
+        "work_piece14/test/good/032.png",
+        "work_piece14/test/good/046.png",
+        "work_piece14/test/good/051.png",
+        "work_piece14/test/good/118.png",
+        "work_piece14/test/good/034.png",
+        "work_piece14/test/good/059.png",
+        "work_piece14/test/good/021.png",
+        "work_piece14/test/good/122.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.48699623721261376,
+          "pixel_f1": 0.5385757876308807
+        },
+        "dense": {
+          "pixel_ap": 0.4798658105404954,
+          "pixel_f1": 0.5510306206416963
+        },
+        "spatial": {
+          "pixel_ap": 0.4786561880797163,
+          "pixel_f1": 0.5495950935612185
+        },
+        "fused": {
+          "pixel_ap": 0.5184280543333015,
+          "pixel_f1": 0.5977342461399129
+        },
+        "detail": {
+          "pixel_ap": 0.49509957714740016,
+          "pixel_f1": 0.5624666106679476
+        }
+      },
+      "selected": "fused",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.1800758176712269,
+          "pixel_f1": 0.3073273712482684,
+          "image_ap": 0.7019901394901393,
+          "image_f1": 0.7199999539200029
+        },
+        "fused": {
+          "pixel_ap": 0.26247676571051487,
+          "pixel_f1": 0.32744278050320313,
+          "image_ap": 0.7019901394901393,
+          "image_f1": 0.7199999539200029
+        }
+      },
+      "images": 19,
+      "seconds": 9.914756419952027
+    },
+    "character_string": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "249.png",
+        "209.png",
+        "101.png",
+        "052.png",
+        "187.png",
+        "205.png",
+        "012.png",
+        "251.png",
+        "217.png",
+        "269.png",
+        "256.png",
+        "022.png",
+        "094.png",
+        "047.png",
+        "111.png",
+        "234.png"
+      ],
+      "dev": [
+        "character_string/test/模糊/030.png",
+        "character_string/test/模糊/005.png",
+        "character_string/test/模糊/087.png",
+        "character_string/test/模糊/037.png",
+        "character_string/test/模糊/074.png",
+        "character_string/test/模糊/050.png",
+        "character_string/test/模糊/079.png",
+        "character_string/test/good/130.png",
+        "character_string/test/good/128.png",
+        "character_string/test/good/063.png",
+        "character_string/test/good/133.png",
+        "character_string/test/good/020.png",
+        "character_string/test/good/098.png",
+        "character_string/test/good/038.png",
+        "character_string/test/good/040.png",
+        "character_string/test/good/004.png",
+        "character_string/test/good/068.png",
+        "character_string/test/good/088.png",
+        "character_string/test/good/096.png",
+        "character_string/test/good/048.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.7655214689197719,
+          "pixel_f1": 0.7275932503408893
+        },
+        "dense": {
+          "pixel_ap": 0.8296109760558568,
+          "pixel_f1": 0.7413825681495152
+        },
+        "spatial": {
+          "pixel_ap": 0.8290921524190381,
+          "pixel_f1": 0.7412814313158955
+        },
+        "fused": {
+          "pixel_ap": 0.8381112163022658,
+          "pixel_f1": 0.746188411418424
+        },
+        "detail": {
+          "pixel_ap": 0.8351373396809617,
+          "pixel_f1": 0.7570488224958097
+        }
+      },
+      "selected": "fused",
+      "patches": 7168,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.6251251338582064,
+          "pixel_f1": 0.6284515656999476,
+          "image_ap": 0.9999999999999998,
+          "image_f1": 0.9999999500000026
+        },
+        "fused": {
+          "pixel_ap": 0.676667377977432,
+          "pixel_f1": 0.6300538584927521,
+          "image_ap": 0.9999999999999998,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "images": 21,
+      "seconds": 8.732328288955614
+    },
+    "capacitor1": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "052.png",
+        "012.png",
+        "022.png",
+        "047.png",
+        "043.png",
+        "002.png",
+        "057.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "024.png",
+        "017.png",
+        "035.png",
+        "041.png",
+        "049.png",
+        "050.png"
+      ],
+      "dev": [
+        "capacitor1/test/烧伤/077.png",
+        "capacitor1/test/烧伤/180.png",
+        "capacitor1/test/烧伤/127.png",
+        "capacitor1/test/烧伤/144.png",
+        "capacitor1/test/烧伤/165.png",
+        "capacitor1/test/烧伤/049.png",
+        "capacitor1/test/烧伤/120.png",
+        "capacitor1/test/烧伤/000.png",
+        "capacitor1/test/烧伤/201.png",
+        "capacitor1/test/烧伤/128.png",
+        "capacitor1/test/烧伤/136.png",
+        "capacitor1/test/烧伤/192.png",
+        "capacitor1/test/烧伤/067.png",
+        "capacitor1/test/烧伤/022.png",
+        "capacitor1/test/烧伤/037.png",
+        "capacitor1/test/烧伤/183.png",
+        "capacitor1/test/good/012.png",
+        "capacitor1/test/good/008.png",
+        "capacitor1/test/good/003.png",
+        "capacitor1/test/good/016.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.20257248149555238,
+          "pixel_f1": 0.2719258748983655
+        },
+        "dense": {
+          "pixel_ap": 0.44160262853287624,
+          "pixel_f1": 0.48218003784949076
+        },
+        "spatial": {
+          "pixel_ap": 0.43818395959352296,
+          "pixel_f1": 0.4809097794356762
+        },
+        "fused": {
+          "pixel_ap": 0.43307341071857,
+          "pixel_f1": 0.46091782807466525
+        },
+        "detail": {
+          "pixel_ap": 0.3710449889608071,
+          "pixel_f1": 0.43019695735721175
+        }
+      },
+      "selected": "dense",
+      "patches": 30464,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.12348746578165663,
+          "pixel_f1": 0.19942964652076953,
+          "image_ap": 0.9967320261437909,
+          "image_f1": 0.9714285214693903
+        },
+        "dense": {
+          "pixel_ap": 0.31307815014252094,
+          "pixel_f1": 0.4046349442074477,
+          "image_ap": 0.9967320261437909,
+          "image_f1": 0.9714285214693903
+        }
+      },
+      "images": 22,
+      "seconds": 14.537704105023295
+    },
+    "ceramic_wafer": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "101.png",
+        "052.png",
+        "012.png",
+        "022.png",
+        "094.png",
+        "047.png",
+        "111.png",
+        "043.png",
+        "002.png",
+        "100.png",
+        "076.png",
+        "057.png",
+        "016.png",
+        "141.png",
+        "006.png",
+        "119.png"
+      ],
+      "dev": [
+        "ceramic_wafer/test/裂痕/027.png",
+        "ceramic_wafer/test/裂痕/014.png",
+        "ceramic_wafer/test/裂痕/008.png",
+        "ceramic_wafer/test/裂痕/035.png",
+        "ceramic_wafer/test/裂痕/024.png",
+        "ceramic_wafer/test/裂痕/188.png",
+        "ceramic_wafer/test/裂痕/049.png",
+        "ceramic_wafer/test/裂痕/077.png",
+        "ceramic_wafer/test/裂痕/207.png",
+        "ceramic_wafer/test/裂痕/199.png",
+        "ceramic_wafer/test/裂痕/093.png",
+        "ceramic_wafer/test/裂痕/143.png",
+        "ceramic_wafer/test/good/098.png",
+        "ceramic_wafer/test/good/053.png",
+        "ceramic_wafer/test/good/048.png",
+        "ceramic_wafer/test/good/054.png",
+        "ceramic_wafer/test/good/090.png",
+        "ceramic_wafer/test/good/109.png",
+        "ceramic_wafer/test/good/131.png",
+        "ceramic_wafer/test/good/071.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.41346845050577896,
+          "pixel_f1": 0.4247103747137526
+        },
+        "dense": {
+          "pixel_ap": 0.01746119352337159,
+          "pixel_f1": 0.04574097484417765
+        },
+        "spatial": {
+          "pixel_ap": 0.01740393556200996,
+          "pixel_f1": 0.0462609618518535
+        },
+        "fused": {
+          "pixel_ap": 0.47737891521728504,
+          "pixel_f1": 0.5179168162903763
+        },
+        "detail": {
+          "pixel_ap": 0.43425580560796395,
+          "pixel_f1": 0.44787013274841425
+        }
+      },
+      "selected": "fused",
+      "patches": 43904,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.49877391709556473,
+          "pixel_f1": 0.5213746357426808,
+          "image_ap": 0.9458043110292246,
+          "image_f1": 0.8823528911764733
+        },
+        "fused": {
+          "pixel_ap": 0.5518188821061144,
+          "pixel_f1": 0.5765378613332036,
+          "image_ap": 0.9458043110292246,
+          "image_f1": 0.8823528911764733
+        }
+      },
+      "images": 29,
+      "seconds": 267.8266370869824
+    },
+    "work_piece7": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "249.png",
+        "209.png",
+        "101.png",
+        "052.png",
+        "187.png",
+        "205.png",
+        "012.png",
+        "251.png",
+        "217.png",
+        "269.png",
+        "256.png",
+        "022.png",
+        "094.png",
+        "047.png",
+        "111.png",
+        "234.png"
+      ],
+      "dev": [
+        "work_piece7/test/变形/025.png",
+        "work_piece7/test/批锋/002.png",
+        "work_piece7/test/缺料/046.png",
+        "work_piece7/test/批锋/018.png",
+        "work_piece7/test/combined/003.png",
+        "work_piece7/test/缺料/000.png",
+        "work_piece7/test/good/044.png",
+        "work_piece7/test/good/144.png",
+        "work_piece7/test/good/052.png",
+        "work_piece7/test/good/098.png",
+        "work_piece7/test/good/008.png",
+        "work_piece7/test/good/083.png",
+        "work_piece7/test/good/180.png",
+        "work_piece7/test/good/020.png",
+        "work_piece7/test/good/005.png",
+        "work_piece7/test/good/042.png",
+        "work_piece7/test/good/087.png",
+        "work_piece7/test/good/214.png",
+        "work_piece7/test/good/135.png",
+        "work_piece7/test/good/183.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.34741255497751217,
+          "pixel_f1": 0.41273257995643015
+        },
+        "dense": {
+          "pixel_ap": 0.3017941923992405,
+          "pixel_f1": 0.33165093382727945
+        },
+        "spatial": {
+          "pixel_ap": 0.29468472471958235,
+          "pixel_f1": 0.3254654629177393
+        },
+        "fused": {
+          "pixel_ap": 0.37960635692985445,
+          "pixel_f1": 0.4044943380079282
+        },
+        "detail": {
+          "pixel_ap": 0.3800898275634774,
+          "pixel_f1": 0.41919920172352576
+        }
+      },
+      "selected": "detail",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.3763849435291998,
+          "pixel_f1": 0.4628737830397371,
+          "image_ap": 0.6224066006946107,
+          "image_f1": 0.5925925432098805
+        },
+        "detail": {
+          "pixel_ap": 0.415766200983769,
+          "pixel_f1": 0.47118808757851616,
+          "image_ap": 0.6224066006946107,
+          "image_f1": 0.5925925432098805
+        }
+      },
+      "images": 32,
+      "seconds": 12.814523818029556
+    },
+    "chip1": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "101.png",
+        "052.png",
+        "012.png",
+        "022.png",
+        "094.png",
+        "047.png",
+        "111.png",
+        "043.png",
+        "002.png",
+        "100.png",
+        "076.png",
+        "057.png",
+        "016.png",
+        "006.png",
+        "106.png",
+        "071.png"
+      ],
+      "dev": [
+        "chip1/test/过刻/063.png",
+        "chip1/test/碎片/041.png",
+        "chip1/test/带液/035.png",
+        "chip1/test/碎片/068.png",
+        "chip1/test/过刻/002.png",
+        "chip1/test/带液/047.png",
+        "chip1/test/过刻/026.png",
+        "chip1/test/带液/057.png",
+        "chip1/test/叠片/003.png",
+        "chip1/test/带液/090.png",
+        "chip1/test/带液/075.png",
+        "chip1/test/碎片/048.png",
+        "chip1/test/带液/014.png",
+        "chip1/test/碎片/079.png",
+        "chip1/test/过刻/059.png",
+        "chip1/test/good/023.png",
+        "chip1/test/good/053.png",
+        "chip1/test/good/075.png",
+        "chip1/test/good/091.png",
+        "chip1/test/good/088.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.4769311099019205,
+          "pixel_f1": 0.5209498443347473
+        },
+        "dense": {
+          "pixel_ap": 0.6036005792617819,
+          "pixel_f1": 0.6343213064562964
+        },
+        "spatial": {
+          "pixel_ap": 0.6131224761545168,
+          "pixel_f1": 0.63425421956098
+        },
+        "fused": {
+          "pixel_ap": 0.5953029002591635,
+          "pixel_f1": 0.624970308277919
+        },
+        "detail": {
+          "pixel_ap": 0.6140320519302562,
+          "pixel_f1": 0.6052833560094397
+        }
+      },
+      "selected": "detail",
+      "patches": 49280,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.48334908037290286,
+          "pixel_f1": 0.48724789187818685,
+          "image_ap": 0.9821389944075127,
+          "image_f1": 0.9259258759259287
+        },
+        "detail": {
+          "pixel_ap": 0.4246059686849657,
+          "pixel_f1": 0.46897161509564234,
+          "image_ap": 0.9821389944075127,
+          "image_f1": 0.9259258759259287
+        }
+      },
+      "images": 36,
+      "seconds": 23.234452086966485
+    },
+    "wafer2": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "012.png",
+        "022.png",
+        "002.png",
+        "016.png",
+        "006.png",
+        "015.png",
+        "017.png",
+        "008.png",
+        "010.png",
+        "020.png",
+        "013.png",
+        "007.png",
+        "019.png",
+        "011.png",
+        "005.png",
+        "001.png"
+      ],
+      "dev": [
+        "wafer2/test/combined/111.png",
+        "wafer2/test/黑点/139.png",
+        "wafer2/test/combined/218.png",
+        "wafer2/test/黑点/257.png",
+        "wafer2/test/黑点/326.png",
+        "wafer2/test/黑点/195.png",
+        "wafer2/test/黑点/199.png",
+        "wafer2/test/黑点/205.png",
+        "wafer2/test/黑点/132.png",
+        "wafer2/test/黑点/003.png",
+        "wafer2/test/combined/104.png",
+        "wafer2/test/黑点/044.png",
+        "wafer2/test/combined/079.png",
+        "wafer2/test/黑点/018.png",
+        "wafer2/test/combined/208.png",
+        "wafer2/test/黑点/203.png",
+        "wafer2/test/combined/177.png",
+        "wafer2/test/黑点/073.png",
+        "wafer2/test/边缘划痕/015.png",
+        "wafer2/test/good/002.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.23085697707828512,
+          "pixel_f1": 0.297026682464475
+        },
+        "dense": {
+          "pixel_ap": 0.2761180633006741,
+          "pixel_f1": 0.3465049143501391
+        },
+        "spatial": {
+          "pixel_ap": 0.2764142643548655,
+          "pixel_f1": 0.3469303167604076
+        },
+        "fused": {
+          "pixel_ap": 0.2930797306806885,
+          "pixel_f1": 0.33602688603461983
+        },
+        "detail": {
+          "pixel_ap": 0.257200842583922,
+          "pixel_f1": 0.34664269041439905
+        }
+      },
+      "selected": "fused",
+      "patches": 43904,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.32428680087209183,
+          "pixel_f1": 0.44758022231236855,
+          "image_ap": 0.9986975397428476,
+          "image_f1": 0.9896906716548011
+        },
+        "fused": {
+          "pixel_ap": 0.3704188918633196,
+          "pixel_f1": 0.479461720724975,
+          "image_ap": 0.9986975397428476,
+          "image_f1": 0.9896906716548011
+        }
+      },
+      "images": 50,
+      "seconds": 60.10821339598624
+    },
+    "dumplings2": {
+      "config": {
+        "edge": 784,
+        "normals": 16,
+        "cap": 20,
+        "device": "cuda",
+        "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+        "bundle": "1024fa98397cb75c84d62de0e1903f2c30302dfce4d185aaab5bfeffab7bae29",
+        "source": {
+          "run_dense_dino.py": "ac4546debb62a51ca7d0d9863c0b3b84e262261ef0aec948f4cb717f2726f8be",
+          "gpu_blend.py": "7ab4c7d8457554403b8b2f4b80f8beb856c90ede5c5831481fa798ceeced5e76",
+          "dense_dino.py": "c7a62fda973a07d62882bf6767f8748cee19da11d1711f6de024715707177b83",
+          "dino_patch_encoder.py": "05eeb83fd370d810377a6a782db32b9ee410a63b4421bd591834c9cdaa25b1f9"
+        }
+      },
+      "train": [
+        "101.png",
+        "052.png",
+        "012.png",
+        "022.png",
+        "094.png",
+        "047.png",
+        "111.png",
+        "043.png",
+        "002.png",
+        "100.png",
+        "076.png",
+        "057.png",
+        "016.png",
+        "006.png",
+        "106.png",
+        "071.png"
+      ],
+      "dev": [
+        "dumplings2/test/露馅/437.png",
+        "dumplings2/test/露馅/325.png",
+        "dumplings2/test/露馅/086.png",
+        "dumplings2/test/露馅/488.png",
+        "dumplings2/test/露馅/472.png",
+        "dumplings2/test/露馅/543.png",
+        "dumplings2/test/露馅/231.png",
+        "dumplings2/test/露馅/352.png",
+        "dumplings2/test/露馅/279.png",
+        "dumplings2/test/露馅/458.png",
+        "dumplings2/test/露馅/456.png",
+        "dumplings2/test/露馅/540.png",
+        "dumplings2/test/露馅/227.png",
+        "dumplings2/test/露馅/442.png",
+        "dumplings2/test/露馅/560.png",
+        "dumplings2/test/露馅/146.png",
+        "dumplings2/test/露馅/286.png",
+        "dumplings2/test/good/028.png",
+        "dumplings2/test/good/045.png",
+        "dumplings2/test/good/025.png"
+      ],
+      "development": {
+        "reference": {
+          "pixel_ap": 0.48407618527041724,
+          "pixel_f1": 0.5135897612637993
+        },
+        "dense": {
+          "pixel_ap": 0.44182373871981984,
+          "pixel_f1": 0.507886751302579
+        },
+        "spatial": {
+          "pixel_ap": 0.45547164929222306,
+          "pixel_f1": 0.5204315387580066
+        },
+        "fused": {
+          "pixel_ap": 0.5471880708929978,
+          "pixel_f1": 0.5308517754960503
+        },
+        "detail": {
+          "pixel_ap": 0.49754234090468563,
+          "pixel_f1": 0.5437107150252369
+        }
+      },
+      "selected": "fused",
+      "patches": 50176,
+      "holdout": {
+        "reference": {
+          "pixel_ap": 0.32170787751810465,
+          "pixel_f1": 0.42953805565638137,
+          "image_ap": 0.9508534291682181,
+          "image_f1": 0.9278350018067834
+        },
+        "fused": {
+          "pixel_ap": 0.41625547665925444,
+          "pixel_f1": 0.49532324530093635,
+          "image_ap": 0.9508534291682181,
+          "image_f1": 0.9278350018067834
+        }
+      },
+      "images": 54,
+      "seconds": 72.42886167496908
+    }
+  },
+  "macro": {
+    "reference": {
+      "pixel_ap": 0.4320862564200586,
+      "pixel_f1": 0.486980280742588,
+      "image_ap": 0.9029342966042381,
+      "image_f1": 0.9004901527277736
+    },
+    "selected": {
+      "pixel_ap": 0.490895873646328,
+      "pixel_f1": 0.5273511565592719,
+      "image_ap": 0.9029342966042381,
+      "image_f1": 0.9004901527277736
+    }
+  },
+  "images": 448,
+  "development": 536,
+  "peak_mib": 542.57177734375
+}
