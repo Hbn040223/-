@@ -1,1 +1,4 @@
 *.sh text eol=lf
+reports/wht-*/**/*.json text eol=lf
+reports/wht-*/*.json text eol=lf
+src/wht_tiles/*.py text eol=lf
