@@ -1,0 +1,86 @@
+{
+  "config": {
+    "prior": "bfa67812770f30c5300d19463e5074e3c1f8b617c91aed3a6faa48b5f3e7a6be",
+    "code": {
+      "run_synthetic.py": "9530e29e5f7f02b6993f9cf43e081b5e9ed693b8b93d96197105c16971c44e76",
+      "synthetic.py": "25fa83b0f980672389b8a37909c8ac4014f06d866fe7e4012230a83748644bb4",
+      "synthetic_study.py": "5d82f4f6e29b2c9386bf02348a6bcb3dbad818d4f70f3fcacf5ce4c81c7c08f5"
+    },
+    "base": "754745f064568a6a3e29c854176c0b7b278f397b25bd78a91646927448344a0b",
+    "stats": "657bcce032e11001c5a2198cb1d8ce2cba1d1d0ce168bf89126c107a25560309",
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+    "pilot": "fced6c8697cea2ad7174556234ce4d0e5268d6c406ff571012081a1a2e886c3b"
+  },
+  "records": {
+    "cloth3": "ac084ddc55fbf93d95a1b3e79e436e1951262d6d7bd8e278b674a106b8c5d84a",
+    "battery_piece": "b203b0c0cc81d565d2d4f3fbb3795bd5897325d6ddae25ea070677246cb4298b",
+    "lunch_box_lid": "a664d9bd2117ce3507d7b2a21e9d655c71c35d15e12361ed791f149340cd27a8",
+    "spindle_top": "c0c836c6081b81a07da8934c13e7efad3b481b799f7e982ecf173ca19f462aef",
+    "work_piece12": "8448ad14b737a4cdaeafa7755e4bb4a46b5baf3f6e996b3419f2b18928cc0290",
+    "resistance13": "e53ea8f8a7685900ecc53acbaf6c408294a82d5bf8c3afcc049a26c012226636",
+    "solar_panel": "63bd8426b494c54256e3fadffeb33ccd6352f56c1bbab447806a1da0cdd07bf5",
+    "led": "d318a1d187cfb003d6345a842abb48d238a9cba30e1fec62d735aea19d5c5c45",
+    "nameplate7": "4904432c33ecb9251aea09bc18953c93cf848237fe1725262ff24132d13a55de",
+    "screw_thread": "f94256713dc193f91a2ff22d3729ee3ce60469509a3336763f34828b37795889",
+    "infusion_bottle_bottom5": "04d7fdfc53c51d452f3e777381ac21904566d8882b79a1d02756d0523ddfbe81",
+    "ice_cream_stick": "99339223b8ddf1415f356f913b045a7d153f8ce771eb8035386ede18aa3cabbe",
+    "iron_lattice": "2b1a69c498dee88fa9446c7194e0a33d89625a494ec19f81a1579e786e99a201",
+    "battery_tab2": "213c7e0e119247c5c6fb194d03e0ef8e78cc01f70753201a13b3a7f42fed3baf",
+    "silicon_piece1": "51ec20673b07e253d9c408b410fd3a2f2b150d47c0f5fff11df35c6d0a7e72f0",
+    "button1": "f17d6a62173567054e804d58efb815a2c2ccc3e35365ad6b49d2da3bfed1dea6",
+    "capacitor3": "99e22f4460448fc0a542e2870388e1fc3839616424b78dbdb41c06b9b37fa866",
+    "infusion_pipe_interface2": "e8dde3eb13e2e004d1a0753a8d67307d2bbbba93decebb9f9b78b80e4a998519",
+    "remote_control": "d3b9a665305e25bb7d22ee04025b45b295628c26fd36cafe864dd8af7f5c72f1",
+    "coffee_cup_lid1": "8be9f90373cbcc097129e9767856f74f86e3094f6d5be297f36d19f6556c1c54",
+    "air_conditioner_filter": "abff647fbaa1063b9516370859b9ef2f65858b0dd2bfaa462a48e002261de197",
+    "work_piece14": "cc0a18ffe6725704910ef7937a8ee3740e220203614519d2941053ccab7c4314",
+    "character_string": "1c3fb67c73333884ee3ac4b6d4dc9d84152ab944a26a8945e20dc495b128960b",
+    "capacitor1": "fa3015b994d93a57c2e1a12a5c0220f9449c0d612df1b8208c7744cd06c8189e",
+    "ceramic_wafer": "e0f819556f59ab967fcdaf9bfff1759d2ac28ca2d7d4d7be2359bafbe99864a9",
+    "work_piece7": "6670728e700152bfdd394a6b43939ab55f94c0edd0e2c026a9eecb5170a92fc6",
+    "chip1": "e3688dec4a3f3f207be22e41394e6fa9bf7ee56e9d06c3f9b0f21b75903ed2df",
+    "wafer2": "416e13547b7923e043fc24e36c6b844146a03503dd37fb5113457b6ce4b5e2b5",
+    "dumplings2": "667a3a67f50314f8aff677d597375bd35c3f428d8a9b7da4fb8f84fa4cad16fd"
+  },
+  "selection": {},
+  "decision": {
+    "clean": {
+      "selected": "clean_A",
+      "audit": {
+        "clean_B": {
+          "wins": 17,
+          "weighted_gain": -0.0013446625718980905,
+          "pixel_gain": -0.0018456404733844447,
+          "image_gain": 0.0,
+          "eligible": false
+        },
+        "clean_C": {
+          "wins": 11,
+          "weighted_gain": -0.018282418175504644,
+          "pixel_gain": -0.038919451730303985,
+          "image_gain": 0.0,
+          "eligible": false
+        }
+      }
+    },
+    "full": {
+      "selected": "full_A",
+      "audit": {
+        "full_B": {
+          "wins": 13,
+          "weighted_gain": -0.0022254501305344915,
+          "pixel_gain": -0.0038963849109235837,
+          "image_gain": 0.0,
+          "eligible": false
+        },
+        "full_C": {
+          "wins": 7,
+          "weighted_gain": -0.025566403510053955,
+          "pixel_gain": -0.05309931920476433,
+          "image_gain": 0.0,
+          "eligible": false
+        }
+      }
+    }
+  }
+}

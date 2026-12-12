@@ -1,0 +1,163 @@
+{
+  "sha": "657bcce032e11001c5a2198cb1d8ce2cba1d1d0ce168bf89126c107a25560309",
+  "source": "25fa83b0f980672389b8a37909c8ac4014f06d866fe7e4012230a83748644bb4",
+  "order": "9f8efd74896ff273a9d3cbbbf9e1e5f64773101179199e1f3b83f81024dc9397",
+  "seed": 20261213,
+  "side": 112,
+  "batch": 8,
+  "epochs": 16,
+  "curve": [
+    {
+      "epoch": 1,
+      "loss": 0.2819407880306244,
+      "positive": 0.0702451765537262
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2227603942155838,
+      "positive": 0.07048846036195755
+    },
+    {
+      "epoch": 3,
+      "loss": 0.2160845398902893,
+      "positive": 0.06884182244539261
+    },
+    {
+      "epoch": 4,
+      "loss": 0.20043595135211945,
+      "positive": 0.07306233048439026
+    },
+    {
+      "epoch": 5,
+      "loss": 0.1991691291332245,
+      "positive": 0.07059966027736664
+    },
+    {
+      "epoch": 6,
+      "loss": 0.18795272707939148,
+      "positive": 0.07001014798879623
+    },
+    {
+      "epoch": 7,
+      "loss": 0.18601958453655243,
+      "positive": 0.06754564493894577
+    },
+    {
+      "epoch": 8,
+      "loss": 0.18259480595588684,
+      "positive": 0.07127277553081512
+    },
+    {
+      "epoch": 9,
+      "loss": 0.17879167199134827,
+      "positive": 0.06993990391492844
+    },
+    {
+      "epoch": 10,
+      "loss": 0.1698424220085144,
+      "positive": 0.072093665599823
+    },
+    {
+      "epoch": 11,
+      "loss": 0.16881294548511505,
+      "positive": 0.07030544430017471
+    },
+    {
+      "epoch": 12,
+      "loss": 0.15983152389526367,
+      "positive": 0.07210715860128403
+    },
+    {
+      "epoch": 13,
+      "loss": 0.17171970009803772,
+      "positive": 0.07241533696651459
+    },
+    {
+      "epoch": 14,
+      "loss": 0.15958182513713837,
+      "positive": 0.07235640287399292
+    },
+    {
+      "epoch": 15,
+      "loss": 0.1621735841035843,
+      "positive": 0.069375179708004
+    },
+    {
+      "epoch": 16,
+      "loss": 0.15899530053138733,
+      "positive": 0.07355862855911255
+    }
+  ],
+  "seconds": 314.17190057004336,
+  "parameters": 54609,
+  "bytes": 239921,
+  "references": {
+    "air_conditioner_filter": 24,
+    "battery_piece": 24,
+    "battery_tab2": 24,
+    "button1": 24,
+    "capacitor1": 24,
+    "capacitor3": 24,
+    "ceramic_wafer": 24,
+    "character_string": 24,
+    "chip1": 24,
+    "cloth3": 10,
+    "coffee_cup_lid1": 24,
+    "dumplings2": 24,
+    "ice_cream_stick": 24,
+    "infusion_bottle_bottom5": 24,
+    "infusion_pipe_interface2": 24,
+    "iron_lattice": 24,
+    "led": 24,
+    "lunch_box_lid": 12,
+    "nameplate7": 6,
+    "remote_control": 24,
+    "resistance13": 23,
+    "screw_thread": 23,
+    "silicon_piece1": 24,
+    "solar_panel": 24,
+    "spindle_top": 20,
+    "wafer2": 23,
+    "webbing": 19,
+    "work_piece12": 24,
+    "work_piece14": 24,
+    "work_piece7": 24
+  },
+  "unique": {
+    "air_conditioner_filter": 24,
+    "battery_piece": 24,
+    "battery_tab2": 24,
+    "button1": 24,
+    "capacitor1": 24,
+    "capacitor3": 24,
+    "ceramic_wafer": 24,
+    "character_string": 24,
+    "chip1": 24,
+    "cloth3": 10,
+    "coffee_cup_lid1": 24,
+    "dumplings2": 24,
+    "ice_cream_stick": 24,
+    "infusion_bottle_bottom5": 24,
+    "infusion_pipe_interface2": 24,
+    "iron_lattice": 24,
+    "led": 24,
+    "lunch_box_lid": 12,
+    "nameplate7": 6,
+    "remote_control": 24,
+    "resistance13": 23,
+    "screw_thread": 23,
+    "silicon_piece1": 24,
+    "solar_panel": 24,
+    "spindle_top": 20,
+    "wafer2": 23,
+    "webbing": 7,
+    "work_piece12": 24,
+    "work_piece14": 24,
+    "work_piece7": 24
+  },
+  "strength": {
+    "A": 0.0,
+    "B": 0.38,
+    "C": 0.75
+  }
+}
