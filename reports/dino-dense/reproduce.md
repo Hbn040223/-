@@ -1,6 +1,6 @@
 # 服务器复跑和推理
 
-本轮使用 `lab-server` 上的 `/home/chenzhaoqiang/qizhi_cup/runs/stage6/dino45_1212_v1`，从该目录执行以下命令。使用项目原有的 Python 3.12 环境、PyTorch 2.8.0+cu128 和一张 RTX 6000 Ada。卡号 3 仅代表本次运行，复跑前检查共享显卡状态。为限制占用，每个实验进程最多使用单卡 10% 的 PyTorch 分配池。
+本轮在服务器实验目录 `<project-root>/runs/stage6/dino45_1212_v1` 中执行以下命令。使用项目原有的 Python 3.12 环境、PyTorch 2.8.0+cu128 和一张 RTX 6000 Ada。卡号 3 仅代表本次运行，复跑前检查共享显卡状态。为限制占用，每个实验进程最多使用单卡 10% 的 PyTorch 分配池。
 
 ~~~bash
 export CUDA_VISIBLE_DEVICES=3 PYTHONNOUSERSITE=1
