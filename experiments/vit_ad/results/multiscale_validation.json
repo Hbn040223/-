@@ -1,0 +1,99 @@
+{
+  "checkpoint_version": 5,
+  "normal_training_images": 2252,
+  "representative_normal_images": 664,
+  "fixed_development_images": 1760,
+  "public_holdout_images_unused": 448,
+  "manifest_sha256": "fcf2e906accd4cb03c0c734e5565944fd578f9931c41b283553ad50dd2a60c29",
+  "checkpoint_sha256": "df3c51471ff88d802e84300b39014d7879e7914a5ef1326b5f68b321f5b613a6",
+  "checkpoint_bytes": 2237491241,
+  "encoder": "DINOv2 ViT-S/14, frozen",
+  "normal_fit_seconds_excluding_weight_load": 177.26,
+  "method_selection_images": 757,
+  "smooth_refinement_selection_images": 30,
+  "development_images_passing_texture_gate_in_feature_cache": 113,
+  "max_abs_other_29_categories_five_metrics_vs_multiscale": 0.0,
+  "max_abs_image_score_change_vs_unmodified_multiscale": 0.0,
+  "max_abs_image_score_difference_cpu_gpu_smoke_check": 1.7508864402770996e-07,
+  "official_evaluator_spotchecks": {
+    "capacitor1": {
+      "matched": 87,
+      "result": {
+        "image_auroc": 0.8864734299516908,
+        "image_ap": 0.9520270913554727,
+        "image_f1": 0.9565216891304374,
+        "pixel_auroc": 0.9568048888312071,
+        "pixel_ap": 0.15915448027231263,
+        "pixel_f1": 0.2730204444808611,
+        "pixel_aupro": 0.8394901920600745
+      },
+      "max_abs_difference": 2.220446049250313e-16
+    },
+    "infusion_bottle_bottom5": {
+      "matched": 34,
+      "result": {
+        "image_auroc": 0.8402777777777778,
+        "image_ap": 0.9046247412008281,
+        "image_f1": 0.8484847988980745,
+        "pixel_auroc": 0.9842350571223528,
+        "pixel_ap": 0.34887153653415653,
+        "pixel_f1": 0.3982092892239223,
+        "pixel_aupro": 0.9326411576762592
+      },
+      "max_abs_difference": 0.0
+    },
+    "ceramic_wafer": {
+      "matched": 113,
+      "result": {
+        "image_auroc": 0.890655418559377,
+        "image_ap": 0.9274882814660823,
+        "image_f1": 0.8571428071456866,
+        "pixel_auroc": 0.9380334577790697,
+        "pixel_ap": 0.4272917027598938,
+        "pixel_f1": 0.4491886781091353,
+        "pixel_aupro": 0.8336609009393328
+      },
+      "max_abs_difference": 2.220446049250313e-16
+    }
+  },
+  "official_matched_total": 234,
+  "official_max_abs_difference": 2.220446049250313e-16,
+  "pixel_ap_improved_vs_original_classes": [
+    "air_conditioner_filter",
+    "battery_piece",
+    "battery_tab2",
+    "button1",
+    "capacitor1",
+    "capacitor3",
+    "ceramic_wafer",
+    "character_string",
+    "chip1",
+    "cloth3",
+    "coffee_cup_lid1",
+    "dumplings2",
+    "ice_cream_stick",
+    "infusion_bottle_bottom5",
+    "infusion_pipe_interface2",
+    "iron_lattice",
+    "led",
+    "lunch_box_lid",
+    "nameplate7",
+    "remote_control",
+    "resistance13",
+    "screw_thread",
+    "silicon_piece1",
+    "solar_panel",
+    "spindle_top",
+    "wafer2",
+    "webbing",
+    "work_piece12",
+    "work_piece14",
+    "work_piece7"
+  ],
+  "pixel_ap_lower_than_single_scale_classes": [
+    "air_conditioner_filter",
+    "capacitor1",
+    "dumplings2",
+    "infusion_pipe_interface2"
+  ]
+}

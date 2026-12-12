@@ -16,6 +16,19 @@ import torch
 from vit_ad import Detector
 
 
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(2**20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def weighted_score(macro):
+    return (13 * (macro["pixel_ap"] + macro["pixel_f1"])
+            + 9 * (macro["image_ap"] + macro["image_f1"]) + 6 * macro["pixel_aupro"]) / 50
+
+
 def pixel_metrics(fields, masks, official):
     """Exact PR at positive thresholds and region recall at the official 200 thresholds."""
     positives = np.concatenate([field[mask] for field, mask in zip(fields, masks)])
@@ -113,9 +126,10 @@ def main():
         results[name] = record["result"]
         print(name, record["n"], {k: round(v, 4) for k, v in results[name].items()}, flush=True)
     macro = {k: float(np.mean([r[k] for r in results.values()])) for k in next(iter(results.values()))}
-    summary = dict(model=args.model.name, model_sha256=hashlib.sha256(args.model.read_bytes()).hexdigest(),
-                   manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest(), images=len(timings),
-                   categories=len(results), macro=macro, per_category=results, inference_device=args.device,
+    summary = dict(model=args.model.name, model_sha256=file_sha256(args.model),
+                   manifest_sha256=file_sha256(args.manifest), images=len(timings),
+                   categories=len(results), macro=macro, local_weighted=weighted_score(macro),
+                   per_category=results, inference_device=args.device,
                    latency_ms=dict(median=float(np.median(timings)), p95=float(np.percentile(timings,95)),
                                    max=max(timings), over_100=sum(v>100 for v in timings)),
                    timing="batch 1; decode to original heatmap and scalar score; excludes contours and output writes")

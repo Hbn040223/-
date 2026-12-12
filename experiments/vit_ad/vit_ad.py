@@ -1,4 +1,4 @@
-"""Frozen vision transformer patch embeddings with one normal prototype bank for all products."""
+"""Frozen transformer features with shared prototypes or local reference matching."""
 import argparse
 from hashlib import sha256
 import json
@@ -81,20 +81,30 @@ class PatchEncoder(nn.Module):
         pixels = np.array(image.resize((rw, rh), RESAMPLE))
         x = torch.from_numpy(pixels).permute(2, 0, 1)[None].to(self.cls_token.device, torch.float32) / 255
         x = F.pad((x - self.rgb_mean) / self.rgb_std, (0, -rw % self.patch_size, 0, -rh % self.patch_size), mode="replicate")
+        layers = self.token_layers(x, self.taps)
+        features = [layer[0, 1:] for layer in layers]
+        grid = (x.shape[-2] // self.patch_size, x.shape[-1] // self.patch_size)
+        return F.normalize(torch.cat(features, dim=-1), dim=-1), grid, (rh, rw)
+
+    def token_layers(self, x, taps):
+        """Return normalized class and patch tokens for a batch of aligned RGB tensors."""
         patches = self.patch_embed.proj(x)
         gh, gw = patches.shape[-2:]
         position = self.positional_grid(gh, gw)
-        x = torch.cat((self.cls_token + self.pos_embed[:, :1], (patches + position).flatten(2).transpose(1, 2)), 1)
+        x = torch.cat(((self.cls_token + self.pos_embed[:, :1]).expand(len(x), -1, -1),
+                       (patches + position).flatten(2).transpose(1, 2)), 1)
         features = []
         for index, block in enumerate(self.blocks, 1):
             x = block(x)
-            if index in self.taps:
-                features.append(F.normalize(self.norm(x[0, 1:]), dim=-1))
-        return F.normalize(torch.cat(features, dim=-1), dim=-1), (gh, gw), (rh, rw)
+            if index in taps:
+                features.append(F.normalize(self.norm(x), dim=-1))
+        return features
 
 
 @torch.inference_mode()
 def fit(args):
+    if args.model.exists():
+        raise FileExistsError(f"Choose a new model path: {args.model}")
     state = args.weights.read_bytes()
     expected_hash = WEIGHTS_BY_MODEL[args.backbone]
     if sha256(state).hexdigest() != expected_hash:
@@ -108,9 +118,29 @@ def fit(args):
     folders = sorted(args.data.glob("*/train/good"))
     if not folders:
         raise ValueError("Missing */train/good beneath the data root")
+    start = time.perf_counter()
+    if args.method != "centers":
+        from local_match import build_bank
+        bank, counts = build_bank(encoder, folders, multiscale=args.method != "local")
+        version = {"local": 3, "multiscale-base": 4, "multiscale": 5}[args.method]
+        if version == 5:
+            bank["refine_smooth"] = True
+        payload = dict(version=version, bank=bank)
+    else:
+        centers, counts = fit_centers(encoder, folders, args.device)
+        payload = dict(version=2, centers=centers)
+    checkpoint = dict(backbone=args.backbone, encoder=encoder.cpu().state_dict(),
+                      weights_sha256=expected_hash, normal_images=counts, **payload)
+    args.model.parent.mkdir(parents=True, exist_ok=True)
+    with args.model.open("xb") as f:
+        torch.save(checkpoint, f)
+    print(json.dumps(dict(images=sum(counts.values()), classes=len(counts), method=args.method,
+                          elapsed_s=round(time.perf_counter() - start, 2))))
+
+
+def fit_centers(encoder, folders, device):
     generator = torch.Generator().manual_seed(42)
     all_samples, counts = [], {}
-    start = time.perf_counter()
     for folder in folders:
         samples = []
         paths = sorted(folder.glob("*.png"))
@@ -126,7 +156,7 @@ def fit(args):
         all_samples.append(pool[subset])
         counts[folder.parents[1].name] = len(paths)
         print(f"{folder.parents[1].name}: {len(paths)} normal images", flush=True)
-    patches = torch.cat(all_samples).to(args.device)
+    patches = torch.cat(all_samples).to(device)
     centers = patches[torch.randperm(len(patches), generator=generator)[:512]].clone()
     for _ in range(6):
         totals = torch.zeros_like(centers)
@@ -134,27 +164,33 @@ def fit(args):
             nearest = (chunk @ centers.T).argmax(1)
             totals.index_add_(0, nearest, chunk)
         centers = torch.where(totals.norm(dim=1, keepdim=True) > 0, F.normalize(totals, dim=1), centers)
-    checkpoint = dict(version=2, backbone=args.backbone, encoder=encoder.cpu().state_dict(), centers=centers.cpu(),
-                      weights_sha256=expected_hash, normal_images=counts)
-    args.model.parent.mkdir(parents=True, exist_ok=True)
-    with args.model.open("xb") as f:
-        torch.save(checkpoint, f)
-    print(json.dumps(dict(images=sum(counts.values()), classes=len(counts), prototypes=len(centers),
-                          elapsed_s=round(time.perf_counter() - start, 2))))
+    return centers.cpu(), counts
 
 
 class Detector:
     def __init__(self, model_path, device):
-        ckpt = torch.load(model_path, map_location="cpu", weights_only=True)
+        # Keep large, read-only reference banks file-backed on CPU.
+        ckpt = torch.load(model_path, map_location="cpu", weights_only=True, mmap=True)
         backbone = "deit_tiny" if ckpt["version"] == 1 else ckpt["backbone"]
-        if ckpt["version"] not in (1, 2) or ckpt["weights_sha256"] != WEIGHTS_BY_MODEL[backbone]:
+        if ckpt["version"] not in (1, 2, 3, 4, 5) or ckpt["weights_sha256"] != WEIGHTS_BY_MODEL[backbone]:
             raise ValueError("Unexpected checkpoint format or encoder provenance")
         self.encoder = PatchEncoder(backbone).eval().requires_grad_(False).to(device)
         self.encoder.load_state_dict(ckpt["encoder"])
-        self.centers = ckpt["centers"].to(device)
+        self.matcher = None
+        if ckpt["version"] in (3, 4, 5):
+            from local_match import LocalMatcher
+            if backbone != "dinov2_small" or ("fine" in ckpt["bank"]) != (ckpt["version"] >= 4):
+                raise ValueError("Unexpected local matching checkpoint")
+            if (ckpt["version"] == 5) != ckpt["bank"].get("refine_smooth", False):
+                raise ValueError("Unexpected smooth-surface setting for this checkpoint")
+            self.matcher = LocalMatcher(ckpt["bank"], device)
+        else:
+            self.centers = ckpt["centers"].to(device)
 
     @torch.inference_mode()
     def predict(self, image):
+        if self.matcher is not None:
+            return self.matcher.predict(self.encoder, image)
         features, (gh, gw), (rh, rw) = self.encoder(image)
         values = ((1 - (features @ self.centers.T).amax(1)) / 2).clamp(0, 1)
         field = F.interpolate(values.reshape(1, 1, gh, gw), (gh * self.encoder.patch_size, gw * self.encoder.patch_size), mode="bilinear", align_corners=False)
@@ -168,6 +204,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     cmds = p.add_subparsers(dest="action", required=True)
     train = cmds.add_parser("fit")
+    train.add_argument("--method", choices=("centers", "local", "multiscale-base", "multiscale"), default="centers")
     train.add_argument("--backbone", choices=WEIGHTS_BY_MODEL, default="deit_tiny")
     train.add_argument("--data", type=Path, required=True)
     train.add_argument("--weights", type=Path, required=True)
@@ -181,6 +218,8 @@ def main():
     args = p.parse_args()
     torch.set_num_threads(args.threads)
     if args.action == "fit":
+        if args.method != "centers" and args.backbone != "dinov2_small":
+            p.error("Local and multiscale matching require --backbone dinov2_small")
         fit(args)
     else:
         model = Detector(args.model, args.device)

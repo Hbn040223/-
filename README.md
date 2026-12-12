@@ -2,7 +2,7 @@
 
 基线用冻结的 ImageNet ResNet-18 提取特征，按产品用正常样本拟合特征均值与方差。推理输出整图异常分数和原尺寸像素异常图。官方离线评测计算像素 F1、像素 AP、整图 F1、整图 AP 和像素 AUPRO。
 
-DINOv2 ViT-S/14 单模型的训练与复跑方法、30 类定位结果和 GPU 逐张耗时见 [ViT 实验](experiments/vit_ad/README.md)。
+DINOv2 ViT-S/14 的最新模型见[多尺度缺陷定位实验](experiments/vit_ad/MULTISCALE.md)，包含训练方法、30 类固定开发集对照和逐类结果。原版 ViT 的指标与 GPU 计时保留在[共享中心实验](experiments/vit_ad/README.md)。
 
 ## 准备环境和文件
 
