@@ -57,10 +57,11 @@ def stitch(maps, height, width):
     return canvas/total
 
 
-def dark_signal(rgb):
+def dark_signal(rgb, small=None):
     scale=1024/max(rgb.shape[:2])
     h,w=[max(1,round(n*scale)) for n in rgb.shape[:2]]
-    small=cv2.resize(rgb,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32)
+    if small is None:
+        small=cv2.resize(rgb,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32)
     gray=-cv2.cvtColor(cv2.GaussianBlur(small,(3,3),.8),cv2.COLOR_RGB2GRAY)
     pad=cv2.copyMakeBorder(gray,8,8,8,8,cv2.BORDER_REPLICATE)
     contrast=np.zeros_like(gray)

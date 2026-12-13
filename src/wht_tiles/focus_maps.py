@@ -90,22 +90,25 @@ def opposing(x,d):
     return np.stack(pos)
 
 
-def particle(rgb):
+def particle(rgb, *, valley_only=False):
     y=grey(rgb)
-    x=-blur(y,1.1)
-    thin=opposing(x,5)
-    wide=opposing(x,12)
-    dark=np.maximum(thin.max(0),wide.max(0)*.7)
-    body=np.maximum(thin.mean(0),wide.mean(0)*.7)
-    # Downweight specular ridges and solid, one-sided glass boundaries.
-    high=blur(np.maximum(y-blur(y,6),0),5)
-    weight=1/(1+high/9)
-    response=blur(dark*weight,2.4)
-    # Isolated dark fibres are often next to a narrow reflection.
-    # Restrict evidence from highlights without masking the bottle's outer ring.
+    if not valley_only:
+        x=-blur(y,1.1)
+        thin=opposing(x,5)
+        wide=opposing(x,12)
+        dark=np.maximum(thin.max(0),wide.max(0)*.7)
+        body=np.maximum(thin.mean(0),wide.mean(0)*.7)
+        # Downweight specular ridges and solid, one-sided glass boundaries.
+        high=blur(np.maximum(y-blur(y,6),0),5)
+        weight=1/(1+high/9)
+        response=blur(dark*weight,2.4)
+        # Isolated dark fibres are often next to a narrow reflection.
+        # Restrict evidence from highlights without masking the bottle's outer ring.
     trough=blur(np.maximum(cv2.medianBlur(y.astype(np.uint8),29).astype("f")-y,0),2)
     glare=blur(np.maximum(y-blur(y,9),0),6)
     valley=trough/(1+glare*.25)
+    if valley_only:
+        return {"valley":sat(valley,9)}
     return {"thread":sat(response,14),"blob":sat(blur(body*weight,2),8),
             "cloud":sat(blur(response,5),8),"valley":sat(valley,9),
             "fibre":sat(blur(valley,3.5),4)*sat(blur(dark,3.5),6)}
@@ -145,7 +148,7 @@ def normal_prints(data):
     return [cv2.imdecode(np.fromfile(f,np.uint8),0) for f in files]
 
 
-def missing(rgb,templates):
+def missing(rgb,templates, *, axis_only=False, pool=None):
     x=grey(rgb)
     h,w=x.shape
     size=(w,h)
@@ -162,27 +165,31 @@ def missing(rgb,templates):
         except cv2.error:
             pass
         return cv2.warpAffine(y,M,size,flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderValue=255)
-    refs=np.stack([register(t) for t in templates])
+    refs=np.stack(list(pool.map(register, templates)) if pool else [register(t) for t in templates])
     ink=np.clip((239-refs)/180,0,1)
     # Variable serial numbers and barcodes disagree across normal prints.
     uncertainty=blur(ink.std(0),9)
     agreement=np.exp(-uncertainty*10)
     ref=ink.mean(0)
-    diff=(x-refs.mean(0))/190
-    def absent(d):
-        low=cv2.erode(x,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*d+1,2*d+1)))
-        return ref*np.clip((low-110)/130,0,1)*agreement
-    small=absent(2)
-    large=absent(5)
-    faint=np.maximum(diff,0)*agreement
-    persistent=np.clip(cv2.blur(ref,(5,65))+cv2.blur(ref,(65,5)),0,1)
+    if not axis_only:
+        diff=(x-refs.mean(0))/190
+        def absent(d):
+            low=cv2.erode(x,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*d+1,2*d+1)))
+            return ref*np.clip((low-110)/130,0,1)*agreement
+        small=absent(2)
+        large=absent(5)
+        faint=np.maximum(diff,0)*agreement
+        persistent=np.clip(cv2.blur(ref,(5,65))+cv2.blur(ref,(65,5)),0,1)
     strength=np.clip((cv2.erode(x,np.ones((9,9),np.uint8))-92)/144,0,1)
-    lost=persistent*strength*ref
-    coherent=np.maximum(cv2.blur(lost,(5,41)),cv2.blur(lost,(41,5)))
-    # A long printed line can vary slightly in position and density across templates.
+    if not axis_only:
+        lost=persistent*strength*ref
+        coherent=np.maximum(cv2.blur(lost,(5,41)),cv2.blur(lost,(41,5)))
+        # A long printed line can vary slightly in position and density across templates.
     lines=np.maximum(cv2.blur(ref,(5,85)),cv2.blur(ref,(85,5)))
     absent_line=lines*strength*ref*blur(agreement,7)**.5
     axis=np.maximum(cv2.blur(absent_line,(5,41)),cv2.blur(absent_line,(41,5)))
+    if axis_only:
+        return {"axis":blur(axis,1.7)}
     return {"gap":blur(small,2.1),"fade":blur(faint,2.5),
             "long":blur(coherent,1.7),"axis":blur(axis,1.7),
             "stroke":blur(large,2.6),"line":np.maximum(

@@ -81,10 +81,10 @@ def id_path(path):
     return template_id(detail_template(read_rgb(path))),path
 
 
-def resolve_refs(templates):
+def resolve_refs(templates, data=DATA):
     ids = [template_id(t.numpy()) for t in templates]
     wanted = set(ids)
-    paths = sorted(DATA.glob("*/train/good/*.png"))
+    paths = sorted(data.glob("*/train/good/*.png"))
     assert len(ids)==664 and len(paths)==2252
     found = {}
     with ThreadPoolExecutor(3) as pool:
@@ -106,22 +106,30 @@ def train_crops(path):
 
 
 @torch.inference_mode()
-def main():
+def main(*, rebuilt=None, data=None):
     start=time.perf_counter()
-    setup()
+    if rebuilt is None:
+        setup()
+    else:
+        cv2.setNumThreads(1)
+        torch.set_num_threads(2)
     from vit_ad import PatchEncoder
     if Path("tiles.pt").exists():
         raise FileExistsError("Use a separate experiment folder")
-    model=BASE/"model.pt"
-    print("checking frozen model",flush=True)
-    assert digest(model)==MODEL_HASH
+    model=BASE/"model.pt" if rebuilt is None else rebuilt
+    parent=digest(model)
+    if rebuilt is None and parent!=MODEL_HASH:
+        raise ValueError("Archived model mismatch")
     ck=torch.load(model,weights_only=True,map_location="cpu",mmap=True)
     assert ck["version"]==5
     encoder=PatchEncoder("dinov2_small")
     encoder.load_state_dict(ck["encoder"])
     encoder.eval().requires_grad_(False).cuda()
-    paths=resolve_refs(ck["bank"]["templates"])
-    write(Path("references.json"),[p.relative_to(DATA).as_posix() for p in paths])
+    data = DATA if data is None else data
+    if ck["version"] != 5 or ck["backbone"] != "dinov2_small" or sum(ck["normal_images"].values()) != 2252:
+        raise ValueError("Expected full multiscale model")
+    paths=resolve_refs(ck["bank"]["templates"],data)
+    write(Path("references.json"),[p.relative_to(data).as_posix() for p in paths])
     print("normal reference order matched",len(paths),flush=True)
     grids,bank=[],[]
     with ThreadPoolExecutor(2) as pool:
@@ -139,7 +147,7 @@ def main():
     for i,b in enumerate(bank):
         bank[i]=F.normalize(b.cuda().float()@proj,dim=-1).half().cpu()
     assert all(torch.isfinite(b).all() for b in bank)
-    metadata=dict(parent=MODEL_HASH,side=SIDE,taps=list(TAPS),dimension=DIM,
+    metadata=dict(parent=parent,side=SIDE,taps=list(TAPS),dimension=DIM,
                   training_images=2252,references=len(bank),code=digest(Path(__file__)),
                   order=digest(Path("references.json")),patches=sum(b.numel()//DIM for b in bank))
     print("saving",metadata,flush=True)

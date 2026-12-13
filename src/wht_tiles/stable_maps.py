@@ -42,38 +42,44 @@ def evidence(rgb, normals):
                 spark=weight(light+np.maximum(residual,0)/spread))
 
 
-def raw_predictions(model,image):
+def raw_predictions(model,image,ops=None):
     """Expose coarse/fine intermediates from e4f4cea without modifying the frozen matcher."""
     import local_match as lm
     rgb=np.asarray(image.convert("RGB"))
     size=rgb.shape[1::-1]
     encoder=model.detector.encoder
     ref=model.detector.matcher
+    if ops:
+        fine_input=ops.pool.submit(lm.prepare_rgb,rgb,lm.FINE_SIDE)
+        thumbnail=ops.pool.submit(lm.detail_template,rgb)
+    embed=ops.embed if ops else lm.embed
     pixels=lm.prepare_rgb(rgb)
-    desc,tokens=lm.embed(encoder,pixels[None])
+    desc,tokens=embed(encoder,pixels[None])
     sim,ids=(desc@ref.descriptions.T)[0].topk(lm.NEIGHBORS)
     indices=ids.tolist()
     coarse,robust=lm.match_patches(tokens,(pixels.shape[0]//14,pixels.shape[1]//14),
                                    ids,ref.projection,ref.references)
-    pixels=lm.prepare_rgb(rgb,lm.FINE_SIDE)
-    _,tokens=lm.embed(encoder,pixels[None])
+    pixels=fine_input.result() if ops else lm.prepare_rgb(rgb,lm.FINE_SIDE)
+    _,tokens=embed(encoder,pixels[None])
     fine,fine_robust=lm.match_patches(tokens,(pixels.shape[0]//14,pixels.shape[1]//14),
                                        ids,ref.fine_projection,ref.fine_references)
     score=(.5*lm.image_score(robust)+.5*lm.image_score(fine_robust)+.2*(1-float(sim[:3].mean())))/1.4
-    thumb=lm.detail_template(rgb)
+    thumb=thumbnail.result() if ops else lm.detail_template(rgb)
     small=thumb.shape[1::-1]
     normals=[ref.templates[i] for i in indices[:6]]
     local=np.sqrt(cv2.resize(coarse,small)*cv2.resize(fine,small))
-    local=(local*lm.color_weight(thumb,normals)).clip(0,1)
+    weight=ops.color if ops else lm.color_weight
+    local=(local*weight(thumb,normals)).clip(0,1)
     if ref.contrasts is not None and np.mean([ref.contrasts[i] for i in indices[:6]])<8:
-        local=lm.refine_smooth_surface(rgb,local,normals)
+        refine=ops.smooth if ops else lm.refine_smooth_surface
+        local=refine(rgb,local,normals)
     base=cv2.resize(local,size,interpolation=cv2.INTER_LINEAR)
     group=vote([model.groups[i] for i in indices[:6]])
     return float(np.clip(score,0,1)),group,base,rgb,coarse,thumb,normals,indices
 
 
-def local_map(model,rgb,ids):
-    tokens,grid=encode_tiles(model.detector.encoder,tile_inputs(rgb))
+def local_map(model,rgb,ids,ops=None):
+    tokens,grid=encode_tiles(model.detector.encoder,ops.tiles(rgb) if ops else tile_inputs(rgb))
     query=F.normalize(tokens.float()@model.projection,dim=-1).half()
     fields=match(query,grid,[model.bank[i] for i in ids],[model.grids[i] for i in ids])
     h,w=rgb.shape[:2]
