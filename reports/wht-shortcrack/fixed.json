@@ -1,0 +1,128 @@
+{
+  "threshold": 0.06255601665919597,
+  "by_group": {
+    "normal": {
+      "area": 0,
+      "long": {
+        "tp": 0,
+        "fp": 106,
+        "hits": 0,
+        "fired": 7
+      },
+      "protected": {
+        "tp": 0,
+        "fp": 101,
+        "hits": 0,
+        "fired": 9
+      },
+      "added_fp": 5,
+      "removed_fp": 10
+    },
+    "long": {
+      "area": 11370,
+      "long": {
+        "tp": 8002,
+        "fp": 7112,
+        "hits": 52,
+        "fired": 52
+      },
+      "protected": {
+        "tp": 8002,
+        "fp": 7112,
+        "hits": 52,
+        "fired": 52
+      },
+      "added_fp": 0,
+      "removed_fp": 0
+    },
+    "micro": {
+      "area": 54,
+      "long": {
+        "tp": 0,
+        "fp": 4,
+        "hits": 0,
+        "fired": 1
+      },
+      "protected": {
+        "tp": 37,
+        "fp": 14,
+        "hits": 7,
+        "fired": 7
+      },
+      "added_fp": 14,
+      "removed_fp": 4
+    },
+    "middle": {
+      "area": 136,
+      "long": {
+        "tp": 90,
+        "fp": 471,
+        "hits": 5,
+        "fired": 6
+      },
+      "protected": {
+        "tp": 90,
+        "fp": 471,
+        "hits": 5,
+        "fired": 6
+      },
+      "added_fp": 0,
+      "removed_fp": 0
+    }
+  },
+  "ap": {
+    "micro": {
+      "long": 0.0034848674624206413,
+      "protected": 0.5733330251071034
+    },
+    "long": {
+      "long": 0.6192481966199258,
+      "protected": 0.6194950121677437
+    },
+    "middle": {
+      "long": 0.361791940318847,
+      "protected": 0.36246815626303497
+    },
+    "all": {
+      "long": 0.6105493853043211,
+      "protected": 0.6129072167014766
+    }
+  },
+  "omit": [
+    {
+      "omitted": 51,
+      "long": 0.00327781651612791,
+      "protected": 0.5458309318486602
+    },
+    {
+      "omitted": 52,
+      "long": 0.0032362597961561757,
+      "protected": 0.6033169301488996
+    },
+    {
+      "omitted": 54,
+      "long": 0.0027498962969585445,
+      "protected": 0.6306887352686149
+    },
+    {
+      "omitted": 57,
+      "long": 0.0036558516017611135,
+      "protected": 0.5325603765310466
+    },
+    {
+      "omitted": 73,
+      "long": 0.002860433787445204,
+      "protected": 0.5566978013553934
+    },
+    {
+      "omitted": 108,
+      "long": 0.002649848119413609,
+      "protected": 0.516336966034864
+    },
+    {
+      "omitted": 110,
+      "long": 0.0032436576076350196,
+      "protected": 0.5845392550524966
+    }
+  ]
+}
