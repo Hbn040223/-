@@ -1,0 +1,81 @@
+{
+  "source": {
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+    "recipe": "754745f064568a6a3e29c854176c0b7b278f397b25bd78a91646927448344a0b",
+    "methods": [
+      "baseline",
+      "position05",
+      "position0",
+      "self8",
+      "robust"
+    ],
+    "code": {
+      "match8_maps.py": "31303fbec042db15433ea76f2894d773ebca21623d5f0d91b408885469042860",
+      "match8_study.py": "ed56396746251471206607b3bfdf75efd3a33d4fbf06090186be1d40d10a7db7",
+      "run_match8.py": "d3be3aaa96463d1b77436b251728da0452983bc6f1a43ae5be0bed3924b7dfb0"
+    }
+  },
+  "runs": {
+    "pilot.json": "84ca18bb2a5854db65a12d10740471800d8ca6f748bf88afbb1fefd21e8d71b4",
+    "full.json": "f631572ca70b98af253966d5195115a9f9bc4820a650341f116b629db4319426",
+    "match8plus.json": "ebc82e4d94d52507e6655be2d68158bb95d606103ea59ce4c75040b33d89547d",
+    "control.json": "b4c42881fc7907b0aa7b175ba0b543aec1af3e82b45ff604042a1260786b20ba"
+  },
+  "local_code": {
+    "match8_metrics.py": "4a1f0c9b73370150f3e4593ed3d9b678bd542fc45942393bd8694ab547ec6879",
+    "match8_local.py": "f5a7a14f61d034dde1b2083f8266841e363b753bb7d89c15c2efa879cab757a4",
+    "match8_extra.py": "3cdd3d5dc02b40a3d7a54416565bdbf44673340149d5138cafb22508f003433e"
+  },
+  "control_code": "6c0a3e05837c0330e236a71becc26adeeea8cd251783e8b4a940ad4abe12045f",
+  "estimated_dev30_if_other_routes_unchanged": {
+    "pixel_ap": {
+      "before": 0.5971990383374102,
+      "after": 0.5999586256997013
+    },
+    "pixel_f1": {
+      "before": 0.5889978640449918,
+      "after": 0.5919430021686919
+    },
+    "pixel_aupro": {
+      "before": 0.9097987470575801,
+      "after": 0.9149575004837722
+    }
+  },
+  "errors": {
+    "iron_lattice": {
+      "pixel_ap": 2.379870471247436e-07,
+      "pixel_f1": 0.0,
+      "pixel_aupro": 2.3053070452583313e-08,
+      "image_ap": 0.0,
+      "image_f1": 0.0
+    },
+    "wafer2": {
+      "pixel_ap": 1.7047122602420473e-08,
+      "pixel_f1": 0.0,
+      "pixel_aupro": 4.701184737054831e-07,
+      "image_ap": 0.0,
+      "image_f1": 0.0
+    },
+    "chip1": {
+      "pixel_ap": 1.4768062217562772e-08,
+      "pixel_f1": 0.0,
+      "pixel_aupro": 8.093543502063483e-09,
+      "image_ap": 0.0,
+      "image_f1": 0.0
+    }
+  },
+  "activation": {
+    "iron_lattice": [
+      0.35462088178294576,
+      0.5812728937728937
+    ],
+    "wafer2": [
+      0.1312937235195586,
+      0.44132469929824064
+    ],
+    "chip1": [
+      0.3048693426724138,
+      0.6426422748670059
+    ]
+  }
+}
