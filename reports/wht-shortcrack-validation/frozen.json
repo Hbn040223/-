@@ -1,0 +1,17 @@
+{
+  "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+  "recipe": "754745f064568a6a3e29c854176c0b7b278f397b25bd78a91646927448344a0b",
+  "parent": "00501c4a5edfd66f65e2532f0d09666910156ce33214964cac20afe2c9c8a595",
+  "threshold": 0.06255601665919597,
+  "choice": "shape",
+  "parameters": {
+    "length": true,
+    "bend": true
+  },
+  "development": "550af5b0c68ebf29a2553403587f7081d597c3c6c5234d51e9ebb55b4e07c2c5",
+  "code": {
+    "run_shortcrack_validation.py": "9dfe853d08c19149ef6e0a7dd7f8f3956d19ccd329b73f31ac4476ceb9fbdaec",
+    "validate_shortcrack.py": "3ee7d963908a4e5be4aad383207c0fdc60d40295b4aeed49ee0f4d65ec880b8b",
+    "shortcrack_filter.py": "964a1166df3d98ed0041f2c84482d4f4768625fae95c37577175e23bcef09063"
+  }
+}
