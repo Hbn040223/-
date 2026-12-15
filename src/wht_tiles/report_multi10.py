@@ -23,16 +23,25 @@ def digest(p,code=False):
     return sha256(data.replace(b"\r\n",b"\n") if code else data).hexdigest()
 
 
-def audit_inputs():
+def audit_inputs(run=RUN, *, layers=False):
     src = ROOT.parent/"项目记录/第二阶段/验证划分.json"
     split = read(src)
-    manifest = read(RUN/"manifest.json")
+    manifest = read(run/"manifest.json")
     assert manifest["split"]==digest(src)
     assert manifest["recipe"]==digest(ROOT/"reports/wht-surface-60/frozen.json")
-    assert manifest["fit"]==digest(RUN/"fit.json")
-    fit = read(RUN/"fit.json")
-    assert fit["templates"]==652 and fit["excluded_identical"] and min(fit["tau"])>0
-    assert fit["code"]==manifest["code"]["multi10_distance.py"]
+    assert manifest["fit"]==digest(run/"fit.json")
+    fit = read(run/"fit.json")
+    assert fit["templates"]==652
+    if layers:
+        assert fit["config"]["code"]==manifest["code"]["layers11_bank.py"]
+        prev = read(ROOT/"reports/wht-multi10/summary.json")
+        assert manifest["parent"]==prev["summary_sha256"]
+        assert [s["patches"] for s in fit["scales"]]==prev["fit"]["patches"]
+        for s in fit["scales"]:
+            assert s["ratio"]==s["deep"][0]/s["detail"][0]>0
+    else:
+        assert fit["excluded_identical"] and min(fit["tau"])>0
+        assert fit["code"]==manifest["code"]["multi10_distance.py"]
     assert list(METHODS)==manifest["methods"]
     for name,h in manifest["code"].items():
         assert digest(Path(__file__).with_name(name),True)==h,name
@@ -43,12 +52,13 @@ def audit_inputs():
     return manifest,Counter(r["category"] for r in split["development"])
 
 
-def audit():
-    manifest,counts = audit_inputs()
-    data = read(RUN/"summary.json")
-    assert data["config"]["manifest"]==digest(RUN/"manifest.json")
-    assert data["config"]["score"]==digest(Path(__file__).with_name("multi10_score.py"),True)
-    assert data["fit"]==read(RUN/"fit.json")
+def audit(run=RUN, *, layers=False):
+    manifest,counts = audit_inputs(run,layers=layers)
+    data = read(run/"summary.json")
+    assert data["config"]["manifest"]==digest(run/"manifest.json")
+    scorer = "layers11_study.py" if layers else "multi10_score.py"
+    assert data["config"]["score"]==digest(Path(__file__).with_name(scorer),True)
+    assert data["fit"]==read(run/"fit.json")
     old = read(ROOT/"reports/wht-global-30/summary.json")
     assert old["config"]["split"]==manifest["split"] and old["config"]["base"]==manifest["recipe"]
     records = data["per_class"]
@@ -78,12 +88,12 @@ def differences(r,m):
     return [(r["metrics"][m][k]-r["metrics"]["A"][k])*100 for k in METRICS[:3]]
 
 
-def report():
-    cfg,data = audit()
+def report(run=RUN,out=OUT, *, layers=False):
+    cfg,data = audit(run,layers=layers)
     records = data["per_class"]
-    OUT.mkdir(exist_ok=True,parents=True)
+    out.mkdir(exist_ok=True,parents=True)
     results = {}
-    with (OUT/"per_class.csv").open("w",encoding="utf-8",newline="") as f:
+    with (out/"per_class.csv").open("w",encoding="utf-8",newline="") as f:
         writer = csv.writer(f,lineterminator="\n")
         writer.writerow(["category","n","method",*[k+"_pct" for k in METRICS],
                          "ap_gain_pp","f1_gain_pp","aupro_gain_pp","fp70","normal_fp70",
@@ -113,14 +123,20 @@ def report():
         results[m] = summary
         print(m,[round(x,4) if isinstance(x,float) else x for x in summary.values()])
     cfg = {k:v for k,v in cfg.items() if k!="paths"}
-    summary = dict(inputs=cfg,fit=data["fit"],run=data["config"],summary_sha256=digest(RUN/"summary.json"),
+    summary = dict(inputs=cfg,fit=data["fit"],run=data["config"],summary_sha256=digest(run/"summary.json"),
                    image_count=sum(r["count"] for r in records.values()),classes=len(records),
-                   duplicated=sum(r["dedup"] for r in records.values()),fallback=sum(r["fallback"] for r in records.values()),
+                   **({"peak_mib":data["peak_mib"]} if layers else
+                      dict(duplicated=sum(r["dedup"] for r in records.values()),
+                           fallback=sum(r["fallback"] for r in records.values()))),
                    max_errors={k:max(r["errors"][k] for r in records.values()) for k in METRICS},
                    max_score_error=max(r["max_score_err"] for r in records.values()),
                    mean_weights_alignment_gate=[[sum(r["stats"][j][i]*r["count"] for r in records.values())/1760
                                                 for i in range(5)] for j in range(2)],methods=results)
-    (OUT/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n",encoding="utf8")
+    if layers:
+        summary["layer_stats"] = [dict(zip(("consensus_weight","adaptive_weight","aligned_above_deep",
+                                               "deep","scaled_detail"),values,strict=True))
+                                  for values in summary.pop("mean_weights_alignment_gate")]
+    (out/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n",encoding="utf8")
 
 
 if __name__=="__main__":

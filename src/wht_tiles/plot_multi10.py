@@ -16,12 +16,12 @@ def color(v):
     return ("#%02x%02x%02x"%rgb,"#ffffff" if mix>.69 else "#1c3043")
 
 
-def draw():
+def draw(out=OUT, *, layers=False):
     table = {}
-    with (OUT/"per_class.csv").open(encoding="utf8") as f:
+    with (out/"per_class.csv").open(encoding="utf8") as f:
         for row in csv.DictReader(f):
             table.setdefault(row["category"],{})[row["method"]] = row
-    methods = json.loads((OUT/"summary.json").read_bytes())["methods"]
+    methods = json.loads((out/"summary.json").read_bytes())["methods"]
     assert len(table)==30
     best = max(list(methods)[1:],key=lambda m:methods[m]["pixel_ap_pct"])
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1370" viewBox="0 0 1350 1370">',
@@ -32,7 +32,7 @@ def draw():
         svg.append(f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{size}" '
                    f'font-weight="{weight}" fill="{fill}">{escape(str(text))}</text>')
 
-    label(32,46,"多参考匹配对像素定位的影响",size=30,weight=700)
+    label(32,46,"分层匹配与自适应融合对像素定位的影响" if layers else "多参考匹配对像素定位的影响",size=30,weight=700)
     label(32,82,f"30 类开发集 · 1,760 张图　按候选中平均 AP 最高的 {best} 组的逐类 AP 变化排序",fill="#496378")
     label(32,115,"A 列为原版百分数，其余列为相对 A 的变化（百分点）。",size=17)
     label(1025,115,"■ 提升",fill="#0e6f66",weight=600)
@@ -60,10 +60,12 @@ def draw():
                 text = ("0.00" if abs(val)<.005 else f"{val:+.2f}") if k else f"{val:.2f}"
                 svg.append(f'<rect x="{x}" y="{y}" width="82" height="33" rx="3" fill="{bg}"/>')
                 label(x+41,y+23,text,"middle",16,fg,weight)
-    label(32,1313,"B1 三参考均值　　B2 固定半权重　　C1 局部自适应　　C2 加整图门控　　C3 仅在局部与整图最佳参考相同时门控",size=16)
+    legend = ("B1 仅第 6 层　　B2 两路等权　　C1 两层距离一致时多融合　　C2 局部对比度自适应　　C3 仅在细尺度启用 C2"
+              if layers else "B1 三参考均值　　B2 固定半权重　　C1 局部自适应　　C2 加整图门控　　C3 仅在局部与整图最佳参考相同时门控")
+    label(32,1313,legend,size=16)
     label(32,1345,"色深在 ±2.5 个百分点处饱和。表格保留两位小数，统计涨跌使用原始精度。",size=15,fill="#496378")
     svg.append("</g></svg>")
-    (OUT/"comparison.svg").write_text("\n".join(svg)+"\n",encoding="utf8")
+    (out/"comparison.svg").write_text("\n".join(svg)+"\n",encoding="utf8")
 
 
 if __name__=="__main__":
