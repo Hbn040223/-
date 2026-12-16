@@ -1,6 +1,7 @@
 """Bridge the documented platform mounts to the training and inference CLIs."""
 
 import argparse
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -31,6 +32,9 @@ def main():
     parser.add_argument("--weights", type=Path, default=Path("/opt/qzb/pretrained/resnet18-f37072fd.pth"))
     parser.add_argument("--device", choices=["cpu", "cuda"], help="Override the requested platform device for local checks")
     parser.add_argument("--image-size", type=int, default=256)
+    parser.add_argument('--backend', choices=['legacy', 'team-c'], default=os.getenv('QZB_BACKEND', 'legacy'))
+    parser.add_argument('--index', type=Path, default=os.getenv('QZB_TRAIN_INDEX'))
+    parser.add_argument('--operators', choices=['exact', 'triton', 'pipeline'], default=os.getenv('QZB_OPERATORS', 'triton'))
     args = parser.parse_args()
     if args.mode == "train":
         run(args)
@@ -53,6 +57,15 @@ def run(args):
     scripts = Path(__file__).parent
     if args.mode == "train":
         device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+        if args.backend == 'team-c':
+            if device != 'cuda' or not torch.cuda.is_available():
+                raise RuntimeError('Team C training requires CUDA')
+            from team_fit import train
+            weights = args.weights
+            if weights == Path('/opt/qzb/pretrained/resnet18-f37072fd.pth'):
+                weights = weights.with_name('dinov2_vits14_pretrain.pth')
+            train(args.input/'original/input_data/images/train', args.output, weights, args.index)
+            return
         command = [sys.executable, str(scripts / "train.py"),
                    "--train-dir", str(args.input / "original/input_data/images/train"),
                    "--weights", str(args.weights), "--out", str(args.output),
@@ -73,6 +86,8 @@ def run(args):
                    "--out", str(args.input / "pred"), "--display-out", str(args.output),
                    "--threshold", str(param.get("cnnParam", {}).get("MinScore", "0.50")),
                    "--device", device]
+        if args.backend == 'team-c':
+            command.extend(['--team-mode', args.operators])
     if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("GPU execution requested, but CUDA is unavailable. Use --device cpu for a local CPU check.")
     subprocess.run(command, check=True)

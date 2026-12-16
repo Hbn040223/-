@@ -1,6 +1,7 @@
 """Predict a directory of opaque image IDs. Ground-truth data is not an input."""
 
 import argparse
+from contextlib import ExitStack
 import json
 from pathlib import Path
 import time
@@ -37,13 +38,23 @@ def main():
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--warmup", type=int, default=0, help="Untimed dummy forward passes, recorded separately")
     parser.add_argument("--reuse-host-array", action="store_true", help="Avoid a duplicate float32 anomaly map on the CPU")
+    parser.add_argument('--team-mode', choices=['exact', 'triton', 'pipeline'])
     args = parser.parse_args()
     if not 0 <= args.threshold <= 1:
         parser.error("threshold must be within [0,1]")
     if args.warmup < 0:
         parser.error("warmup must be nonnegative")
     torch.set_num_threads(2)
-    model = load_model(args.model, args.device)
+    with ExitStack() as stack:
+        if args.team_mode:
+            from team_bundle import load_team
+            model = load_team(args.model, args.device, args.team_mode, stack)
+        else:
+            model = load_model(args.model, args.device)
+        run(args, model)
+
+
+def run(args, model):
     model.copy_output = not args.reuse_host_array
     before = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
     paths = sorted(args.images.glob("*.png"))
@@ -76,12 +87,13 @@ def main():
                     torch.cuda.reset_peak_memory_stats()
                 start = time.perf_counter()
                 image = load_rgb(path)
+                decoded = time.perf_counter()
                 score, amap = model.predict(image)
                 polygons = display_polygons(image, score, amap, args.threshold, path.name)
                 if args.device == "cuda":
                     torch.cuda.synchronize()
                 elapsed = (time.perf_counter() - start) * 1000
-                times.append({"image": path.name, "milliseconds": elapsed,
+                times.append({"image": path.name, "decode_ms": (decoded-start)*1000, "milliseconds": elapsed,
                               "cuda_peak_allocated_mb": torch.cuda.max_memory_allocated() / 2**20 if args.device == "cuda" else None,
                               "cuda_peak_reserved_mb": torch.cuda.max_memory_reserved() / 2**20 if args.device == "cuda" else None})
                 np.save(maps / f"{path.stem}.npy", amap, allow_pickle=False)
@@ -89,22 +101,22 @@ def main():
                 (display / f"{path.stem}.json").write_text(json.dumps(polygons), encoding="utf-8")
                 log.write(f"reasoning imageName={path.name},sequence={index},algRunTime={elapsed:.6f},sdkRunTime={elapsed:.6f}\n")
                 log.flush()
+            frozen = all(torch.equal(value.detach().cpu(), before[key]) for key, value in model.state_dict().items())
+            if not frozen:
+                raise RuntimeError("Model state changed during inference")
+            (args.out / "pred.json").write_text(json.dumps(predictions, indent=2), encoding="utf-8")
+            metadata = {"team_mode": args.team_mode, "device": args.device, "state_unchanged": frozen, "images": times,
+                        "mean_ms": float(np.mean([row["milliseconds"] for row in times])),
+                        "p95_ms": float(np.percentile([row["milliseconds"] for row in times], 95)),
+                        "observed_process_rss_mb": psutil.Process().memory_info().rss / 2**20,
+                        "timing": "includes decode/preprocess/model/restore/contours, excludes model load, recorded warmup and result file writes",
+                        "warmup_iterations": args.warmup, "warmup_seconds": warmup_seconds,
+                        "visualization_threshold": args.threshold, "reuse_host_array": args.reuse_host_array}
+            (args.out / "inference.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
             log.write("reasoning close success\n")
         except Exception as exc:
             log.write(f"reasoning error, code=0x80100000, message={exc}\n")
             raise
-    frozen = all(torch.equal(value.detach().cpu(), before[key]) for key, value in model.state_dict().items())
-    if not frozen:
-        raise RuntimeError("Model state changed during inference")
-    (args.out / "pred.json").write_text(json.dumps(predictions, indent=2), encoding="utf-8")
-    metadata = {"device": args.device, "state_unchanged": frozen, "images": times,
-                "mean_ms": float(np.mean([row["milliseconds"] for row in times])),
-                "p95_ms": float(np.percentile([row["milliseconds"] for row in times], 95)),
-                "observed_process_rss_mb": psutil.Process().memory_info().rss / 2**20,
-                "timing": "includes decode/preprocess/model/restore/contours, excludes model load, recorded warmup and result file writes",
-                "warmup_iterations": args.warmup, "warmup_seconds": warmup_seconds,
-                "visualization_threshold": args.threshold, "reuse_host_array": args.reuse_host_array}
-    (args.out / "inference.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(f"Predicted {len(paths)} images, mean {metadata['mean_ms']:.1f}ms, frozen={frozen}")
 
 

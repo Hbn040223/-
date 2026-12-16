@@ -12,6 +12,8 @@ class Operators:
         self.pool = pool
         self.mode = mode
         self.small = None
+        self.pending_tiles = None
+        self.pending_small = None
 
     def embed(self, encoder, pixels):
         import local_match as lm
@@ -23,13 +25,15 @@ class Operators:
 
     def tiles(self, rgb):
         import local_match as lm
+        if self.pending_tiles:
+            return np.stack([x.result() for x in self.pending_tiles])
         def crop(box):
             y,x,Y,X = box
             return lm.prepare_rgb(rgb[y:Y,x:X], SIDE)
         return np.stack(list(self.pool.map(crop, tile_boxes(*rgb.shape[:2]))))
 
     def color(self, image, templates):
-        if self.mode == 'triton':
+        if self.mode in ('triton', 'pipeline'):
             from color_c import weight
             return weight(image, templates)
         h,w = image.shape[:2]
@@ -44,12 +48,17 @@ class Operators:
         evidence = cv2.GaussianBlur(evidence,(0,0),.8)
         return np.sqrt(1+np.minimum(evidence,5))
 
-    def smooth(self, rgb, local, templates):
+    @staticmethod
+    def resize_small(rgb):
         # Same 1024px float input as dark_signal. Keep it only for this prediction.
         h, w = rgb.shape[:2]
         scale = 1024 / max(h, w)
         img = cv2.resize(rgb, (max(1, round(w*scale)), max(1, round(h*scale))),
                          interpolation=cv2.INTER_AREA).astype(np.float32)
+        return img
+
+    def smooth(self, rgb, local, templates):
+        img = self.pending_small.result() if self.pending_small else self.resize_small(rgb)
         self.small = img
         signal = cv2.GaussianBlur(img, (0, 0), 1)
         residual = signal - cv2.blur(signal, (23, 23))
@@ -69,7 +78,7 @@ class Operators:
 
 class Candidate:
     def __init__(self, runtime, mode='exact', workers=4):
-        if mode not in ('exact','triton','fp16'):
+        if mode not in ('exact','triton','fp16','pipeline'):
             raise ValueError(mode)
         self.runtime = runtime
         self.mode = mode

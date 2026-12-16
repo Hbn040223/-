@@ -50,16 +50,16 @@ def main():
                     "state_dict": model.cpu().state_dict()}, args.out / "output.bin")
         elapsed = time.perf_counter() - start
         log.write(f"Epoch(train) [1][1/1] Iter: 1/1 eta:0:00:00 time:{elapsed:.6f} memory:{gpu_peak or 0:.3f} loss:{residual:.6f} normal_images:{len(images)}\n")
+        metadata = {"method": model.method, "feature_mode": model.feature_mode,
+                    "normal_images": [str(path) for path in images], "weights_sha256": WEIGHT_SHA256,
+                    "image_size": args.image_size, "device": args.device,
+                    "training_seconds_including_io_load_and_save": elapsed,
+                    "cuda_peak_allocated_mb": gpu_peak,
+                    "cuda_peak_reserved_mb": gpu_reserved,
+                    "observed_process_rss_mb": psutil.Process().memory_info().rss / 2**20,
+                    "note": "Statistical fitting has no optimizer; the log loss field records mean normal feature residual."}
+        (args.out / "training.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
         log.write("finish normal feature statistics fitting\n")
-    metadata = {"method": model.method, "feature_mode": model.feature_mode,
-                "normal_images": [str(path) for path in images], "weights_sha256": WEIGHT_SHA256,
-                "image_size": args.image_size, "device": args.device,
-                "training_seconds_including_io_load_and_save": elapsed,
-                "cuda_peak_allocated_mb": gpu_peak,
-                "cuda_peak_reserved_mb": gpu_reserved,
-                "observed_process_rss_mb": psutil.Process().memory_info().rss / 2**20,
-                "note": "Statistical fitting has no optimizer; the log loss field records mean normal feature residual."}
-    (args.out / "training.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Fitted {len(images)} normal images in {elapsed:.3f}s: {args.out / 'output.bin'}")
 
 

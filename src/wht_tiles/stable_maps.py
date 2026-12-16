@@ -45,7 +45,8 @@ def evidence(rgb, normals):
 def raw_predictions(model,image,ops=None):
     """Expose coarse/fine intermediates from e4f4cea without modifying the frozen matcher."""
     import local_match as lm
-    rgb=np.asarray(image.convert("RGB"))
+    pipeline = getattr(ops, 'mode', '') == 'pipeline'
+    rgb=np.asarray(image if pipeline and image.mode=='RGB' else image.convert('RGB'))
     size=rgb.shape[1::-1]
     encoder=model.detector.encoder
     ref=model.detector.matcher
@@ -57,6 +58,16 @@ def raw_predictions(model,image,ops=None):
     desc,tokens=embed(encoder,pixels[None])
     sim,ids=(desc@ref.descriptions.T)[0].topk(lm.NEIGHBORS)
     indices=ids.tolist()
+    if pipeline:
+        from tile_bank import tile_boxes, SIDE
+        route = vote([model.groups[i] for i in indices[:6]])
+        key = model.recipe.get(route, ['baseline'])[0]
+        if key in ('texture','shade','spark','residual','fusion','dark'):
+            ops.pending_tiles = [ops.pool.submit(lm.prepare_rgb, rgb[y:Y,x:X], SIDE)
+                                 for y,x,Y,X in tile_boxes(*rgb.shape[:2])]
+        smooth = ref.contrasts is not None and np.mean([ref.contrasts[i] for i in indices[:6]])<8
+        if smooth or key == 'dark':
+            ops.pending_small = ops.pool.submit(ops.resize_small, rgb)
     coarse,robust=lm.match_patches(tokens,(pixels.shape[0]//14,pixels.shape[1]//14),
                                    ids,ref.projection,ref.references)
     pixels=fine_input.result() if ops else lm.prepare_rgb(rgb,lm.FINE_SIDE)

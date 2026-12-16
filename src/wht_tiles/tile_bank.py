@@ -85,7 +85,8 @@ def resolve_refs(templates, data=DATA):
     ids = [template_id(t.numpy()) for t in templates]
     wanted = set(ids)
     paths = sorted(data.glob("*/train/good/*.png"))
-    assert len(ids)==664 and len(paths)==2252
+    if len(ids) < 12 or len(paths) < len(ids):
+        raise ValueError('Need at least twelve training references')
     found = {}
     with ThreadPoolExecutor(3) as pool:
         for n,(h,p) in enumerate(pool.map(id_path,paths),1):
@@ -93,7 +94,8 @@ def resolve_refs(templates, data=DATA):
                 found.setdefault(h,[]).append(p)
             if n%400==0:
                 print("training search",n,"matched",len(found),flush=True)
-    assert wanted==found.keys(),(len(wanted),len(found))
+    if wanted != found.keys():
+        raise ValueError('Missing normal references')
     for h,options in found.items():
         if len(options)>1 and len({digest(p) for p in options})>1:
             raise ValueError("Ambiguous training reference "+h)
@@ -126,7 +128,7 @@ def main(*, rebuilt=None, data=None):
     encoder.load_state_dict(ck["encoder"])
     encoder.eval().requires_grad_(False).cuda()
     data = DATA if data is None else data
-    if ck["version"] != 5 or ck["backbone"] != "dinov2_small" or sum(ck["normal_images"].values()) != 2252:
+    if ck["version"] != 5 or ck["backbone"] != "dinov2_small" or sum(ck["normal_images"].values()) != len(list(data.glob("*/train/good/*.png"))):
         raise ValueError("Expected full multiscale model")
     paths=resolve_refs(ck["bank"]["templates"],data)
     write(Path("references.json"),[p.relative_to(data).as_posix() for p in paths])
@@ -148,7 +150,7 @@ def main(*, rebuilt=None, data=None):
         bank[i]=F.normalize(b.cuda().float()@proj,dim=-1).half().cpu()
     assert all(torch.isfinite(b).all() for b in bank)
     metadata=dict(parent=parent,side=SIDE,taps=list(TAPS),dimension=DIM,
-                  training_images=2252,references=len(bank),code=digest(Path(__file__)),
+                  training_images=sum(ck["normal_images"].values()),references=len(bank),code=digest(Path(__file__)),
                   order=digest(Path("references.json")),patches=sum(b.numel()//DIM for b in bank))
     print("saving",metadata,flush=True)
     torch.save(dict(metadata=metadata,projection=projection,bank=bank,grids=grids),"tiles.partial")

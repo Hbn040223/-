@@ -1,7 +1,9 @@
 """Load the 60.753 recipe from an explicitly paired local bank."""
 from pathlib import Path
+from contextlib import ExitStack
 import argparse
 import sys
+import os
 import json
 import cv2
 import numpy as np
@@ -26,7 +28,7 @@ class Runtime:
             raise ValueError("Frozen recipe changed")
         self.recipe = tb.read(FROZEN)["recipe"]
         self.templates = normal_prints(data)
-        if len(self.templates)!=6 or any(t is None for t in self.templates):
+        if any(t is None for t in self.templates):
             raise ValueError("Missing nameplate templates")
         model = torch.load(bank/"tiles.pt", map_location="cpu",weights_only=True,mmap=True)
         meta = model["metadata"]
@@ -39,8 +41,10 @@ class Runtime:
         self.detector = Detector(bank/"model.pt","cuda")
         self.grids = model["grids"]
         if not (len(self.groups)==len(self.grids)==len(model["bank"])==
-                len(self.detector.matcher.descriptions)==664):
+                len(self.detector.matcher.descriptions)==meta["references"]>=12):
             raise ValueError("Reference count mismatch")
+        if 'nameplate7' in self.groups and not self.templates:
+            raise ValueError('Missing normal prints')
         self.bank = [b.cuda() for b in model["bank"]]
         self.projection = model["projection"].cuda()
 
@@ -54,7 +58,10 @@ def setup():
     torch.set_num_threads(2)
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for this implementation")
-    torch.cuda.set_per_process_memory_fraction(.20,0)
+    fraction = float(os.environ.get('TEAM_C_MEMORY_FRACTION', '.20'))
+    if not 0 < fraction <= 1:
+        raise ValueError('TEAM_C_MEMORY_FRACTION must be in (0,1]')
+    torch.cuda.set_per_process_memory_fraction(fraction,0)
 
 
 def main():
@@ -63,7 +70,7 @@ def main():
         p.add_argument("--"+key,type=Path,required=True)
     modes=p.add_mutually_exclusive_group()
     modes.add_argument("--fast",action="store_true")
-    modes.add_argument("--operators",choices=("exact","fp16","triton"),
+    modes.add_argument("--operators",choices=("exact","fp16","triton","pipeline"),
                        help="Parallel path. fp16 and triton are approximate experiments.")
     a=p.parse_args()
     setup()
@@ -74,20 +81,20 @@ def main():
     maps=a.out/"pred_maps/test"
     maps.mkdir(parents=True)
     rt=Runtime(a.bank,a.data)
-    if a.operators:
-        from operators_c import Candidate
-        rt=Candidate(rt,a.operators)
-    predictions={}
-    for path in paths:
-        with Image.open(path) as im:
-            score,heat=rt.predict(im,a.fast or bool(a.operators))
-            if heat.shape!=(im.height,im.width) or not np.isfinite(heat).all() or not 0<=score<=1:
-                raise ValueError(path)
-        dst=maps/(path.stem+".npy")
-        np.save(dst,heat,allow_pickle=False)
-        predictions["test/"+path.name]=dict(anomaly_score=score,anomaly_map=dst.relative_to(a.out).as_posix())
-    if a.operators:
-        rt.close()
+    with ExitStack() as stack:
+        if a.operators:
+            from operators_c import Candidate
+            rt=Candidate(rt,a.operators)
+            stack.callback(rt.close)
+        predictions={}
+        for path in paths:
+            with Image.open(path) as im:
+                score,heat=rt.predict(im,a.fast or bool(a.operators))
+                if heat.shape!=(im.height,im.width) or not np.isfinite(heat).all() or not 0<=score<=1:
+                    raise ValueError(path)
+            dst=maps/(path.stem+".npy")
+            np.save(dst,heat,allow_pickle=False)
+            predictions["test/"+path.name]=dict(anomaly_score=score,anomaly_map=dst.relative_to(a.out).as_posix())
     tb.write(a.out/"pred.json",predictions)
 
 

@@ -57,17 +57,23 @@ def primary(model, parts, key, ops=None):
     _,_,base,rgb,_,thumb,normals,ids = parts
     if key not in ("texture","shade","spark","residual","fusion","dark"):
         return surface_maps.baseline(model,parts,key)
+    signal = None
+    if getattr(ops, 'mode', '') == 'pipeline':
+        if key == 'dark':
+            signal = ops.pool.submit(dark_signal, rgb, ops.pending_small.result())
+        elif key != 'fusion':
+            signal = ops.pool.submit(selective_evidence, thumb, normals, key)
     tile = stable_maps.local_map(model,rgb,ids,ops) if ops else stable_maps.local_map(model,rgb,ids)
     np.multiply(base,tile,out=tile)
     np.sqrt(tile,out=tile)
     if key=="fusion":
         return tile
     if key=="dark":
-        tile *= dark_signal(rgb,ops.small) if ops else dark_signal(rgb)
+        tile *= signal.result() if signal else dark_signal(rgb,ops.small if ops else None)
         return tile
     np.multiply(base,tile,out=tile)
     np.sqrt(tile,out=tile)
-    weight = selective_evidence(thumb,normals,key)
+    weight = signal.result() if signal else selective_evidence(thumb,normals,key)
     tile *= cv2.resize(weight,base.shape[::-1])
     return tile
 

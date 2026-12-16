@@ -144,7 +144,6 @@ def speck(rgb):
 def normal_prints(data):
     """Cache only normal training prints at native resolution, preserving fine strokes."""
     files=sorted((Path(data)/LABEL/"train/good").glob("*.png"))
-    assert len(files)==6
     return [cv2.imdecode(np.fromfile(f,np.uint8),0) for f in files]
 
 
@@ -152,11 +151,12 @@ def missing(rgb,templates, *, axis_only=False, pool=None):
     x=grey(rgb)
     h,w=x.shape
     size=(w,h)
+    half = cv2.resize(x,None,fx=.5,fy=.5)
     def register(y):
         y=cv2.resize(y,size).astype("f")
         M=np.eye(2,3,dtype="f")
         try:
-            _,mat=cv2.findTransformECC(cv2.resize(x,None,fx=.5,fy=.5),
+            _,mat=cv2.findTransformECC(half,
                 cv2.resize(y,None,fx=.5,fy=.5),M.copy(),cv2.MOTION_EUCLIDEAN,
                 (cv2.TERM_CRITERIA_COUNT|cv2.TERM_CRITERIA_EPS,22,1e-5),None,5)
             mat[:,2]*=2
