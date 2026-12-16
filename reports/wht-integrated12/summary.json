@@ -1,0 +1,2281 @@
+{
+  "config": {
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+    "recipe": "754745f064568a6a3e29c854176c0b7b278f397b25bd78a91646927448344a0b",
+    "targets": [
+      "infusion_bottle_bottom5",
+      "ceramic_wafer",
+      "air_conditioner_filter",
+      "wafer2"
+    ],
+    "code": {
+      "run_integrated12.py": "768d376ef1502a3858bf2ae175e9ef6ef252c356e63f63aed6945f4bcbfc39aa",
+      "integrated12.py": "374743bed2aa1d452dfbe4d8287f0337323b354afec5dd41c283a6629842ac67",
+      "integrated12_study.py": "878a9aff1939ec62201e0fcdf4a206c50c2e1aeac30ce578d1b3630a177bf87a",
+      "structure_refine.py": "80fca10de21998c393d16ee210d34bd848ca376fb27d734665b695318a7f8d12",
+      "shortcrack.py": "bbea241569c610af40f352f062a3c6806ce356068132b4ad6f70bd3afa34b3cb",
+      "match8_local.py": "f5a7a14f61d034dde1b2083f8266841e363b753bb7d89c15c2efa879cab757a4",
+      "multi10_score.py": "1b95b990f2ba21e4b175e1980b221c204a80545857cf7cd683aed15efcc0fb3d",
+      "run_multi10.py": "f7e756d7b2a475b2dc2c85654cba4a23122d5af4561a93617d0353aad1ac03a2"
+    }
+  },
+  "run_sha256": "019d4d90856e418f96adbd070684ee823cdcc8737d1224b5ccf87b9d9c74abc3",
+  "samples": 1760,
+  "categories": 30,
+  "routed": {
+    "infusion_bottle_bottom5": 34,
+    "ceramic_wafer": 113,
+    "air_conditioner_filter": 73,
+    "wafer2": 199
+  },
+  "changed": 419,
+  "max_baseline_error": 5.551115123125783e-15,
+  "max_score_error": 0.0,
+  "peak_mib": 4480.58984375,
+  "macro": {
+    "original": {
+      "pixel_ap": 0.5879024640649465,
+      "pixel_f1": 0.5814784178282987,
+      "pixel_aupro": 0.9072754564059622,
+      "image_ap": 0.9532253034834132,
+      "image_f1": 0.9242966194070983,
+      "weighted": 0.7508660301812513
+    },
+    "integrated": {
+      "pixel_ap": 0.599958625612973,
+      "pixel_f1": 0.5919430021686919,
+      "pixel_aupro": 0.9149574848763617,
+      "image_ap": 0.9532253034834132,
+      "image_f1": 0.9242966194070983,
+      "weighted": 0.7576432675286884
+    }
+  },
+  "totals70": {
+    "original": {
+      "fp": 4547547,
+      "normal_fp": 431279,
+      "missed": 130,
+      "sizes": [
+        [
+          16217,
+          27133
+        ],
+        [
+          254497,
+          364643
+        ],
+        [
+          1434543,
+          2044290
+        ]
+      ]
+    },
+    "integrated": {
+      "fp": 3800196,
+      "normal_fp": 381019,
+      "missed": 107,
+      "sizes": [
+        [
+          18193,
+          27133
+        ],
+        [
+          252607,
+          364643
+        ],
+        [
+          1434457,
+          2044290
+        ]
+      ]
+    }
+  },
+  "estimate": {
+    "pixel_ap": 0.5999586256997013,
+    "pixel_f1": 0.5919430021686919,
+    "pixel_aupro": 0.9149575004837722
+  },
+  "vs_estimate_pp": {
+    "pixel_ap": -8.672829121536552e-09,
+    "pixel_f1": 0.0,
+    "pixel_aupro": -1.5607410475126926e-06
+  },
+  "per_class": {
+    "infusion_bottle_bottom5": {
+      "n": 34,
+      "changed": 34,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.6309584556940981,
+          "pixel_f1": 0.5932264613440621,
+          "pixel_aupro": 0.9898155403029956,
+          "image_ap": 0.9046247412008281,
+          "image_f1": 0.8484847988980745
+        },
+        "integrated": {
+          "pixel_ap": 0.7504559254156727,
+          "pixel_f1": 0.7070265486531296,
+          "pixel_aupro": 0.9908905121306211,
+          "image_ap": 0.9046247412008281,
+          "image_f1": 0.8484847988980745
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.05112947284445597,
+          "tp": 1986,
+          "fp": 2609,
+          "normal_fp": 48,
+          "missed": 1,
+          "sizes": [
+            [
+              211,
+              271
+            ],
+            [
+              1775,
+              2566
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.046368847969527595,
+          "tp": 1986,
+          "fp": 875,
+          "normal_fp": 29,
+          "missed": 0,
+          "sizes": [
+            [
+              174,
+              271
+            ],
+            [
+              1812,
+              2566
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 11.94974697215746,
+        "pixel_f1": 11.380008730906754,
+        "pixel_aupro": 0.10749718276255038,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0
+      }
+    },
+    "ceramic_wafer": {
+      "n": 113,
+      "changed": 113,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.5419369637089003,
+          "pixel_f1": 0.5630033057503085,
+          "pixel_aupro": 0.9289719296501677,
+          "image_ap": 0.9274882814660823,
+          "image_f1": 0.8571428071456866
+        },
+        "integrated": {
+          "pixel_ap": 0.6129071928762031,
+          "pixel_f1": 0.610308173568324,
+          "pixel_aupro": 0.9512611989039653,
+          "image_ap": 0.9274882814660823,
+          "image_f1": 0.8571428071456866
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.11484474816519685,
+          "tp": 8092,
+          "fp": 13208,
+          "normal_fp": 513,
+          "missed": 8,
+          "sizes": [
+            [
+              675,
+              1066
+            ],
+            [
+              7417,
+              10494
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.06303008387600459,
+          "tp": 8092,
+          "fp": 7555,
+          "normal_fp": 100,
+          "missed": 3,
+          "sizes": [
+            [
+              699,
+              1066
+            ],
+            [
+              7393,
+              10494
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 7.097022916730278,
+        "pixel_f1": 4.730486781801546,
+        "pixel_aupro": 2.2289269253797594,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0
+      }
+    },
+    "air_conditioner_filter": {
+      "n": 73,
+      "changed": 73,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.5359275907680342,
+          "pixel_f1": 0.5552029419747188,
+          "pixel_aupro": 0.7961256084585989,
+          "image_ap": 0.9150872823962909,
+          "image_f1": 0.8846153352810678
+        },
+        "integrated": {
+          "pixel_ap": 0.6243571200530555,
+          "pixel_f1": 0.6196813733484283,
+          "pixel_aupro": 0.848460086925714,
+          "image_ap": 0.9150872823962909,
+          "image_f1": 0.8846153352810678
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.049069516360759735,
+          "tp": 202265,
+          "fp": 274597,
+          "normal_fp": 87679,
+          "missed": 0,
+          "sizes": [
+            [
+              1,
+              455
+            ],
+            [
+              3281,
+              4757
+            ],
+            [
+              198983,
+              283737
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.02859700471162796,
+          "tp": 202265,
+          "fp": 175080,
+          "normal_fp": 41435,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              455
+            ],
+            [
+              3028,
+              4757
+            ],
+            [
+              199237,
+              283737
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 8.842952928502134,
+        "pixel_f1": 6.447843137370956,
+        "pixel_aupro": 5.233447846711503,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {
+        "pixel_ap": -2.4424906541753444e-13,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0
+      }
+    },
+    "wafer2": {
+      "n": 199,
+      "changed": 199,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.2910585625113846,
+          "pixel_f1": 0.33140003950184854,
+          "pixel_aupro": 0.7457309979626853,
+          "image_ap": 0.9952200443519623,
+          "image_f1": 0.9820971367167953
+        },
+        "integrated": {
+          "pixel_ap": 0.3738461807782809,
+          "pixel_f1": 0.4197541832128519,
+          "pixel_aupro": 0.9004931325261352,
+          "image_ap": 0.9952200443519623,
+          "image_f1": 0.9820971367167953
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.06166731217282507,
+          "tp": 72053,
+          "fp": 1105852,
+          "normal_fp": 7977,
+          "missed": 21,
+          "sizes": [
+            [
+              7767,
+              11578
+            ],
+            [
+              44664,
+              66640
+            ],
+            [
+              19622,
+              24714
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.04956183393850017,
+          "tp": 72053,
+          "fp": 465405,
+          "normal_fp": 4393,
+          "missed": 4,
+          "sizes": [
+            [
+              9757,
+              11578
+            ],
+            [
+              43014,
+              66640
+            ],
+            [
+              19282,
+              24714
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 8.278761826689628,
+        "pixel_f1": 8.835414371100336,
+        "pixel_aupro": 15.47621345634499,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {
+        "pixel_ap": 1.4445287632725012e-06,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 1.896161228032156e-07
+      }
+    },
+    "dumplings2": {
+      "n": 218,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.5016207120310575,
+          "pixel_f1": 0.5118850933928681,
+          "pixel_aupro": 0.8235370838443812,
+          "image_ap": 0.9383876479540262,
+          "image_f1": 0.9095476891025506
+        },
+        "integrated": {
+          "pixel_ap": 0.5016207120310575,
+          "pixel_f1": 0.5118850933928681,
+          "pixel_aupro": 0.8235370838443812,
+          "image_ap": 0.9383876479540262,
+          "image_f1": 0.9095476891025506
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.11978017214537565,
+          "tp": 118352,
+          "fp": 273799,
+          "normal_fp": 39547,
+          "missed": 34,
+          "sizes": [
+            [
+              804,
+              2573
+            ],
+            [
+              43895,
+              74929
+            ],
+            [
+              73653,
+              91572
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.11978017214537565,
+          "tp": 118352,
+          "fp": 273799,
+          "normal_fp": 39547,
+          "missed": 34,
+          "sizes": [
+            [
+              804,
+              2573
+            ],
+            [
+              43895,
+              74929
+            ],
+            [
+              73653,
+              91572
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "chip1": {
+      "n": 145,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.3998146979736802,
+          "pixel_f1": 0.45416325234306526,
+          "pixel_aupro": 0.9428625705132117,
+          "image_ap": 0.9569639690992902,
+          "image_f1": 0.919642807242509
+        },
+        "integrated": {
+          "pixel_ap": 0.3998146979736802,
+          "pixel_f1": 0.45416325234306526,
+          "pixel_aupro": 0.9428625705132117,
+          "image_ap": 0.9569639690992902,
+          "image_f1": 0.919642807242509
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.048363721697228614,
+          "tp": 320488,
+          "fp": 1237488,
+          "normal_fp": 119825,
+          "missed": 0,
+          "sizes": [
+            [
+              556,
+              581
+            ],
+            [
+              32293,
+              33002
+            ],
+            [
+              287639,
+              424257
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.048363721697228614,
+          "tp": 320488,
+          "fp": 1237488,
+          "normal_fp": 119825,
+          "missed": 0,
+          "sizes": [
+            [
+              556,
+              581
+            ],
+            [
+              32293,
+              33002
+            ],
+            [
+              287639,
+              424257
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "work_piece7": {
+      "n": 120,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.5475763262777483,
+          "pixel_f1": 0.5570058146938589,
+          "pixel_aupro": 0.9568495841223321,
+          "image_ap": 0.8813558481069148,
+          "image_f1": 0.8115941534131514
+        },
+        "integrated": {
+          "pixel_ap": 0.5475763262777483,
+          "pixel_f1": 0.5570058146938589,
+          "pixel_aupro": 0.9568495841223321,
+          "image_ap": 0.8813558481069148,
+          "image_f1": 0.8115941534131514
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.08522257933427113,
+          "tp": 52419,
+          "fp": 116836,
+          "normal_fp": 45567,
+          "missed": 3,
+          "sizes": [
+            [
+              53,
+              83
+            ],
+            [
+              4646,
+              7377
+            ],
+            [
+              47720,
+              67423
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.08522257933427113,
+          "tp": 52419,
+          "fp": 116836,
+          "normal_fp": 45567,
+          "missed": 3,
+          "sizes": [
+            [
+              53,
+              83
+            ],
+            [
+              4646,
+              7377
+            ],
+            [
+              47720,
+              67423
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "capacitor1": {
+      "n": 87,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.6640366392128161,
+          "pixel_f1": 0.621139781512159,
+          "pixel_aupro": 0.981233424748598,
+          "image_ap": 0.951738007174159,
+          "image_f1": 0.9565216891304374
+        },
+        "integrated": {
+          "pixel_ap": 0.6640366392128161,
+          "pixel_f1": 0.621139781512159,
+          "pixel_aupro": 0.981233424748598,
+          "image_ap": 0.951738007174159,
+          "image_f1": 0.9565216891304374
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.05543986134191646,
+          "tp": 55172,
+          "fp": 47741,
+          "normal_fp": 1027,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              18980,
+              29359
+            ],
+            [
+              36192,
+              49458
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.05543986134191646,
+          "tp": 55172,
+          "fp": 47741,
+          "normal_fp": 1027,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              18980,
+              29359
+            ],
+            [
+              36192,
+              49458
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "character_string": {
+      "n": 87,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.871745594467135,
+          "pixel_f1": 0.835046799689932,
+          "pixel_aupro": 0.9734582255117418,
+          "image_ap": 0.9976615140705507,
+          "image_f1": 0.9830507974719933
+        },
+        "integrated": {
+          "pixel_ap": 0.871745594467135,
+          "pixel_f1": 0.835046799689932,
+          "pixel_aupro": 0.9734582255117418,
+          "image_ap": 0.9976615140705507,
+          "image_f1": 0.9830507974719933
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.20084169644053743,
+          "tp": 44257,
+          "fp": 6452,
+          "normal_fp": 1,
+          "missed": 0,
+          "sizes": [
+            [
+              2,
+              208
+            ],
+            [
+              5379,
+              13706
+            ],
+            [
+              38876,
+              49310
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.20084169644053743,
+          "tp": 44257,
+          "fp": 6452,
+          "normal_fp": 1,
+          "missed": 0,
+          "sizes": [
+            [
+              2,
+              208
+            ],
+            [
+              5379,
+              13706
+            ],
+            [
+              38876,
+              49310
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "work_piece14": {
+      "n": 74,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.5775549182434485,
+          "pixel_f1": 0.554394481380184,
+          "pixel_aupro": 0.991996662394728,
+          "image_ap": 0.8005023783449138,
+          "image_f1": 0.8205127710387932
+        },
+        "integrated": {
+          "pixel_ap": 0.5775549182434485,
+          "pixel_f1": 0.554394481380184,
+          "pixel_aupro": 0.991996662394728,
+          "image_ap": 0.8005023783449138,
+          "image_f1": 0.8205127710387932
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.03044517548789827,
+          "tp": 15068,
+          "fp": 24530,
+          "normal_fp": 6823,
+          "missed": 0,
+          "sizes": [
+            [
+              752,
+              797
+            ],
+            [
+              4189,
+              4981
+            ],
+            [
+              10127,
+              15747
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.03044517548789827,
+          "tp": 15068,
+          "fp": 24530,
+          "normal_fp": 6823,
+          "missed": 0,
+          "sizes": [
+            [
+              752,
+              797
+            ],
+            [
+              4189,
+              4981
+            ],
+            [
+              10127,
+              15747
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "coffee_cup_lid1": {
+      "n": 60,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.8965655202619022,
+          "pixel_f1": 0.8935713786291342,
+          "pixel_aupro": 0.8555772409190521,
+          "image_ap": 0.810252334414316,
+          "image_f1": 0.7586206420399025
+        },
+        "integrated": {
+          "pixel_ap": 0.8965655202619022,
+          "pixel_f1": 0.8935713786291342,
+          "pixel_aupro": 0.8555772409190521,
+          "image_ap": 0.810252334414316,
+          "image_f1": 0.7586206420399025
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.15661132229310226,
+          "tp": 25333,
+          "fp": 831,
+          "normal_fp": 0,
+          "missed": 22,
+          "sizes": [
+            [
+              199,
+              849
+            ],
+            [
+              1617,
+              2181
+            ],
+            [
+              23517,
+              33159
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.15661132229310226,
+          "tp": 25333,
+          "fp": 831,
+          "normal_fp": 0,
+          "missed": 22,
+          "sizes": [
+            [
+              199,
+              849
+            ],
+            [
+              1617,
+              2181
+            ],
+            [
+              23517,
+              33159
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "remote_control": {
+      "n": 54,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.7291160771404156,
+          "pixel_f1": 0.6822576962149819,
+          "pixel_aupro": 0.8203663019085103,
+          "image_ap": 0.976686706095965,
+          "image_f1": 0.9333332833422248
+        },
+        "integrated": {
+          "pixel_ap": 0.7291160771404156,
+          "pixel_f1": 0.6822576962149819,
+          "pixel_aupro": 0.8203663019085103,
+          "image_ap": 0.976686706095965,
+          "image_f1": 0.9333332833422248
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.05572454676999473,
+          "tp": 3488,
+          "fp": 1780,
+          "normal_fp": 5,
+          "missed": 12,
+          "sizes": [
+            [
+              132,
+              750
+            ],
+            [
+              3356,
+              4232
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.05572454676999473,
+          "tp": 3488,
+          "fp": 1780,
+          "normal_fp": 5,
+          "missed": 12,
+          "sizes": [
+            [
+              132,
+              750
+            ],
+            [
+              3356,
+              4232
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "capacitor3": {
+      "n": 50,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.796770621195938,
+          "pixel_f1": 0.7322313196266893,
+          "pixel_aupro": 0.9053612739074092,
+          "image_ap": 0.9933569933569932,
+          "image_f1": 0.9687499500488307
+        },
+        "integrated": {
+          "pixel_ap": 0.796770621195938,
+          "pixel_f1": 0.7322313196266893,
+          "pixel_aupro": 0.9053612739074092,
+          "image_ap": 0.9933569933569932,
+          "image_f1": 0.9687499500488307
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.1525479257106781,
+          "tp": 259558,
+          "fp": 79100,
+          "normal_fp": 303,
+          "missed": 1,
+          "sizes": [
+            [
+              56,
+              101
+            ],
+            [
+              14718,
+              25551
+            ],
+            [
+              244784,
+              345145
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.1525479257106781,
+          "tp": 259558,
+          "fp": 79100,
+          "normal_fp": 303,
+          "missed": 1,
+          "sizes": [
+            [
+              56,
+              101
+            ],
+            [
+              14718,
+              25551
+            ],
+            [
+              244784,
+              345145
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "button1": {
+      "n": 48,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.8721365040363094,
+          "pixel_f1": 0.810052966207413,
+          "pixel_aupro": 0.9917343835377596,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "integrated": {
+          "pixel_ap": 0.8721365040363094,
+          "pixel_f1": 0.810052966207413,
+          "pixel_aupro": 0.9917343835377596,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.16879640850902433,
+          "tp": 59975,
+          "fp": 8977,
+          "normal_fp": 19,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              3458,
+              5580
+            ],
+            [
+              56517,
+              80098
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.16879640850902433,
+          "tp": 59975,
+          "fp": 8977,
+          "normal_fp": 19,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              3458,
+              5580
+            ],
+            [
+              56517,
+              80098
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "infusion_pipe_interface2": {
+      "n": 47,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.38884546481884913,
+          "pixel_f1": 0.41599461187189185,
+          "pixel_aupro": 0.8734040815805638,
+          "image_ap": 0.9985583022567373,
+          "image_f1": 0.986666616675558
+        },
+        "integrated": {
+          "pixel_ap": 0.38884546481884913,
+          "pixel_f1": 0.41599461187189185,
+          "pixel_aupro": 0.8734040815805638,
+          "image_ap": 0.9985583022567373,
+          "image_f1": 0.986666616675558
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.02262722988098176,
+          "tp": 178881,
+          "fp": 623546,
+          "normal_fp": 85863,
+          "missed": 0,
+          "sizes": [
+            [
+              663,
+              663
+            ],
+            [
+              4071,
+              4212
+            ],
+            [
+              174147,
+              250669
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.02262722988098176,
+          "tp": 178881,
+          "fp": 623546,
+          "normal_fp": 85863,
+          "missed": 0,
+          "sizes": [
+            [
+              663,
+              663
+            ],
+            [
+              4071,
+              4212
+            ],
+            [
+              174147,
+              250669
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "silicon_piece1": {
+      "n": 44,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.5312502967145827,
+          "pixel_f1": 0.5295606941961499,
+          "pixel_aupro": 0.957087652868097,
+          "image_ap": 0.967318955837251,
+          "image_f1": 0.9180327368986859
+        },
+        "integrated": {
+          "pixel_ap": 0.5312502967145827,
+          "pixel_f1": 0.5295606941961499,
+          "pixel_aupro": 0.957087652868097,
+          "image_ap": 0.967318955837251,
+          "image_f1": 0.9180327368986859
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.262481426470913,
+          "tp": 32431,
+          "fp": 43864,
+          "normal_fp": 0,
+          "missed": 17,
+          "sizes": [
+            [
+              1243,
+              1755
+            ],
+            [
+              8083,
+              11057
+            ],
+            [
+              23105,
+              33518
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.262481426470913,
+          "tp": 32431,
+          "fp": 43864,
+          "normal_fp": 0,
+          "missed": 17,
+          "sizes": [
+            [
+              1243,
+              1755
+            ],
+            [
+              8083,
+              11057
+            ],
+            [
+              23105,
+              33518
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "battery_tab2": {
+      "n": 42,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.5830894722101878,
+          "pixel_f1": 0.5363501097326181,
+          "pixel_aupro": 0.7773667987541726,
+          "image_ap": 0.9723766429648781,
+          "image_f1": 0.9032257569198778
+        },
+        "integrated": {
+          "pixel_ap": 0.5830894722101878,
+          "pixel_f1": 0.5363501097326181,
+          "pixel_aupro": 0.7773667987541726,
+          "image_ap": 0.9723766429648781,
+          "image_f1": 0.9032257569198778
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.15267942255358274,
+          "tp": 89467,
+          "fp": 130942,
+          "normal_fp": 4449,
+          "missed": 0,
+          "sizes": [
+            [
+              138,
+              174
+            ],
+            [
+              771,
+              1232
+            ],
+            [
+              88558,
+              126404
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.15267942255358274,
+          "tp": 89467,
+          "fp": 130942,
+          "normal_fp": 4449,
+          "missed": 0,
+          "sizes": [
+            [
+              138,
+              174
+            ],
+            [
+              771,
+              1232
+            ],
+            [
+              88558,
+              126404
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "ice_cream_stick": {
+      "n": 40,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.6071443436700552,
+          "pixel_f1": 0.5707642428130334,
+          "pixel_aupro": 0.9277420414266769,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "integrated": {
+          "pixel_ap": 0.6071443436700552,
+          "pixel_f1": 0.5707642428130334,
+          "pixel_aupro": 0.9277420414266769,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.08263348114961132,
+          "tp": 11161,
+          "fp": 18152,
+          "normal_fp": 0,
+          "missed": 1,
+          "sizes": [
+            [
+              397,
+              658
+            ],
+            [
+              3279,
+              5488
+            ],
+            [
+              7485,
+              9798
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.08263348114961132,
+          "tp": 11161,
+          "fp": 18152,
+          "normal_fp": 0,
+          "missed": 1,
+          "sizes": [
+            [
+              397,
+              658
+            ],
+            [
+              3279,
+              5488
+            ],
+            [
+              7485,
+              9798
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "led": {
+      "n": 36,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.5561887652169557,
+          "pixel_f1": 0.5539736311482905,
+          "pixel_aupro": 0.9727982078735532,
+          "image_ap": 0.9169006408308153,
+          "image_f1": 0.8717948218277478
+        },
+        "integrated": {
+          "pixel_ap": 0.5561887652169557,
+          "pixel_f1": 0.5539736311482905,
+          "pixel_aupro": 0.9727982078735532,
+          "image_ap": 0.9169006408308153,
+          "image_f1": 0.8717948218277478
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.053308470234640026,
+          "tp": 33397,
+          "fp": 55361,
+          "normal_fp": 2931,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              7593,
+              10773
+            ],
+            [
+              25804,
+              36937
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.053308470234640026,
+          "tp": 33397,
+          "fp": 55361,
+          "normal_fp": 2931,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              7593,
+              10773
+            ],
+            [
+              25804,
+              36937
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "iron_lattice": {
+      "n": 32,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.3443610376992782,
+          "pixel_f1": 0.37444320017380844,
+          "pixel_aupro": 0.844343043746036,
+          "image_ap": 0.9505471462089109,
+          "image_f1": 0.9142856643265332
+        },
+        "integrated": {
+          "pixel_ap": 0.3443610376992782,
+          "pixel_f1": 0.37444320017380844,
+          "pixel_aupro": 0.844343043746036,
+          "image_ap": 0.9505471462089109,
+          "image_f1": 0.9142856643265332
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.03316596930910423,
+          "tp": 2453,
+          "fp": 44619,
+          "normal_fp": 9410,
+          "missed": 1,
+          "sizes": [
+            [
+              1597,
+              2647
+            ],
+            [
+              856,
+              856
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.03316596930910423,
+          "tp": 2453,
+          "fp": 44619,
+          "normal_fp": 9410,
+          "missed": 1,
+          "sizes": [
+            [
+              1597,
+              2647
+            ],
+            [
+              856,
+              856
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "screw_thread": {
+      "n": 30,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.44128182996562837,
+          "pixel_f1": 0.44401119642669584,
+          "pixel_aupro": 0.9472293363022887,
+          "image_ap": 0.9857871064467765,
+          "image_f1": 0.9545454046487628
+        },
+        "integrated": {
+          "pixel_ap": 0.44128182996562837,
+          "pixel_f1": 0.44401119642669584,
+          "pixel_aupro": 0.9472293363022887,
+          "image_ap": 0.9857871064467765,
+          "image_f1": 0.9545454046487628
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.03597320532945157,
+          "tp": 28230,
+          "fp": 161675,
+          "normal_fp": 12992,
+          "missed": 1,
+          "sizes": [
+            [
+              230,
+              271
+            ],
+            [
+              14100,
+              14101
+            ],
+            [
+              13900,
+              25956
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.03597320532945157,
+          "tp": 28230,
+          "fp": 161675,
+          "normal_fp": 12992,
+          "missed": 1,
+          "sizes": [
+            [
+              230,
+              271
+            ],
+            [
+              14100,
+              14101
+            ],
+            [
+              13900,
+              25956
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "solar_panel": {
+      "n": 25,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.5865227304916635,
+          "pixel_f1": 0.5970435032222572,
+          "pixel_aupro": 0.7811872974362173,
+          "image_ap": 0.9742002063983488,
+          "image_f1": 0.9285713788265333
+        },
+        "integrated": {
+          "pixel_ap": 0.5865227304916635,
+          "pixel_f1": 0.5970435032222572,
+          "pixel_aupro": 0.7811872974362173,
+          "image_ap": 0.9742002063983488,
+          "image_f1": 0.9285713788265333
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.11666769209309658,
+          "tp": 11245,
+          "fp": 25409,
+          "normal_fp": 0,
+          "missed": 1,
+          "sizes": [
+            [
+              47,
+              371
+            ],
+            [
+              3569,
+              4121
+            ],
+            [
+              7629,
+              11571
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.11666769209309658,
+          "tp": 11245,
+          "fp": 25409,
+          "normal_fp": 0,
+          "missed": 1,
+          "sizes": [
+            [
+              47,
+              371
+            ],
+            [
+              3569,
+              4121
+            ],
+            [
+              7629,
+              11571
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "nameplate7": {
+      "n": 23,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.4933672431404946,
+          "pixel_f1": 0.5331887890857427,
+          "pixel_aupro": 0.7298959579906521,
+          "image_ap": 0.9713145075965379,
+          "image_f1": 0.9777777278024716
+        },
+        "integrated": {
+          "pixel_ap": 0.4933672431404946,
+          "pixel_f1": 0.5331887890857427,
+          "pixel_aupro": 0.7298959579906521,
+          "image_ap": 0.9713145075965379,
+          "image_f1": 0.9777777278024716
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.009692453883183062,
+          "tp": 6024,
+          "fp": 55601,
+          "normal_fp": 372,
+          "missed": 2,
+          "sizes": [
+            [
+              302,
+              572
+            ],
+            [
+              5713,
+              5881
+            ],
+            [
+              9,
+              2152
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.009692453883183062,
+          "tp": 6024,
+          "fp": 55601,
+          "normal_fp": 372,
+          "missed": 2,
+          "sizes": [
+            [
+              302,
+              572
+            ],
+            [
+              5713,
+              5881
+            ],
+            [
+              9,
+              2152
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "resistance13": {
+      "n": 19,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.46358408900779174,
+          "pixel_f1": 0.49332894671646677,
+          "pixel_aupro": 0.9494904105336517,
+          "image_ap": 0.9705128205128206,
+          "image_f1": 0.9090908595041349
+        },
+        "integrated": {
+          "pixel_ap": 0.46358408900779174,
+          "pixel_f1": 0.49332894671646677,
+          "pixel_aupro": 0.9494904105336517,
+          "image_ap": 0.9705128205128206,
+          "image_f1": 0.9090908595041349
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.0788208315934753,
+          "tp": 3911,
+          "fp": 23675,
+          "normal_fp": 3510,
+          "missed": 0,
+          "sizes": [
+            [
+              224,
+              333
+            ],
+            [
+              2362,
+              3656
+            ],
+            [
+              1325,
+              1598
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.0788208315934753,
+          "tp": 3911,
+          "fp": 23675,
+          "normal_fp": 3510,
+          "missed": 0,
+          "sizes": [
+            [
+              224,
+              333
+            ],
+            [
+              2362,
+              3656
+            ],
+            [
+              1325,
+              1598
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "work_piece12": {
+      "n": 19,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.6218637303046926,
+          "pixel_f1": 0.5889341375386091,
+          "pixel_aupro": 0.9318281830559867,
+          "image_ap": 0.9105519480519481,
+          "image_f1": 0.842105214404435
+        },
+        "integrated": {
+          "pixel_ap": 0.6218637303046926,
+          "pixel_f1": 0.5889341375386091,
+          "pixel_aupro": 0.9318281830559867,
+          "image_ap": 0.9105519480519481,
+          "image_f1": 0.842105214404435
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.030559012604385316,
+          "tp": 6050,
+          "fp": 8687,
+          "normal_fp": 476,
+          "missed": 2,
+          "sizes": [
+            [
+              35,
+              160
+            ],
+            [
+              3412,
+              4400
+            ],
+            [
+              2603,
+              4082
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.030559012604385316,
+          "tp": 6050,
+          "fp": 8687,
+          "normal_fp": 476,
+          "missed": 2,
+          "sizes": [
+            [
+              35,
+              160
+            ],
+            [
+              3412,
+              4400
+            ],
+            [
+              2603,
+              4082
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "spindle_top": {
+      "n": 14,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.32831877638681195,
+          "pixel_f1": 0.38209067217686365,
+          "pixel_aupro": 0.9111977075047204,
+          "image_ap": 0.9293650793650794,
+          "image_f1": 0.8888888395061756
+        },
+        "integrated": {
+          "pixel_ap": 0.32831877638681195,
+          "pixel_f1": 0.38209067217686365,
+          "pixel_aupro": 0.9111977075047204,
+          "image_ap": 0.9293650793650794,
+          "image_f1": 0.8888888395061756
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.054216879534550344,
+          "tp": 3750,
+          "fp": 22219,
+          "normal_fp": 189,
+          "missed": 3,
+          "sizes": [
+            [
+              109,
+              190
+            ],
+            [
+              2667,
+              3894
+            ],
+            [
+              974,
+              1273
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.054216879534550344,
+          "tp": 3750,
+          "fp": 22219,
+          "normal_fp": 189,
+          "missed": 3,
+          "sizes": [
+            [
+              109,
+              190
+            ],
+            [
+              2667,
+              3894
+            ],
+            [
+              974,
+              1273
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "battery_piece": {
+      "n": 9,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.796368753930646,
+          "pixel_f1": 0.7655941719344299,
+          "pixel_aupro": 0.9932037476390682,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "integrated": {
+          "pixel_ap": 0.796368753930646,
+          "pixel_f1": 0.7655941719344299,
+          "pixel_aupro": 0.9932037476390682,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.32477313725581963,
+          "tp": 1585,
+          "fp": 423,
+          "normal_fp": 0,
+          "missed": 0,
+          "sizes": [
+            [
+              24,
+              27
+            ],
+            [
+              424,
+              892
+            ],
+            [
+              1137,
+              1345
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.32477313725581963,
+          "tp": 1585,
+          "fp": 423,
+          "normal_fp": 0,
+          "missed": 0,
+          "sizes": [
+            [
+              24,
+              27
+            ],
+            [
+              424,
+              892
+            ],
+            [
+              1137,
+              1345
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "lunch_box_lid": {
+      "n": 8,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.4921511774718958,
+          "pixel_f1": 0.491669696501985,
+          "pixel_aupro": 0.9464911046338766,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "integrated": {
+          "pixel_ap": 0.4921511774718958,
+          "pixel_f1": 0.491669696501985,
+          "pixel_aupro": 0.9464911046338766,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.03759859814772426,
+          "tp": 48888,
+          "fp": 135428,
+          "normal_fp": 1451,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              6454,
+              6454
+            ],
+            [
+              42434,
+              63385
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.03759859814772426,
+          "tp": 48888,
+          "fp": 135428,
+          "normal_fp": 1451,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              6454,
+              6454
+            ],
+            [
+              42434,
+              63385
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "cloth3": {
+      "n": 7,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.6769903774896068,
+          "pixel_f1": 0.7217103383874698,
+          "pixel_aupro": 0.9814895246787384,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "integrated": {
+          "pixel_ap": 0.6769903774896068,
+          "pixel_f1": 0.7217103383874698,
+          "pixel_aupro": 0.9814895246787384,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.13415743227053947,
+          "tp": 8635,
+          "fp": 3978,
+          "normal_fp": 302,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              832,
+              1353
+            ],
+            [
+              7803,
+              10982
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.13415743227053947,
+          "tp": 8635,
+          "fp": 3978,
+          "normal_fp": 302,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              832,
+              1353
+            ],
+            [
+              7803,
+              10982
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    },
+    "webbing": {
+      "n": 3,
+      "changed": 0,
+      "metrics": {
+        "original": {
+          "pixel_ap": 0.8689266499063866,
+          "pixel_f1": 0.7511132606614254,
+          "pixel_aupro": 0.9898877683723946,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        },
+        "integrated": {
+          "pixel_ap": 0.8689266499063866,
+          "pixel_f1": 0.7511132606614254,
+          "pixel_aupro": 0.9898877683723946,
+          "image_ap": 1.0,
+          "image_f1": 0.9999999500000026
+        }
+      },
+      "points": {
+        "original": {
+          "threshold": 0.2297964146735012,
+          "tp": 643,
+          "fp": 168,
+          "normal_fp": 0,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              643,
+              918
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "integrated": {
+          "threshold": 0.2297964146735012,
+          "tp": 643,
+          "fp": 168,
+          "normal_fp": 0,
+          "missed": 0,
+          "sizes": [
+            [
+              0,
+              0
+            ],
+            [
+              643,
+              918
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0
+      },
+      "vs_prior_pp": {}
+    }
+  }
+}
