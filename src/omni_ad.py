@@ -71,3 +71,20 @@ def load_evaluation_mask(sample: EvaluationSample, image_size: tuple[int, int]) 
         if mask.size != image_size:
             raise ValueError(f"Size mismatch for {sample.image_path}: {image_size} != {mask.size}")
         return mask.convert("L").point([0] + [255] * 255)
+
+
+def decode_team_png(data):
+    """Fast path for verified 8-bit grayscale/RGB PNGs. Preserve Pillow semantics otherwise."""
+    from io import BytesIO
+    import cv2
+    import numpy as np
+
+    if (len(data) >= 29 and data.startswith(bytes.fromhex('89504e470d0a1a0a'))
+            and data[12:16] == b'IHDR' and data[24] == 8 and data[25] in (0, 2)):
+        flags = cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION
+        raw = cv2.imdecode(np.frombuffer(data, np.uint8), flags)
+        if raw is None:
+            raise ValueError('Cannot decode PNG')
+        return Image.fromarray(cv2.cvtColor(raw, cv2.COLOR_BGR2RGB))
+    with Image.open(BytesIO(data)) as image:
+        return image.convert('RGB')

@@ -1,6 +1,7 @@
 """Predict a directory of opaque image IDs. Ground-truth data is not an input."""
 
 import argparse
+import os
 from contextlib import ExitStack
 import json
 from pathlib import Path
@@ -12,7 +13,7 @@ import psutil
 import torch
 
 from baseline import load_model
-from omni_ad import load_rgb
+from omni_ad import load_rgb, decode_team_png
 
 
 def display_polygons(image, score, amap, threshold, name):
@@ -57,6 +58,7 @@ def main():
 def run(args, model):
     model.copy_output = not args.reuse_host_array
     before = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
+    fast_png = args.team_mode and os.getenv('QZB_FAST_PNG') == '1'
     paths = sorted(args.images.glob("*.png"))
     if not paths:
         raise ValueError("No input PNG images")
@@ -86,7 +88,7 @@ def run(args, model):
                     torch.cuda.synchronize()
                     torch.cuda.reset_peak_memory_stats()
                 start = time.perf_counter()
-                image = load_rgb(path)
+                image = decode_team_png(path.read_bytes()) if fast_png else load_rgb(path)
                 decoded = time.perf_counter()
                 score, amap = model.predict(image)
                 polygons = display_polygons(image, score, amap, args.threshold, path.name)
@@ -105,7 +107,7 @@ def run(args, model):
             if not frozen:
                 raise RuntimeError("Model state changed during inference")
             (args.out / "pred.json").write_text(json.dumps(predictions, indent=2), encoding="utf-8")
-            metadata = {"team_mode": args.team_mode, "device": args.device, "state_unchanged": frozen, "images": times,
+            metadata = {"fast_png": bool(fast_png), "team_mode": args.team_mode, "device": args.device, "state_unchanged": frozen, "images": times,
                         "mean_ms": float(np.mean([row["milliseconds"] for row in times])),
                         "p95_ms": float(np.percentile([row["milliseconds"] for row in times], 95)),
                         "observed_process_rss_mb": psutil.Process().memory_info().rss / 2**20,

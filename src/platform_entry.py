@@ -34,7 +34,7 @@ def main():
     parser.add_argument("--image-size", type=int, default=256)
     parser.add_argument('--backend', choices=['legacy', 'team-c'], default=os.getenv('QZB_BACKEND', 'legacy'))
     parser.add_argument('--index', type=Path, default=os.getenv('QZB_TRAIN_INDEX'))
-    parser.add_argument('--operators', choices=['exact', 'triton', 'pipeline'], default=os.getenv('QZB_OPERATORS', 'triton'))
+    parser.add_argument('--operators', choices=['exact', 'triton', 'pipeline'], default=os.getenv('QZB_OPERATORS', 'pipeline'))
     args = parser.parse_args()
     if args.mode == "train":
         run(args)

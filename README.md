@@ -1,5 +1,7 @@
 # 第五届启智杯 · 命题 1 工业图像异常检测与定位
 
+[Team C 独立平台版及复跑命令](TEAM_C_PLATFORM.md) · [服务器验证结果](reports/team-c-platform/README.md)
+
 基线用冻结的 ImageNet ResNet-18 提取特征，按产品用正常样本拟合特征均值与方差。推理输出整图异常分数和原尺寸像素异常图。官方离线评测计算像素 F1、像素 AP、整图 F1、整图 AP 和像素 AUPRO。
 
 ## 当前实验结果

@@ -73,6 +73,13 @@ class PlatformTeamTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'checksum'):
             unpack(archive, self.root/'bad')
 
+    def test_png_decoder(self):
+        from omni_ad import decode_team_png, load_rgb
+        for mode in ('RGB', 'L', 'RGBA', 'P', 'I;16'):
+            p = self.root/'sample.png'
+            Image.new(mode, (11, 9), 17).save(p)
+            np.testing.assert_array_equal(decode_team_png(p.read_bytes()), load_rgb(p))
+
     def test_vendor(self):
         verify_source()
 
