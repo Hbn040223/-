@@ -1,0 +1,79 @@
+{
+  "primary": "guard",
+  "comparison": "adaptive",
+  "development": "c6128b15987d0e673db29820c648331a83b9263d751a22c997a0e813f362b4f9",
+  "protected": {
+    "air_conditioner_filter": [
+      "coverage"
+    ],
+    "ceramic_wafer": [
+      "both_down"
+    ],
+    "infusion_bottle_bottom5": [
+      "normal_fp"
+    ],
+    "infusion_pipe_interface2": [
+      "both_down"
+    ],
+    "iron_lattice": [
+      "coverage"
+    ],
+    "nameplate7": [
+      "coverage"
+    ],
+    "remote_control": [
+      "coverage"
+    ],
+    "work_piece14": [
+      "both_down"
+    ],
+    "work_piece7": [
+      "both_down"
+    ]
+  },
+  "model": "582ce1971f69efc890efe944c9ec4b25ee5f7654b0bc2c4a4fa41753fc4f8ec3",
+  "code": {
+    "protect18.py": "c7b1669d7b010adca6e96a48a631c76259cdd1e89be9b51234221c2d00298424",
+    "diagnose18.py": "4fc241722b30500fa26d14cd4a3f8dd3a126d6dd86b6761208a78166f50509a9",
+    "run_protect18.py": "eae69a125821f78bc72a2be21359786290c10b4908c252218ade87df54251e13"
+  },
+  "selection": {
+    "guard": {
+      "ap_pp": 0.08685435039720746,
+      "f1_pp": 0.1094239592754818,
+      "pro_pp": 0.4479915984606638,
+      "trimmed_pp": -0.015830869385190436,
+      "worst_outside": 0.0,
+      "eligible": true,
+      "selection_score": 0.2535642296501143
+    },
+    "adaptive": {
+      "ap_pp": 0.043830439150212556,
+      "f1_pp": 0.024513993520863253,
+      "pro_pp": 0.39475349788201924,
+      "trimmed_pp": -0.0724246519847532,
+      "worst_outside": -2.0165757037598766,
+      "eligible": false,
+      "selection_score": 0.154775810381149
+    },
+    "background": {
+      "ap_pp": 0.4342353396877647,
+      "f1_pp": 0.5266867255450063,
+      "pro_pp": 0.5522800927424654,
+      "trimmed_pp": -0.04275994742934404,
+      "worst_outside": -4.157467014695559,
+      "eligible": false,
+      "selection_score": 0.8356487256458841
+    },
+    "coherent": {
+      "ap_pp": 0.07431907047234103,
+      "f1_pp": 0.08974458276427029,
+      "pro_pp": 0.3648220261623251,
+      "trimmed_pp": -0.029261526447547332,
+      "worst_outside": -1.1582666501438077,
+      "eligible": false,
+      "selection_score": 0.21039686839505745
+    }
+  },
+  "selector": "da0ae5e2d2bbb78b901523544039cfdda8fb6e34916436d8f279c521aa07de76"
+}

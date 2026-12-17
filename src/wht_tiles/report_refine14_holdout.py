@@ -98,11 +98,12 @@ def draw(d,records,out=OUT,methods=METHODS,title="两种颜色纹理修正方案
 
     label(32,46,title+"  /  历史保留图复测",28,"start",bold=True)
     label(1145,44,"29 类等权平均   ·   448 张",17,"end")
-    labels = ("统一版",*methods[1:])
+    baseline = methods[0]
+    labels = ("统一版" if baseline=="base" else baseline,*methods[1:])
     for i,name in enumerate(methods):
         label(32+380*i,98,f'{labels[i]}   AP  {100*d["macro"][name]["pixel_ap"]:.4f}%',
               23,"start",bold=True)
-    label(32,141,f"统一版列为百分数，{labels[1]} 和 {labels[2]} 列为相对统一版的变化（百分点）。",16,"start")
+    label(32,141,f"{labels[0]}列为百分数，{labels[1]} 和 {labels[2]} 列为相对{labels[0]}的变化（百分点）。",16,"start")
     label(1138,141,"绿色为提升，橙色为下降",16,"end")
     label(32,214,"类别",16,"start",bold=True)
     label(248,214,"张数",bold=True)
@@ -111,7 +112,7 @@ def draw(d,records,out=OUT,methods=METHODS,title="两种颜色纹理修正方案
         label(x+137,181,k,18,bold=True)
         for i,name in enumerate(labels):
             label(x+45+92*i,214,name,bold=True)
-    order = sorted(records,key=lambda c:records[c]["metrics"]["base"]["pixel_ap"])
+    order = sorted(records,key=lambda c:records[c]["metrics"][baseline]["pixel_ap"])
     for i,c in enumerate([None]+order):
         y = 226+35*i
         row = records[c]["metrics"] if c else d["macro"]
@@ -120,12 +121,12 @@ def draw(d,records,out=OUT,methods=METHODS,title="两种颜色纹理修正方案
         for j,k in enumerate(KEYS[:3]):
             for t,m in enumerate(methods):
                 x = 282+292*j+92*t
-                v = 100*(row[m][k]-row["base"][k]) if t else 100*row[m][k]
+                v = 100*(row[m][k]-row[baseline][k]) if t else 100*row[m][k]
                 bg,fg = color(v) if t else ("#e0eaf1","#193347")
                 svg.append(f'<rect x="{x}" y="{y}" width="90" height="32" rx="3" fill="{bg}"/>')
                 shown = "0.00" if abs(v)<.005 else (f"{v:+.2f}" if t else f"{v:.2f}")
                 label(x+45,y+22,shown,16,ink=fg,bold=not c)
-    label(32,1311,"按统一版像素 AP 升序排列。历史保留图已多次使用，结果仅供同批比较。",15,"start")
+    label(32,1311,f"按{labels[0]}像素 AP 升序排列。历史保留图已多次使用，结果仅供同批比较。",15,"start")
     svg.append("</g></svg>")
     (out/"comparison.svg").write_text("\n".join(svg)+"\n",encoding="utf8")
 
@@ -147,7 +148,7 @@ def write_report(d,records,out,methods):
             for m in methods:
                 row = r["metrics"][m]
                 writer.writerow([c,r["n"],m,*[100*row[k] for k in KEYS],
-                                 *[100*(row[k]-r["metrics"]["base"][k]) for k in KEYS[:3]],
+                                 *[100*(row[k]-r["metrics"][methods[0]][k]) for k in KEYS[:3]],
                                  *[r["counts"][m][q][k] for q in ("10","70") for k in COUNTS]])
     for k in ("run_sha256","max_baseline_error","max_score_error","peak_mib","macro","stats","totals"):
         print(k,d[k])

@@ -1,0 +1,157 @@
+{
+  "samples": 448,
+  "categories": 29,
+  "run_sha256": "827ce97661a1c503d18220b72db705728a19b679c7326582bef9d1fc56bb4479",
+  "config": {
+    "history": "50f49affe188992e608e0d3e1c910cc0a3fcbcbffda5ffb8074d69e5887794f4",
+    "development": "c6128b15987d0e673db29820c648331a83b9263d751a22c997a0e813f362b4f9",
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+    "methods": [
+      "joint",
+      "guard",
+      "adaptive"
+    ],
+    "code": {
+      "protect18.py": "c7b1669d7b010adca6e96a48a631c76259cdd1e89be9b51234221c2d00298424",
+      "diagnose18.py": "4fc241722b30500fa26d14cd4a3f8dd3a126d6dd86b6761208a78166f50509a9",
+      "run_protect18.py": "eae69a125821f78bc72a2be21359786290c10b4908c252218ade87df54251e13"
+    },
+    "model": "582ce1971f69efc890efe944c9ec4b25ee5f7654b0bc2c4a4fa41753fc4f8ec3",
+    "runner": "badd4c269fa3975ab721806c563e5ef3b55486f13ac98650ef4c4044a056fda8",
+    "policy": "cc9fa08a48aa3764e598ec33a63a7f2bfeb2f279a32f140894e1a4def0cf86d7"
+  },
+  "methods": [
+    "joint",
+    "guard",
+    "adaptive"
+  ],
+  "max_baseline_error": 0.0,
+  "max_score_error": 0.0,
+  "peak_mib": 4506.19775390625,
+  "macro": {
+    "joint": {
+      "pixel_ap": 0.6287188671845498,
+      "pixel_f1": 0.6267671115546471,
+      "pixel_aupro": 0.9164440246944527,
+      "image_ap": 0.9262830630656257,
+      "image_f1": 0.9193931484166518,
+      "weighted": 0.7686213555023355
+    },
+    "guard": {
+      "pixel_ap": 0.6339669497066529,
+      "pixel_f1": 0.6310236366861978,
+      "pixel_aupro": 0.9184025538749122,
+      "image_ap": 0.9262830630656257,
+      "image_f1": 0.9193931484166518,
+      "weighted": 0.7713275769939406
+    },
+    "adaptive": {
+      "pixel_ap": 0.6342581122971744,
+      "pixel_f1": 0.6309185254151933,
+      "pixel_aupro": 0.9175302227424424,
+      "image_ap": 0.9262830630656257,
+      "image_f1": 0.9193931484166518,
+      "weighted": 0.7712712706011186
+    }
+  },
+  "stats": {
+    "joint": {
+      "delta_pp": {
+        "pixel_ap": 0.0,
+        "pixel_f1": 0.0,
+        "pixel_aupro": 0.0,
+        "image_ap": 0.0,
+        "image_f1": 0.0,
+        "weighted": 0.0
+      },
+      "improved": 0,
+      "declined": 0,
+      "median_pp": 0.0,
+      "outside_three_pp": 0.0,
+      "focus_contribution_pp": 0.0,
+      "above_65": false
+    },
+    "guard": {
+      "delta_pp": {
+        "pixel_ap": 0.524808252210307,
+        "pixel_f1": 0.4256525131550615,
+        "pixel_aupro": 0.19585291804594673,
+        "image_ap": 0.0,
+        "image_f1": 0.0,
+        "weighted": 0.2706221491605154
+      },
+      "improved": 5,
+      "declined": 4,
+      "median_pp": 0.0,
+      "outside_three_pp": -0.11418789553468336,
+      "focus_contribution_pp": 0.6271836068276074,
+      "above_65": false
+    },
+    "adaptive": {
+      "delta_pp": {
+        "pixel_ap": 0.5539245112624602,
+        "pixel_f1": 0.41514138605461826,
+        "pixel_aupro": 0.1086198047989706,
+        "image_ap": 0.0,
+        "image_f1": 0.0,
+        "weighted": 0.26499150987830955
+      },
+      "improved": 13,
+      "declined": 14,
+      "median_pp": 0.0,
+      "outside_three_pp": -0.08171206813035586,
+      "focus_contribution_pp": 0.6271836068276074,
+      "above_65": false
+    }
+  },
+  "totals": {
+    "joint": {
+      "10": {
+        "fp": 14360,
+        "normal": 2208,
+        "edge": 7690,
+        "far": 4462,
+        "missed": 122
+      },
+      "70": {
+        "fp": 891260,
+        "normal": 125669,
+        "edge": 147891,
+        "far": 617700,
+        "missed": 27
+      }
+    },
+    "guard": {
+      "10": {
+        "fp": 15224,
+        "normal": 2413,
+        "edge": 7885,
+        "far": 4926,
+        "missed": 125
+      },
+      "70": {
+        "fp": 893556,
+        "normal": 123915,
+        "edge": 148164,
+        "far": 621477,
+        "missed": 27
+      }
+    },
+    "adaptive": {
+      "10": {
+        "fp": 15317,
+        "normal": 2413,
+        "edge": 7932,
+        "far": 4972,
+        "missed": 135
+      },
+      "70": {
+        "fp": 894673,
+        "normal": 123945,
+        "edge": 148545,
+        "far": 622183,
+        "missed": 29
+      }
+    }
+  }
+}
