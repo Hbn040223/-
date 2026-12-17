@@ -12,7 +12,7 @@ METHODS = ("base","prior","anchor","appearance","joint","gated","balanced","mild
 COUNTS = ("fp","normal","edge","far","missed")
 
 
-def audit(data,prior):
+def audit(data,prior,methods=METHODS):
     records = data["per_class"]
     assert records.keys()==prior["per_class"].keys() and len(records)==30
     assert sum(r["n"] for r in records.values())==1760
@@ -21,19 +21,19 @@ def audit(data,prior):
     for name,value in data["config"]["code"].items():
         assert digest(Path(__file__).with_name(name),True)==value,name
     for c,r in records.items():
-        assert r["config"]==data["config"] and set(r["metrics"])==set(METHODS)
+        assert r["config"]==data["config"] and set(r["metrics"])==set(methods)
         ref = prior["per_class"][c]
         assert ref["n"]==r["n"]
         for k in KEYS:
             assert abs(r["metrics"]["base"][k]-ref["metrics"]["integrated"][k])<1e-8
-        for m in METHODS:
+        for m in methods:
             assert all(r["metrics"][m][k]==r["metrics"]["base"][k] for k in KEYS[3:])
             for counts in r["counts"][m].values():
                 assert counts["fp"]==counts["normal"]+counts["edge"]+counts["far"]
                 assert all(0<=counts[k] for k in COUNTS)
         assert r["counts"]["base"]["70"]["fp"]==ref["points"]["integrated"]["fp"]
     macro,totals,stats = {},{},{}
-    for m in METHODS:
+    for m in methods:
         row = {k:mean(r["metrics"][m][k] for r in records.values()) for k in KEYS}
         row["weighted"] = sum(w*row[k] for k,w in zip(KEYS,WEIGHTS,strict=True))/sum(WEIGHTS)
         assert all(abs(data["macro"][m][k]-v)<1e-12 for k,v in row.items())
@@ -80,21 +80,25 @@ def main():
                   code={k:v for k,v in summary["config"]["code"].items()
                         if k in ("refine14.py","guard14.py","conserve14.py")})
     (OUT/"frozen.json").write_text(json.dumps(frozen,indent=2)+"\n",encoding="utf8")
-    with (OUT/"per_class.csv").open("w",encoding="utf-8-sig",newline="") as f:
-        writer = csv.writer(f,lineterminator="\n")
-        writer.writerow(["category","n","variant",*[k+"_pct" for k in KEYS],
-                         *[k+"_delta_pp" for k in KEYS[:3]],*[k+q for q in ("10","70") for k in COUNTS]])
-        for c,r in data["per_class"].items():
-            for m in METHODS:
-                row = r["metrics"][m]
-                writer.writerow([c,r["n"],m,*[100*row[k] for k in KEYS],
-                                 *[100*(row[k]-r["metrics"]["base"][k]) for k in KEYS[:3]],
-                                 *[r["counts"][m][q][k] for q in ("10","70") for k in COUNTS]])
+    write_csv(OUT,data,METHODS)
     print(summary["run_sha256"])
     for m in METHODS:
         print(m,[round(100*v,4) for v in summary["macro"][m].values()])
         print(summary["stats"][m])
         print(summary["totals"][m])
+
+
+def write_csv(out,data,methods):
+    with (out/"per_class.csv").open("w",encoding="utf-8-sig",newline="") as f:
+        writer = csv.writer(f,lineterminator="\n")
+        writer.writerow(["category","n","variant",*[k+"_pct" for k in KEYS],
+                         *[k+"_delta_pp" for k in KEYS[:3]],*[k+q for q in ("10","70") for k in COUNTS]])
+        for c,r in data["per_class"].items():
+            for m in methods:
+                row = r["metrics"][m]
+                writer.writerow([c,r["n"],m,*[100*row[k] for k in KEYS],
+                                 *[100*(row[k]-r["metrics"]["base"][k]) for k in KEYS[:3]],
+                                 *[r["counts"][m][q][k] for q in ("10","70") for k in COUNTS]])
 
 
 if __name__=="__main__":

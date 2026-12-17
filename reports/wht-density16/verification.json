@@ -1,0 +1,307 @@
+{
+  "checks": {
+    "air_conditioner_filter": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "battery_piece": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "battery_tab2": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "button1": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "capacitor1": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "capacitor3": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "ceramic_wafer": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "character_string": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "chip1": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "cloth3": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "coffee_cup_lid1": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "dumplings2": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "ice_cream_stick": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "infusion_bottle_bottom5": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "infusion_pipe_interface2": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "iron_lattice": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "led": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "lunch_box_lid": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "nameplate7": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "remote_control": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "resistance13": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "screw_thread": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "silicon_piece1": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "solar_panel": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "spindle_top": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "wafer2": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "webbing": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "work_piece12": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "work_piece14": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    },
+    "work_piece7": {
+      "joint": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      },
+      "gentle": {
+        "map_error": 0.0,
+        "score_error": 0.0
+      }
+    }
+  },
+  "code": "d2078c01f29af2a29df636b23b0d99a5f717598dddfeca24cde3e962add70f05",
+  "model": "582ce1971f69efc890efe944c9ec4b25ee5f7654b0bc2c4a4fa41753fc4f8ec3",
+  "peak_mib": 4480.765625
+}

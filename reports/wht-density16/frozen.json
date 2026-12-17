@@ -1,0 +1,43 @@
+{
+  "accuracy": "joint",
+  "conservative": "gentle",
+  "development": "27f310153720c02fe62e7b89fd0ae185e185e25fc525fa368b76c8a16b9b08e9",
+  "model": "582ce1971f69efc890efe944c9ec4b25ee5f7654b0bc2c4a4fa41753fc4f8ec3",
+  "baseline": {
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+    "recipe": "754745f064568a6a3e29c854176c0b7b278f397b25bd78a91646927448344a0b",
+    "targets": [
+      "infusion_bottle_bottom5",
+      "ceramic_wafer",
+      "air_conditioner_filter",
+      "wafer2"
+    ],
+    "code": {
+      "run_integrated12.py": "768d376ef1502a3858bf2ae175e9ef6ef252c356e63f63aed6945f4bcbfc39aa",
+      "integrated12.py": "374743bed2aa1d452dfbe4d8287f0337323b354afec5dd41c283a6629842ac67",
+      "integrated12_study.py": "878a9aff1939ec62201e0fcdf4a206c50c2e1aeac30ce578d1b3630a177bf87a",
+      "structure_refine.py": "80fca10de21998c393d16ee210d34bd848ca376fb27d734665b695318a7f8d12",
+      "shortcrack.py": "bbea241569c610af40f352f062a3c6806ce356068132b4ad6f70bd3afa34b3cb",
+      "match8_local.py": "f5a7a14f61d034dde1b2083f8266841e363b753bb7d89c15c2efa879cab757a4",
+      "multi10_score.py": "1b95b990f2ba21e4b175e1980b221c204a80545857cf7cd683aed15efcc0fb3d",
+      "run_multi10.py": "f7e756d7b2a475b2dc2c85654cba4a23122d5af4561a93617d0353aad1ac03a2"
+    }
+  },
+  "entry": {
+    "gentle": "agreement16.predict",
+    "joint": "agreement16.predict"
+  },
+  "code": {
+    "refine14.py": "48dbde35e36e83a0a9dbc8660696035b985df4d5922c352d027776ca8f97fe16",
+    "cache_refine14.py": "54eb7f61e5b29b11a55b57229d4e33609fe67d0e76251b7bf78df290f220ec5f",
+    "run_refine14.py": "856dcd275271e386b5a7e54aea80bf7fe3cd88453dc1f819eafc45f67ffd6f2c",
+    "density16_features.py": "2b08be34c4bb734bf0a80d64a448cb6f4058524b966276bf17d578368a4df3fd",
+    "density16.py": "072841fe7060e93a2c689e88d9906fc2153338cac8c59df14ed9a30fa5d22db6",
+    "fit_density16.py": "d628b2da942f2181d52f5702575371549a750655e5270359141fc8c3631227bc",
+    "run_density16.py": "2979734f374f0b4fa6c797eb91ae1b1628de9ccb7c85ea5da73089457f5cc741",
+    "conserve14.py": "4b6a1ba754712d07f4d739ce2760dd290614148d2ae4dd06f5be02378080a6fc",
+    "guard14.py": "406649d2e3df527abadf5ee036953a786cbede0e4341fa86706e2e95ac16bb2b",
+    "agreement16.py": "c2e8e8ddbd5c1ee26303424662014f04a434af56dc392b872c6b727fcee52a52",
+    "run_agreement16.py": "bbcb27a7505f87d7d9f9f4434449276266c4587c15f569d02f724b87a2ec4e79"
+  }
+}
