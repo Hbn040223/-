@@ -1,0 +1,162 @@
+{
+  "samples": 448,
+  "categories": 29,
+  "run_sha256": "7ea4b404d6e37d7c24cc4a69b4a039c94d64b59e22cea6bbef772a79ae510f2e",
+  "config": {
+    "history": "740271a21ab05c61de519ffa581aa46351f66efb352a2bade987335aa20c39c7",
+    "development": "b4820146f326e549f54ed9a1f3e4f9fa6c50318233424c01859b71475658d878",
+    "split": "fce505814aee304f1b69eb306b9a08019a85cfa151a5ac5d45e772de720f9c54",
+    "methods": [
+      "base",
+      "mild",
+      "gated"
+    ],
+    "code": {
+      "cache_refine14.py": "54eb7f61e5b29b11a55b57229d4e33609fe67d0e76251b7bf78df290f220ec5f",
+      "refine14.py": "48dbde35e36e83a0a9dbc8660696035b985df4d5922c352d027776ca8f97fe16",
+      "run_refine14.py": "856dcd275271e386b5a7e54aea80bf7fe3cd88453dc1f819eafc45f67ffd6f2c",
+      "guard14.py": "406649d2e3df527abadf5ee036953a786cbede0e4341fa86706e2e95ac16bb2b",
+      "run_guard14.py": "03bf0b005de2f477cadc4c894bc36e19ffbb318846bc1ee3c1e54eb467a90a76",
+      "conserve14.py": "4b6a1ba754712d07f4d739ce2760dd290614148d2ae4dd06f5be02378080a6fc",
+      "run_conserve14.py": "85afffe052d813d97528b2ef68de17b0c3671f6ffb7789b461423feef83de9f5"
+    },
+    "runner": "ff9cbb6d5b8b3ae1330eb5a68cb3d08db6e2122321a0fc34cecc74ac7b6eff82"
+  },
+  "max_baseline_error": 0.0,
+  "max_score_error": 0.0,
+  "macro": {
+    "base": {
+      "pixel_ap": 0.6180333620877206,
+      "pixel_f1": 0.6188069649487948,
+      "pixel_aupro": 0.9119209901582397,
+      "image_ap": 0.9262830630656257,
+      "image_f1": 0.9193931484166518,
+      "weighted": 0.7632307219152927
+    },
+    "mild": {
+      "pixel_ap": 0.6185561604431691,
+      "pixel_f1": 0.6187117987645779,
+      "pixel_aupro": 0.9105827183730385,
+      "image_ap": 0.9262830630656257,
+      "image_f1": 0.9193931484166518,
+      "weighted": 0.7631813136655887
+    },
+    "gated": {
+      "pixel_ap": 0.6118872153933556,
+      "pixel_f1": 0.6144174110043923,
+      "pixel_aupro": 0.9060825258250136,
+      "image_ap": 0.9262830630656257,
+      "image_f1": 0.9193931484166518,
+      "weighted": 0.759790824029226
+    }
+  },
+  "stats": {
+    "mild": {
+      "improved": 19,
+      "declined": 10,
+      "both_up": 13,
+      "median_pp": 0.18261815151577876,
+      "without_top_two_pp": -0.02770823354436281,
+      "best": [
+        "spindle_top",
+        "iron_lattice",
+        "dumplings2"
+      ],
+      "worst": [
+        "remote_control",
+        "nameplate7",
+        "coffee_cup_lid1"
+      ],
+      "without_tiny_pp": -0.004652981618692554,
+      "above_62": false,
+      "gap_to_62_pp": -0.1443839556830917,
+      "delta_pp": {
+        "pixel_ap": 0.052279835544843944,
+        "pixel_f1": -0.009516618421689937,
+        "pixel_aupro": -0.13382717852011838,
+        "image_ap": 0.0,
+        "image_f1": 0.0,
+        "weighted": -0.004940824970400826
+      }
+    },
+    "gated": {
+      "improved": 16,
+      "declined": 13,
+      "both_up": 11,
+      "median_pp": 0.18183760376632163,
+      "without_top_two_pp": -0.7826239250964966,
+      "best": [
+        "solar_panel",
+        "dumplings2",
+        "iron_lattice"
+      ],
+      "worst": [
+        "remote_control",
+        "nameplate7",
+        "resistance13"
+      ],
+      "without_tiny_pp": -0.7014093835886829,
+      "above_62": false,
+      "gap_to_62_pp": -0.8112784606644441,
+      "delta_pp": {
+        "pixel_ap": -0.6146146694365084,
+        "pixel_f1": -0.43895539444025466,
+        "pixel_aupro": -0.5838464333226101,
+        "image_ap": 0.0,
+        "image_f1": 0.0,
+        "weighted": -0.34398978860666896
+      }
+    }
+  },
+  "totals": {
+    "base": {
+      "10": {
+        "fp": 18382,
+        "normal": 2986,
+        "edge": 9564,
+        "far": 5832,
+        "missed": 135
+      },
+      "70": {
+        "fp": 973220,
+        "normal": 125828,
+        "edge": 157899,
+        "far": 689493,
+        "missed": 29
+      }
+    },
+    "mild": {
+      "10": {
+        "fp": 17403,
+        "normal": 2984,
+        "edge": 8711,
+        "far": 5708,
+        "missed": 130
+      },
+      "70": {
+        "fp": 980849,
+        "normal": 130561,
+        "edge": 155966,
+        "far": 694322,
+        "missed": 29
+      }
+    },
+    "gated": {
+      "10": {
+        "fp": 17515,
+        "normal": 3289,
+        "edge": 8162,
+        "far": 6064,
+        "missed": 124
+      },
+      "70": {
+        "fp": 995835,
+        "normal": 146786,
+        "edge": 154879,
+        "far": 694170,
+        "missed": 28
+      }
+    }
+  },
+  "peak_mib": 4480.58984375
+}
